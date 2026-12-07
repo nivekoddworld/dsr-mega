@@ -32,4 +32,4 @@ Project-local skills for building DSR mods with the DS1Mod framework (in-process
 3. After changing framework DLLs, deploy to BOTH `<game>/` root and `<game>/mods/` — a stale root copy wins type resolution and breaks mods at load.
 4. Print a build tag in `OnLoad` while iterating — stale-DLL deploys are the #1 wasted debugging cycle.
 
-Key source dirs: `DS1Mod/framework/DS1Mod.{SDK,Core,Modding}/`, example mods in `DS1Mod/mods/`.
+Key source dirs: `mod-framework/DS1Mod.{SDK,Core,Modding}/`, example mods in `bundled-mods/`.

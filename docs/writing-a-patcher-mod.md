@@ -15,13 +15,13 @@ FMG text, and PARAM rows and is ~50 lines of intent-level code.
 
 ## 1. Project setup
 
-Create a class library targeting `net8.0` (not `net8.0-windows` — patchers run at
+Create a class library targeting `net10.0` (not `net10.0-windows` — patchers run at
 load time and don't need WPF):
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MyMod</AssemblyName>

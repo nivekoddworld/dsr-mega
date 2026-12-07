@@ -51,7 +51,7 @@ internal interface IGoofyRing
 // and pass results down — rings never duplicate them. Adding a feature = 1 file + 1 line.
 ```
 
-Full source: `DS1Mod/mods/DS1Mod.ChrumburGoofyRings/` (`Rings/HuntersRing.cs` also demonstrates `EnemyDamaged`, `PlayerBody.WriteHp`, `LagBar` HUD pinning, and a fast 8–50 ms worker thread — see `ds1mod-memory.SKILL.md`).
+Full source: `bundled-mods/DS1Mod.ChrumburGoofyRings/` (`Rings/HuntersRing.cs` also demonstrates `EnemyDamaged`, `PlayerBody.WriteHp`, `LagBar` HUD pinning, and a fast 8–50 ms worker thread — see `ds1mod-memory.SKILL.md`).
 
 ---
 

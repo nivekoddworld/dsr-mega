@@ -1,0 +1,1133 @@
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181600.esd (id 1, 300 bytes) ====
+  -- state group 1: 1 states
+    state 0:
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181602.esd (id 2, 9380 bytes) ====
+  -- state group 1: 31 states
+    state 0:
+      cond -> 6: 1 ;
+    state 1:
+      entry 1:6 (-1 ;)
+      cond -> 7: 1 ;
+    state 2:
+      entry 1:8 (0 ;)
+      cond -> 6: 1 ;
+    state 3:
+      entry 1:9 ()
+      cond -> 2: 1 ;
+    state 4:
+      entry 1:6 (-1 ;)
+      cond -> 6: 1 ;
+    state 5:
+      entry 1:6 (i10010200 ;)
+      cond -> 6: 1 ;
+    state 6:
+      entry 1:0 ("unknow" ;)
+      cond -> 13: 3 CALL0 1 >= 15 i1073 CALL1 0 >= && 15 i1062 CALL1 0 >= && 15 i1061 CALL1 0 >= && 15 i1074 CALL1 0 >= && 1 CALL0 5 == && ;
+      cond -> 12: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810052 CALL1 1 >= && ;
+      cond -> 25: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810053 CALL1 1 >= && ;
+      cond -> 30: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i11810591 CALL1 1 >= && 15 i71810053 CALL1 0 >= && 15 i705 CALL1 1 >= && ;
+      cond -> 28: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i11810591 CALL1 1 >= && 15 i71810053 CALL1 0 >= && ;
+      cond -> 14: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i11810590 CALL1 1 >= && 15 i11810591 CALL1 0 >= && ;
+      cond -> 29: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810051 CALL1 1 >= && 15 i11810590 CALL1 0 >= && 15 i705 CALL1 1 >= && ;
+      cond -> 21: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810051 CALL1 1 >= && 15 i11810590 CALL1 0 >= && ;
+      cond -> 26: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810050 CALL1 1 >= && 15 i71810051 CALL1 0 >= && 15 i71810052 CALL1 0 >= && ;
+      cond -> 10: 4 CALL0 1 >= 8 CALL0 45 == && 1 CALL0 2 == && 14 CALL0 1 >= && 15 i71810050 CALL1 0 >= && ;
+      cond -> 5: 14 CALL0 0 >= 32 CALL0 1 >= && 31 CALL0 0 >= && 3 CALL0 0 >= && 26 CALL0 0 >= && 19 CALL0 0 >= && 8 CALL0 45 == && 1 CALL0 2 == && 15 i1074 CALL1 0 >= && 15 i1073 CALL1 0 >= && 15 i1062 CALL1 0 >= && 15 i1061 CALL1 0 >= && ;
+      cond -> 4: 14 CALL0 1 >= 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 45 < || 1 CALL0 2 < || && ;
+      cond -> 1: 5 CALL0 1 >= 15 i1073 CALL1 0 >= && ;
+    state 7:
+      entry 1:9 ()
+      exit  1:5 ()
+      cond -> 13: 3 CALL0 1 >= 1 CALL0 5 == && ;
+      cond -> 8: 15 i1072 CALL1 1 >= ;
+      cond -> 8: 15 i71020013 CALL1 1 >= ;
+      cond -> 8: 1 ;
+    state 8:
+      entry 1:8 (3 ;)
+      cond -> 9: 1 ;
+    state 9:
+      entry 1:36 ()
+      entry 1:5 ()
+      cond -> 6: 1 ;
+    state 10:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000000 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 11: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 11:
+      entry 1:11 (i71810050 ; | 1 ;)
+      cond -> 20: 1 ;
+    state 12:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000203 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 6: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 13:
+      entry 1:1 (i12000300 ; | -1 ; | -1 ;)
+      entry 1:6 (-1 ;)
+      entry 1:67 ()
+      cond -> 6: 2 CALL0 1 >= ;
+      cond -> 3: 1 CALL0 5 != ;
+    state 14:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000120 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 27: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || 27 CALL0 1 >= || ;
+    state 15:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　選択肢" ;)
+      cond -> 6: 1 ;
+    state 16:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 6: 1 ;
+    state 17:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 13: 3 CALL0 1 >= 1 CALL0 5 == && ;
+      cond -> 6: 1 ;
+    state 18:
+      entry 1:0 ("アイテムを渡す1" ;)
+      entry 1:11 (i11810590 ; | 1 ;)
+      cond -> 6: 1 CALL0 8 != ;
+      cond -> 14: 25 63 CALL1 0 >= 1 CALL0 5 == && ;
+    state 19:
+      entry 1:0 ("話を聞く" ;)
+      entry 1:11 (i71810051 ; | 1 ;)
+      cond -> 29: 15 i705 CALL1 1 >= ;
+      cond -> 21: 1 ;
+    state 20:
+      entry 1:17 (8 ; | i10020040 ; | 3 ; | 4 ; | 1 ;)
+      cond -> 17: 3 CALL0 1 >= 5 CALL0 1 >= || ;
+      cond -> 16: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+      cond -> 22: 22 CALL0 0 >= ;
+      cond -> 22: 22 CALL0 2 >= ;
+      cond -> 19: 22 CALL0 1 >= ;
+    state 21:
+      entry 1:1 (i12000100 ; | -1 ; | -1 ;)
+      entry 1:0 ("イエスを選んだあと" ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 18: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || 27 CALL0 1 >= || ;
+    state 22:
+      entry 1:0 ("願いを聞かない" ;)
+      entry 1:11 (i71810052 ; | 1 ;)
+      entry 1:11 (i11810592 ; | 1 ;)
+      cond -> 23: 1 ;
+    state 23:
+      entry 1:1 (i12000200 ; | -1 ; | -1 ;)
+      entry 1:0 ("ノーを選んだあと2" ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 15: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 24:
+      entry 1:11 (i71810053 ; | 1 ;)
+      cond -> 6: 1 ;
+    state 25:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000140 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 6: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 26:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000009 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 20: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 27:
+      entry 1:0 ("アイテムを渡す2" ;)
+      entry 1:11 (i11810591 ; | 1 ;)
+      cond -> 6: 1 CALL0 8 != ;
+      cond -> 30: 25 63 CALL1 0 >= 1 CALL0 5 == && 15 i705 CALL1 1 >= && ;
+      cond -> 28: 25 63 CALL1 0 >= 1 CALL0 5 == && ;
+    state 28:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000140 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 24: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+    state 29:
+      entry 1:1 (i12000500 ; | -1 ; | -1 ;)
+      entry 1:0 ("イエスを選んだ二週目" ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 27: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || 27 CALL0 1 >= || ;
+    state 30:
+      entry 1:6 (-1 ;)
+      entry 1:1 (i12000520 ; | -1 ; | -1 ;)
+      cond -> 7: 5 CALL0 1 >= 3 CALL0 1 >= || ;
+      cond -> 24: 2 CALL0 1 >= ;
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i120 < || 1 CALL0 5 < || ;
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181622.esd (id 3, 300 bytes) ====
+  -- state group 1: 1 states
+    state 0:
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181645.esd (id 4, 3192 bytes) ====
+  -- state group 1: 12 states
+    state 0:
+      cond -> 2: 1 ;
+    state 1:
+      entry 1:1 (i55000200 ; | -1 ; | -1 ;)
+      entry 1:67 ()
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i180 < || 1 CALL0 10 < || ;
+      cond -> 9: 2 CALL0 1 >= ;
+    state 2:
+      entry 1:0 ("待機" ;)
+      cond -> 10: 15 i71810093 CALL1 0 >= 1 CALL0 5 == && 15 i11815102 CALL1 1 >= && 15 i11815151 CALL1 1 >= && ;
+      cond -> 1: 15 i71810092 CALL1 0 >= 1 CALL0 5 == && 15 i11815101 CALL1 1 >= && 15 i11815151 CALL1 1 >= && ;
+      cond -> 5: 15 i71810091 CALL1 0 >= 1 CALL0 5 == && 15 i11816100 CALL1 0 >= && 15 i71810090 CALL1 1 >= && 15 i11815151 CALL1 1 >= && ;
+      cond -> 7: 15 i71810090 CALL1 0 >= 1 CALL0 5 == && 15 i11816100 CALL1 0 >= && 15 i11815151 CALL1 1 >= && ;
+    state 3:
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 4:
+      entry 1:8 (0 ;)
+      cond -> 2: 1 ;
+    state 5:
+      entry 1:1 (i55000100 ; | -1 ; | -1 ;)
+      entry 1:67 ()
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i180 < || 1 CALL0 10 < || ;
+      cond -> 6: 2 CALL0 1 >= ;
+    state 6:
+      entry 1:11 (i71810091 ; | 1 ;)
+      entry 1:11 (i11816100 ; | 1 ;)
+      entry 1:11 (i71810090 ; | 0 ;)
+      cond -> 2: 1 ;
+    state 7:
+      entry 1:1 (i55000000 ; | -1 ; | -1 ;)
+      entry 1:67 ()
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i180 < || 1 CALL0 10 < || ;
+      cond -> 8: 2 CALL0 1 >= ;
+    state 8:
+      entry 1:11 (i71810090 ; | 1 ;)
+      entry 1:11 (i11816100 ; | 1 ;)
+      entry 1:11 (i71810091 ; | 0 ;)
+      cond -> 2: 1 ;
+    state 9:
+      entry 1:11 (i71810092 ; | 1 ;)
+      cond -> 2: 1 ;
+    state 10:
+      entry 1:1 (i55000300 ; | -1 ; | -1 ;)
+      entry 1:67 ()
+      cond -> 3: 31 CALL0 3 CALL0 || 26 CALL0 || 19 CALL0 1 >= || 8 CALL0 i180 < || 1 CALL0 10 < || ;
+      cond -> 11: 2 CALL0 1 >= ;
+    state 11:
+      entry 1:11 (i71810093 ; | 1 ;)
+      cond -> 2: 1 ;
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181000.esd (id 5, 23004 bytes) ====
+  -- state group 1: 69 states
+    state 0:
+      cond -> 25: 1 ;
+    state 1:
+      entry 1:0 ("待機" ;)
+      entry 1:38 (10 ;)
+      cond -> 25: 38 0 0 CALL2 REG 1 >= ;
+      cond -> 3: 37 0 CALL1 REG 1 >= REG 32 CALL0 opAE 1 >= && REG 31 CALL0 opA8 0 >= && REG 3 CALL0 opA9 0 >= && REG 26 CALL0 opAA 0 >= && REG 19 CALL0 opAB 0 >= && REG 8 CALL0 opAC 45 == && REG 1 CALL0 opAD d3.4 == && REG 14 CALL0 opA7 1 >= && ;
+      cond -> 3: opAF 1 >= opB7 opB0 opB1 || opB2 || opB3 1 >= || opB4 45 < || opB5 d3.4 < || && ;
+      cond -> 48: 34 CALL0 REG 1 < opB7 opAF 1 >= && ;
+      cond -> 2: opAF 0 >= opB7 opB6 1 >= && REG opB0 0 >= && REG opB1 0 >= && REG opB2 0 >= && REG opB3 0 >= && REG opB4 45 == && REG opB5 d3.4 == && REG 37 1 CALL1 REG 1 >= && REG 34 CALL0 1 > && ;
+      cond -> 46: 4 CALL0 REG 1 >= opB7 opB4 45 == && REG opB5 d3.4 == && REG opAF 1 >= && REG 37 1 CALL1 1 >= && ;
+    state 2:
+      entry 1:6 (i10010183 ;)
+      cond -> 1: 1 ;
+    state 3:
+      entry 1:6 (-1 ;)
+      cond -> 1: 1 ;
+    state 4:
+      entry 1:10 (0 ; | 0 ; | 0 ;)
+      entry 1:0 ("篝火リスト" ;)
+      entry 1:50 (0 ;)
+      entry 1:19 (9 ; | i15000005 ; | -1 ;)
+      entry 1:19 (1 ; | i15000100 ; | i11810000 ;)
+      entry 1:19 (2 ; | i15000111 ; | i250 ;)
+      entry 1:19 (3 ; | i15000112 ; | i251 ;)
+      entry 1:19 (4 ; | i15000120 ; | i252 ;)
+      entry 1:19 (5 ; | i15000130 ; | i719 ;)
+      entry 1:19 (10 ; | i15000220 ; | i258 ;)
+      entry 1:19 (7 ; | i15000150 ; | i710 ;)
+      entry 1:19 (12 ; | i15000150 ; | i717 ;)
+      entry 1:19 (6 ; | i10010744 ; | i69696969 ;)
+      entry 1:19 (8 ; | i15000170 ; | i11810000 ;)
+      entry 1:19 (11 ; | i15000270 ; | i11810000 ;)
+      exit  1:20 ()
+      cond -> 21: 37 0 CALL1 REG 1 >= 27 CALL0 REG 1 >= || ;
+      cond -> 21: 33 CALL0 REG 1 >= ;
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 22: 23 CALL0 opA7 0 >= ;
+      cond -> 20: opAF 1 >= ;
+      cond -> 30: opAF 2 >= ;
+      cond -> 29: opAF 4 >= ;
+      cond -> 31: opAF 12 >= ;
+      cond -> 31: opAF 7 >= REG 15 i706 CALL1 opA8 1 >= && ;
+      cond -> 67: opAF 7 >= opB7 opB0 0 >= && ;
+      cond -> 32: opAF 8 >= ;
+      cond -> 50: opAF 10 >= ;
+      cond -> 33: opAF 5 >= ;
+      cond -> 47: opAF 3 >= ;
+      cond -> 22: opAF 9 >= ;
+      cond -> 51: opAF 11 >= ;
+      cond -> 5: opAF 6 >= ;
+    state 5:
+      entry 1:72 ()
+      entry 1:0 ("Open_covenant_menu" ;)
+      cond -> 6: 56 CALL0 REG 1 >= ;
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 i180 CALL1 REG 0 >= ;
+    state 6:
+      entry 1:67 ()
+      cond -> 7: 15 i4084 CALL1 REG 1 >= ;
+    state 7:
+      entry 1:75 ()
+      cond -> 8: 59 CALL0 REG 0 >= ;
+    state 8:
+      cond -> 9: 45 11 0 8 CALL3 REG 1 >= opB7 15 i11510596 CALL1 REG 0 >= 15 i11510580 CALL1 REG 0 >= || && ;
+      cond -> 10: 45 11 0 9 CALL3 REG 1 >= opB7 15 i11400596 CALL1 REG 0 >= && ;
+      cond -> 11: 45 11 0 4 CALL3 REG 1 >= opB7 15 i11600594 CALL1 REG 0 >= && ;
+      cond -> 12: 45 11 0 7 CALL3 REG 1 >= opB7 15 i11200592 CALL1 REG 0 >= && ;
+      cond -> 13: 45 11 0 6 CALL3 REG 1 >= opB7 15 i11310592 CALL1 REG 0 >= 15 i11310580 CALL1 REG 0 >= || && ;
+      cond -> 14: 45 11 0 5 CALL3 REG 1 >= opB7 15 i11320581 CALL1 REG 0 >= && ;
+      cond -> 15: 45 11 0 2 CALL3 REG 1 >= ;
+      cond -> 16: 45 11 0 3 CALL3 REG 1 >= opB7 15 i11010594 CALL1 REG 0 >= && ;
+      cond -> 18: 1 ;
+    state 9:
+      entry 1:11 (i11510596 ; | 1 ;)
+      entry 1:11 (i11510580 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 10:
+      entry 1:11 (i11400596 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 11:
+      entry 1:11 (i11600594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 12:
+      entry 1:11 (i71200047 ; | 1 ;)
+      entry 1:11 (i11200592 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 13:
+      entry 1:11 (i11310592 ; | 1 ;)
+      entry 1:11 (i11310580 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 14:
+      entry 1:11 (i11320592 ; | 1 ;)
+      entry 1:11 (i11320581 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 15:
+      entry 1:11 (i11510595 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 16:
+      entry 1:11 (i11010594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 17:
+      entry 1:11 (i11010594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 18:
+      entry 1:17 (7 ; | i10010729 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:6 (-1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 19: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 19: opAF 1 >= opB7 opB0 0 >= && ;
+    state 19:
+      entry 1:35 ()
+      entry 1:6 (-1 ;)
+      entry 1:39 ()
+      entry 1:11 (i760 ; | 0 ;)
+      cond -> 4: 1 ;
+    state 20:
+      entry 1:31 ()
+      entry 1:0 ("ソウルショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 23 CALL1 REG 0 >= ;
+    state 21:
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      entry 1:12 ()
+      entry 1:0 ("リスト強制開放" ;)
+      entry 1:43 ()
+      cond -> 41: 1 ;
+    state 22:
+      entry 1:43 ()
+      cond -> 21: 1 ;
+    state 23:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　最初" ;)
+      cond -> 25: 1 ;
+    state 24:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:40 ()
+      entry 1:53 (26 ;)
+      cond -> 23: 1 ;
+    state 25:
+      entry 1:0 ("最初" ;)
+      cond -> 27: 14 CALL0 opA7 1 >= REG 37 0 CALL1 REG 1 >= && REG 32 CALL0 opAE 1 >= && REG 31 CALL0 opA8 0 >= && REG 3 CALL0 opA9 0 >= && REG 26 CALL0 opAA 0 >= && REG 19 CALL0 opAB 0 >= && REG 8 CALL0 opAC 45 == && REG 1 CALL0 opAD 2 == && ;
+      cond -> 27: opAF 1 >= opB7 opB0 opB1 || opB2 || opB3 1 >= || opB4 45 < || opB5 2 < || && ;
+      cond -> 1: 38 2 0 CALL2 REG 1 >= opB7 37 1 CALL1 REG 1 >= && ;
+      cond -> 28: opAF 0 >= opB7 opB6 1 >= && REG opB0 0 >= && REG opB1 0 >= && REG opB2 0 >= && REG opB3 0 >= && REG opB4 45 == && REG opB5 2 == && REG 37 1 CALL1 1 >= && ;
+      cond -> 26: 4 CALL0 REG 1 >= opB7 opB4 45 == && REG opB5 2 == && REG opAF 1 >= && REG 37 1 CALL1 1 >= && ;
+    state 26:
+      entry 1:6 (-1 ;)
+      cond -> 24: 1 ;
+    state 27:
+      entry 1:6 (-1 ;)
+      cond -> 25: 1 ;
+    state 28:
+      entry 1:6 (i10010182 ;)
+      cond -> 25: 1 ;
+    state 29:
+      entry 1:23 ()
+      entry 1:0 ("修理ショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 12 CALL1 REG 0 >= ;
+    state 30:
+      entry 1:24 (0 ;)
+      entry 1:0 ("武器強化" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 13 CALL1 REG 0 >= ;
+    state 31:
+      entry 1:41 ()
+      entry 1:0 ("ワープメニューを開く" ;)
+      cond -> 63: 51 CALL0 REG 1 >= ;
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 36 CALL1 REG 0 >= ;
+    state 32:
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 65: 35 CALL0 REG 8 >= ;
+      cond -> 40: 29 10 CALL1 REG 1 == ;
+      cond -> 39: 38 0 4 CALL2 REG 1 >= ;
+      cond -> 64: 38 0 2 CALL2 REG 1 >= opB7 15 i257 CALL1 REG 0 >= && ;
+      cond -> 34: 1 ;
+    state 33:
+      entry 1:28 (i10000 ; | i10099 ;)
+      entry 1:0 ("魔法装備ショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 25 CALL1 REG 0 >= ;
+    state 34:
+      entry 1:17 (8 ; | i10010741 ; | 3 ; | 4 ; | 2 ;)
+      cond -> 37: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 37: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 38: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 36: opAF 1 >= opB7 opB0 0 >= && ;
+      cond -> 35: opAF 2 >= opB7 opB0 0 >= && ;
+    state 35:
+      entry 1:0 ("人間性を捧げない" ;)
+      cond -> 38: 1 ;
+    state 36:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:11 (i760 ; | 1 ;)
+      entry 1:40 ()
+      cond -> 38: 1 ;
+    state 37:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 38:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　リストへ" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 15 i760 CALL1 REG 0 >= ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+    state 39:
+      entry 1:17 (7 ; | i10010723 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("これ以上捧げられない　解放後" ;)
+      entry 1:6 (-1 ;)
+      cond -> 45: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 45: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 44: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 44: opAF 0 >= opB7 opB0 0 >= && ;
+    state 40:
+      entry 1:17 (7 ; | i10010722 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("人間性がない　リストから" ;)
+      entry 1:6 (-1 ;)
+      cond -> 42: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 42: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 43: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 43: opAF 0 >= opB7 opB0 0 >= && ;
+    state 41:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマーをクリア　待機へ" ;)
+      cond -> 1: 1 ;
+    state 42:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 43:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 44:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 45:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 46:
+      entry 1:42 ()
+      entry 1:35 ()
+      entry 1:6 (-1 ;)
+      entry 1:39 ()
+      entry 1:11 (i760 ; | 0 ;)
+      cond -> 21: 37 0 CALL1 REG 1 >= ;
+      cond -> 21: 1 CALL0 REG 8 != 34 CALL0 REG 1 < || ;
+      cond -> 4: 37 1 CALL1 REG 1 >= ;
+    state 47:
+      entry 1:24 (10 ;)
+      entry 1:0 ("防具強化" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 13 CALL1 REG 0 >= ;
+    state 48:
+      entry 1:6 (-1 ;)
+      cond -> 1: 1 ;
+    state 49:
+      entry 1:32 ()
+      entry 1:0 ("メッセージボックス閉じる" ;)
+      entry 1:43 ()
+      cond -> 21: 1 ;
+    state 50:
+      entry 1:0 ("倉庫" ;)
+      entry 1:30 ()
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 26 CALL1 REG 0 >= ;
+    state 51:
+      entry 1:0 ("亡者から復活する" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 68: 15 i751 CALL1 REG 1 >= ;
+      cond -> 57: 35 CALL0 REG 0 >= ;
+      cond -> 58: 29 10 CALL1 REG 1 == ;
+      cond -> 52: 1 ;
+    state 52:
+      entry 1:17 (8 ; | i10010732 ; | 3 ; | 4 ; | 2 ;)
+      cond -> 55: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 55: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 53: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 66: opAF 1 >= opB7 opB0 0 >= && ;
+      cond -> 53: opAF 2 >= opB7 opB0 0 >= && ;
+    state 53:
+      entry 1:0 ("人間性を捧げない" ;)
+      cond -> 56: 1 ;
+    state 54:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:61 ()
+      entry 1:63 (3 ;)
+      entry 1:62 (25 ;)
+      entry 1:47 (10 ; | 1 ; | 1 ;)
+      cond -> 55: 27 CALL0 REG 1 >= ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+      cond -> 56: 25 53 CALL1 REG 0 >= opB7 15 i764 CALL1 REG 0 >= && ;
+    state 55:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 56:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　リストへ" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+    state 57:
+      entry 1:17 (7 ; | i10010730 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("亡者ではない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 62: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 62: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 61: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 61: opAF 0 >= opB7 opB0 0 >= && ;
+    state 58:
+      entry 1:17 (7 ; | i10010731 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("人間性がない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 59: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 60: opAF 0 >= opB7 opB0 0 >= && ;
+    state 59:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 60:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 61:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 62:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 63:
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      entry 1:12 ()
+      entry 1:0 ("リスト強制開放" ;)
+      cond -> 41: 1 ;
+    state 64:
+      entry 1:17 (7 ; | i10010724 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("これ以上捧げられない　解放前" ;)
+      entry 1:6 (-1 ;)
+      cond -> 45: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 45: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 44: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 44: opAF 0 >= opB7 opB0 0 >= && ;
+    state 65:
+      entry 1:17 (7 ; | i10010725 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("亡者のときは注ぎ火できない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 42: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 42: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 43: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 43: opAF 0 >= opB7 opB0 0 >= && ;
+    state 66:
+      entry 1:11 (i762 ; | 1 ;)
+      entry 1:11 (i764 ; | 1 ;)
+      cond -> 55: 27 CALL0 REG 1 >= ;
+      cond -> 55: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 54: 15 i762 CALL1 REG 0 >= ;
+    state 67:
+      entry 1:17 (7 ; | i10010712 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("ワープできない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 49: 37 0 CALL1 opA7 1 >= 33 CALL0 opA8 1 >= || ;
+      cond -> 59: opAF 1 >= opB0 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA9 1 >= REG 21 CALL0 opAA 0 >= && ;
+      cond -> 60: opB1 0 >= opB7 opB2 0 >= && ;
+    state 68:
+      entry 1:17 (7 ; | i10010736 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("呪われている" ;)
+      entry 1:6 (-1 ;)
+      cond -> 59: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 60: opAF 0 >= opB7 opB0 0 >= && ;
+==== N:\FRPG\data\INTERROOT_x64\script\talk\t181001.esd (id 6, 23004 bytes) ====
+  -- state group 1: 69 states
+    state 0:
+      cond -> 25: 1 ;
+    state 1:
+      entry 1:0 ("待機" ;)
+      entry 1:38 (10 ;)
+      cond -> 25: 38 0 0 CALL2 REG 1 >= ;
+      cond -> 3: 37 0 CALL1 REG 1 >= REG 32 CALL0 opAE 1 >= && REG 31 CALL0 opA8 0 >= && REG 3 CALL0 opA9 0 >= && REG 26 CALL0 opAA 0 >= && REG 19 CALL0 opAB 0 >= && REG 8 CALL0 opAC 45 == && REG 1 CALL0 opAD d3.4 == && REG 14 CALL0 opA7 1 >= && ;
+      cond -> 3: opAF 1 >= opB7 opB0 opB1 || opB2 || opB3 1 >= || opB4 45 < || opB5 d3.4 < || && ;
+      cond -> 48: 34 CALL0 REG 1 < opB7 opAF 1 >= && ;
+      cond -> 2: opAF 0 >= opB7 opB6 1 >= && REG opB0 0 >= && REG opB1 0 >= && REG opB2 0 >= && REG opB3 0 >= && REG opB4 45 == && REG opB5 d3.4 == && REG 37 1 CALL1 REG 1 >= && REG 34 CALL0 1 > && ;
+      cond -> 46: 4 CALL0 REG 1 >= opB7 opB4 45 == && REG opB5 d3.4 == && REG opAF 1 >= && REG 37 1 CALL1 1 >= && ;
+    state 2:
+      entry 1:6 (i10010183 ;)
+      cond -> 1: 1 ;
+    state 3:
+      entry 1:6 (-1 ;)
+      cond -> 1: 1 ;
+    state 4:
+      entry 1:10 (0 ; | 0 ; | 0 ;)
+      entry 1:0 ("篝火リスト" ;)
+      entry 1:50 (0 ;)
+      entry 1:19 (9 ; | i15000005 ; | -1 ;)
+      entry 1:19 (1 ; | i15000100 ; | i11810000 ;)
+      entry 1:19 (2 ; | i15000111 ; | i250 ;)
+      entry 1:19 (3 ; | i15000112 ; | i251 ;)
+      entry 1:19 (4 ; | i15000120 ; | i252 ;)
+      entry 1:19 (5 ; | i15000130 ; | i719 ;)
+      entry 1:19 (10 ; | i15000220 ; | i258 ;)
+      entry 1:19 (7 ; | i15000150 ; | i710 ;)
+      entry 1:19 (12 ; | i15000150 ; | i717 ;)
+      entry 1:19 (6 ; | i10010744 ; | i69696969 ;)
+      entry 1:19 (8 ; | i15000170 ; | i11810000 ;)
+      entry 1:19 (11 ; | i15000270 ; | i11810000 ;)
+      exit  1:20 ()
+      cond -> 21: 37 0 CALL1 REG 1 >= 27 CALL0 REG 1 >= || ;
+      cond -> 21: 33 CALL0 REG 1 >= ;
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 22: 23 CALL0 opA7 0 >= ;
+      cond -> 20: opAF 1 >= ;
+      cond -> 30: opAF 2 >= ;
+      cond -> 29: opAF 4 >= ;
+      cond -> 31: opAF 12 >= ;
+      cond -> 31: opAF 7 >= REG 15 i706 CALL1 opA8 1 >= && ;
+      cond -> 67: opAF 7 >= opB7 opB0 0 >= && ;
+      cond -> 32: opAF 8 >= ;
+      cond -> 50: opAF 10 >= ;
+      cond -> 33: opAF 5 >= ;
+      cond -> 47: opAF 3 >= ;
+      cond -> 22: opAF 9 >= ;
+      cond -> 51: opAF 11 >= ;
+      cond -> 5: opAF 6 >= ;
+    state 5:
+      entry 1:72 ()
+      entry 1:0 ("Open_covenant_menu" ;)
+      cond -> 6: 56 CALL0 REG 1 >= ;
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 i180 CALL1 REG 0 >= ;
+    state 6:
+      entry 1:67 ()
+      cond -> 7: 15 i4084 CALL1 REG 1 >= ;
+    state 7:
+      entry 1:75 ()
+      cond -> 8: 59 CALL0 REG 0 >= ;
+    state 8:
+      cond -> 9: 45 11 0 8 CALL3 REG 1 >= opB7 15 i11510596 CALL1 REG 0 >= 15 i11510580 CALL1 REG 0 >= || && ;
+      cond -> 10: 45 11 0 9 CALL3 REG 1 >= opB7 15 i11400596 CALL1 REG 0 >= && ;
+      cond -> 11: 45 11 0 4 CALL3 REG 1 >= opB7 15 i11600594 CALL1 REG 0 >= && ;
+      cond -> 12: 45 11 0 7 CALL3 REG 1 >= opB7 15 i11200592 CALL1 REG 0 >= && ;
+      cond -> 13: 45 11 0 6 CALL3 REG 1 >= opB7 15 i11310592 CALL1 REG 0 >= 15 i11310580 CALL1 REG 0 >= || && ;
+      cond -> 14: 45 11 0 5 CALL3 REG 1 >= opB7 15 i11320581 CALL1 REG 0 >= && ;
+      cond -> 15: 45 11 0 2 CALL3 REG 1 >= ;
+      cond -> 16: 45 11 0 3 CALL3 REG 1 >= opB7 15 i11010594 CALL1 REG 0 >= && ;
+      cond -> 18: 1 ;
+    state 9:
+      entry 1:11 (i11510596 ; | 1 ;)
+      entry 1:11 (i11510580 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 10:
+      entry 1:11 (i11400596 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 11:
+      entry 1:11 (i11600594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 12:
+      entry 1:11 (i71200047 ; | 1 ;)
+      entry 1:11 (i11200592 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 13:
+      entry 1:11 (i11310592 ; | 1 ;)
+      entry 1:11 (i11310580 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 14:
+      entry 1:11 (i11320592 ; | 1 ;)
+      entry 1:11 (i11320581 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 15:
+      entry 1:11 (i11510595 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 16:
+      entry 1:11 (i11010594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 17:
+      entry 1:11 (i11010594 ; | 1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 18: 25 63 CALL1 REG 0 >= ;
+    state 18:
+      entry 1:17 (7 ; | i10010729 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:6 (-1 ;)
+      cond -> 21: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i180 < || 1 CALL0 REG 8 < || ;
+      cond -> 19: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 19: opAF 1 >= opB7 opB0 0 >= && ;
+    state 19:
+      entry 1:35 ()
+      entry 1:6 (-1 ;)
+      entry 1:39 ()
+      entry 1:11 (i760 ; | 0 ;)
+      cond -> 4: 1 ;
+    state 20:
+      entry 1:31 ()
+      entry 1:0 ("ソウルショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 23 CALL1 REG 0 >= ;
+    state 21:
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      entry 1:12 ()
+      entry 1:0 ("リスト強制開放" ;)
+      entry 1:43 ()
+      cond -> 41: 1 ;
+    state 22:
+      entry 1:43 ()
+      cond -> 21: 1 ;
+    state 23:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　最初" ;)
+      cond -> 25: 1 ;
+    state 24:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:40 ()
+      entry 1:53 (26 ;)
+      cond -> 23: 1 ;
+    state 25:
+      entry 1:0 ("最初" ;)
+      cond -> 27: 14 CALL0 opA7 1 >= REG 37 0 CALL1 REG 1 >= && REG 32 CALL0 opAE 1 >= && REG 31 CALL0 opA8 0 >= && REG 3 CALL0 opA9 0 >= && REG 26 CALL0 opAA 0 >= && REG 19 CALL0 opAB 0 >= && REG 8 CALL0 opAC 45 == && REG 1 CALL0 opAD 2 == && ;
+      cond -> 27: opAF 1 >= opB7 opB0 opB1 || opB2 || opB3 1 >= || opB4 45 < || opB5 2 < || && ;
+      cond -> 1: 38 2 0 CALL2 REG 1 >= opB7 37 1 CALL1 REG 1 >= && ;
+      cond -> 28: opAF 0 >= opB7 opB6 1 >= && REG opB0 0 >= && REG opB1 0 >= && REG opB2 0 >= && REG opB3 0 >= && REG opB4 45 == && REG opB5 2 == && REG 37 1 CALL1 1 >= && ;
+      cond -> 26: 4 CALL0 REG 1 >= opB7 opB4 45 == && REG opB5 2 == && REG opAF 1 >= && REG 37 1 CALL1 1 >= && ;
+    state 26:
+      entry 1:6 (-1 ;)
+      cond -> 24: 1 ;
+    state 27:
+      entry 1:6 (-1 ;)
+      cond -> 25: 1 ;
+    state 28:
+      entry 1:6 (i10010182 ;)
+      cond -> 25: 1 ;
+    state 29:
+      entry 1:23 ()
+      entry 1:0 ("修理ショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 12 CALL1 REG 0 >= ;
+    state 30:
+      entry 1:24 (0 ;)
+      entry 1:0 ("武器強化" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 13 CALL1 REG 0 >= ;
+    state 31:
+      entry 1:41 ()
+      entry 1:0 ("ワープメニューを開く" ;)
+      cond -> 63: 51 CALL0 REG 1 >= ;
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 36 CALL1 REG 0 >= ;
+    state 32:
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 65: 35 CALL0 REG 8 >= ;
+      cond -> 40: 29 10 CALL1 REG 1 == ;
+      cond -> 39: 38 0 4 CALL2 REG 1 >= ;
+      cond -> 64: 38 0 2 CALL2 REG 1 >= opB7 15 i257 CALL1 REG 0 >= && ;
+      cond -> 34: 1 ;
+    state 33:
+      entry 1:28 (i10000 ; | i10099 ;)
+      entry 1:0 ("魔法装備ショップ" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 25 CALL1 REG 0 >= ;
+    state 34:
+      entry 1:17 (8 ; | i10010741 ; | 3 ; | 4 ; | 2 ;)
+      cond -> 37: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 37: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 38: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 36: opAF 1 >= opB7 opB0 0 >= && ;
+      cond -> 35: opAF 2 >= opB7 opB0 0 >= && ;
+    state 35:
+      entry 1:0 ("人間性を捧げない" ;)
+      cond -> 38: 1 ;
+    state 36:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:11 (i760 ; | 1 ;)
+      entry 1:40 ()
+      cond -> 38: 1 ;
+    state 37:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 38:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　リストへ" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 15 i760 CALL1 REG 0 >= ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+    state 39:
+      entry 1:17 (7 ; | i10010723 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("これ以上捧げられない　解放後" ;)
+      entry 1:6 (-1 ;)
+      cond -> 45: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 45: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 44: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 44: opAF 0 >= opB7 opB0 0 >= && ;
+    state 40:
+      entry 1:17 (7 ; | i10010722 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("人間性がない　リストから" ;)
+      entry 1:6 (-1 ;)
+      cond -> 42: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 42: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 43: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 43: opAF 0 >= opB7 opB0 0 >= && ;
+    state 41:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマーをクリア　待機へ" ;)
+      cond -> 1: 1 ;
+    state 42:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 43:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 44:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 45:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 46:
+      entry 1:42 ()
+      entry 1:35 ()
+      entry 1:6 (-1 ;)
+      entry 1:39 ()
+      entry 1:11 (i760 ; | 0 ;)
+      cond -> 21: 37 0 CALL1 REG 1 >= ;
+      cond -> 21: 1 CALL0 REG 8 != 34 CALL0 REG 1 < || ;
+      cond -> 4: 37 1 CALL1 REG 1 >= ;
+    state 47:
+      entry 1:24 (10 ;)
+      entry 1:0 ("防具強化" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 13 CALL1 REG 0 >= ;
+    state 48:
+      entry 1:6 (-1 ;)
+      cond -> 1: 1 ;
+    state 49:
+      entry 1:32 ()
+      entry 1:0 ("メッセージボックス閉じる" ;)
+      entry 1:43 ()
+      cond -> 21: 1 ;
+    state 50:
+      entry 1:0 ("倉庫" ;)
+      entry 1:30 ()
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 49: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || 34 CALL0 REG 1 < || ;
+      cond -> 4: 25 26 CALL1 REG 0 >= ;
+    state 51:
+      entry 1:0 ("亡者から復活する" ;)
+      cond -> 49: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || ;
+      cond -> 68: 15 i751 CALL1 REG 1 >= ;
+      cond -> 57: 35 CALL0 REG 0 >= ;
+      cond -> 58: 29 10 CALL1 REG 1 == ;
+      cond -> 52: 1 ;
+    state 52:
+      entry 1:17 (8 ; | i10010732 ; | 3 ; | 4 ; | 2 ;)
+      cond -> 55: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 55: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 53: 22 CALL0 opA7 0 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 66: opAF 1 >= opB7 opB0 0 >= && ;
+      cond -> 53: opAF 2 >= opB7 opB0 0 >= && ;
+    state 53:
+      entry 1:0 ("人間性を捧げない" ;)
+      cond -> 56: 1 ;
+    state 54:
+      entry 1:0 ("人間性を捧げた" ;)
+      entry 1:61 ()
+      entry 1:63 (3 ;)
+      entry 1:62 (25 ;)
+      entry 1:47 (10 ; | 1 ; | 1 ;)
+      cond -> 55: 27 CALL0 REG 1 >= ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+      cond -> 56: 25 53 CALL1 REG 0 >= opB7 15 i764 CALL1 REG 0 >= && ;
+    state 55:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 56:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア　リストへ" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+      cond -> 1: 1 CALL0 opA7 8 != 33 CALL0 REG 1 >= || 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || opAF 8 < || || ;
+    state 57:
+      entry 1:17 (7 ; | i10010730 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("亡者ではない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 62: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 62: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 61: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 61: opAF 0 >= opB7 opB0 0 >= && ;
+    state 58:
+      entry 1:17 (7 ; | i10010731 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("人間性がない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 59: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 60: opAF 0 >= opB7 opB0 0 >= && ;
+    state 59:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 60:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 61:
+      entry 1:36 ()
+      entry 1:0 ("会話タイマークリア" ;)
+      entry 1:35 ()
+      entry 1:18 ()
+      cond -> 4: 1 ;
+    state 62:
+      entry 1:18 ()
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      cond -> 4: 1 ;
+    state 63:
+      entry 1:8 (0 ;)
+      entry 1:9 ()
+      entry 1:12 ()
+      entry 1:0 ("リスト強制開放" ;)
+      cond -> 41: 1 ;
+    state 64:
+      entry 1:17 (7 ; | i10010724 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("これ以上捧げられない　解放前" ;)
+      entry 1:6 (-1 ;)
+      cond -> 45: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 45: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 44: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 44: opAF 0 >= opB7 opB0 0 >= && ;
+    state 65:
+      entry 1:17 (7 ; | i10010725 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("亡者のときは注ぎ火できない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 42: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 42: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 43: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 43: opAF 0 >= opB7 opB0 0 >= && ;
+    state 66:
+      entry 1:11 (i762 ; | 1 ;)
+      entry 1:11 (i764 ; | 1 ;)
+      cond -> 55: 27 CALL0 REG 1 >= ;
+      cond -> 55: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 54: 15 i762 CALL1 REG 0 >= ;
+    state 67:
+      entry 1:17 (7 ; | i10010712 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("ワープできない" ;)
+      entry 1:6 (-1 ;)
+      cond -> 49: 37 0 CALL1 opA7 1 >= 33 CALL0 opA8 1 >= || ;
+      cond -> 59: opAF 1 >= opB0 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA9 1 >= REG 21 CALL0 opAA 0 >= && ;
+      cond -> 60: opB1 0 >= opB7 opB2 0 >= && ;
+    state 68:
+      entry 1:17 (7 ; | i10010736 ; | 1 ; | 0 ; | 2 ;)
+      entry 1:0 ("呪われている" ;)
+      entry 1:6 (-1 ;)
+      cond -> 59: 37 0 CALL1 REG 1 >= 33 CALL0 REG 1 >= || 27 CALL0 REG 1 >= || ;
+      cond -> 59: 31 CALL0 REG 3 CALL0 REG || 26 CALL0 REG || 19 CALL0 REG 1 >= || 8 CALL0 REG i120 < || 1 CALL0 REG 8 < || ;
+      cond -> 60: 22 CALL0 opA7 1 >= REG 21 CALL0 opA8 0 >= && ;
+      cond -> 60: opAF 0 >= opB7 opB0 0 >= && ;
+
+==== command frequency ====
+  1:0  x82
+  1:11  x51
+  1:6  x45
+  1:18  x26
+  1:19  x24
+  1:17  x23
+  1:8  x21
+  1:9  x21
+  1:36  x18
+  1:35  x16
+  1:1  x15
+  1:67  x7
+  1:43  x6
+  1:39  x4
+  1:12  x4
+  1:40  x4
+  1:24  x4
+  1:5  x2
+  1:38  x2
+  1:10  x2
+  1:50  x2
+  1:20  x2
+  1:72  x2
+  1:75  x2
+  1:31  x2
+  1:53  x2
+  1:23  x2
+  1:41  x2
+  1:28  x2
+  1:42  x2
+  1:32  x2
+  1:30  x2
+  1:61  x2
+  1:63  x2
+  1:62  x2
+  1:47  x2
+
+==== condition function frequency ====
+  fn1  x123
+  fn3  x103
+  fn8  x98
+  fn26  x89
+  fn31  x87
+  fn19  x87
+  fn0  x52
+  fn33  x48
+  fn27  x29
+  fn22  x25
+  fn34  x22
+  fn21  x22
+  fn63  x21
+  fn2  x19
+  fn4  x17
+  fn14  x15
+  fn5  x14
+  fn32  x5
+  fn23  x4
+  fn13  x4
+  fn35  x4
+  fn10  x4
+  fn56  x2
+  fn59  x2
+  fn9  x2
+  fn7  x2
+  fn6  x2
+  fn12  x2
+  fn51  x2
+  fn36  x2
+  fn25  x2
+  fn53  x2
