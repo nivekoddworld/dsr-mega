@@ -88,6 +88,7 @@ edits the real game files in place at launch. The rules we follow:
 
 - [`plans/`](plans/) — design plans and proposals
 - [`avalonia/`](avalonia/) — Avalonia animation notes for the mod-loader UI
+- [`../mod-loader/CLI.md`](../mod-loader/CLI.md) — mod loader CLI, launch rules and the save manager
 - [`research/`](research/) — reverse-engineering notes and ESD dumps
 - [`mod-framework-architecture.md`](mod-framework-architecture.md) — DS1Mod framework architecture
 - [`MOVED.md`](MOVED.md) — old path → new path after the repo reorganization

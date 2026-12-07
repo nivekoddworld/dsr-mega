@@ -45,6 +45,8 @@ Entry point: `DS1MegaRando.UI` → `MegaRandomizer.cs` orchestrates everything.
 
 **DS1Mod Framework** — a `dinput8.dll` sideloader that runs .NET 10 code inside the DSR process. Mods implement `IGameMod` and are hot-loaded from `<game>/mods/` at startup. The randomizer UI has a MODS tab for installing/removing mods.
 
+**DarkSoulsModLoader save state** — the Avalonia mod manager also owns named, opaque whole-file copies of `DRAKS0005.sl2` (no decryption or parsing). While its GUI is open it is the single owner of save state and serves save commands over a named pipe; CLI calls forward to it, so an open Saves page refreshes without a restart. Every load backs up the live save first.
+
 ## Key Files — Randomizer
 
 | File | Role |
@@ -73,6 +75,23 @@ Entry point: `DS1MegaRando.UI` → `MegaRandomizer.cs` orchestrates everything.
 | `mod-framework/DS1Mod.Modding/GamePatch.cs` | DCX round-trip + backup wrapper for PARAM/FMG/EMEVD/Lua/ESD edits |
 | `mod-framework/DS1Mod.Modding/EsdEditor.cs` | Fluent editor for talk ESD (dialog/bonfire menus) with verified condition functions |
 | `mod-framework/DS1Mod.Modding/ActionEsd.cs` | Fluent editor for action ESD (player/enemy animation states) with verified function IDs |
+
+## Key Files — Mod Loader / Save Manager
+
+| File | Role |
+|---|---|
+| `mod-loader/src/Cli/CliOptions.cs` | All CLI flags and `--help`; save actions are `--save-list`, `--save-status`, `--save-import`, `--save-load`, `--save-rename`, `--save-delete`, `--save-backup-list` |
+| `mod-loader/src/Cli/CliRunner.cs` | Save actions run before game-dir resolution and go through `SaveCommandGateway` |
+| `mod-loader/src/Services/Saves/SaveCommandExecutor.cs` | Resolves profile/folder/live save, executes one command, persists selection |
+| `mod-loader/src/Services/Saves/SaveRepository.cs` | Opaque file copies, timestamped backup-on-load, retention pruning, rename/delete |
+| `mod-loader/src/Services/Saves/SaveCoordination.cs` | Owner lock, named-pipe server/client, config lock, UI-thread refresh, owner/standalone gateway |
+| `mod-loader/src/Services/Saves/SaveLiveLocator.cs` | Finds `DRAKS0005.sl2` under Documents / OneDrive / Steam ID folder; `--save-live` override |
+| `mod-loader/src/Services/Saves/SavePathRules.cs` | Profile/folder/name validation, default roots, path containment |
+| `mod-loader/src/ViewModels/SavesPageViewModel.cs` | Saves page state, actions, JSON payload DTOs |
+| `mod-loader/src/Views/SavesPage.axaml` | Saves page UI (live status, profiles, states, backups, storage settings) |
+| `mod-loader/tests/save-roundtrip.ps1` | Repeatable headless round-trip against temp dirs and a dummy save |
+| `mod-loader/CLI.md` | Full save-manager CLI reference and coordination rules |
+| `mod-loader/src/Services/ConfigService.cs` | `AppConfig.Save*` fields and `DARKSOULSMODLOADER_DATA_DIR` test/portable override |
 
 ## Bundled Mods
 
@@ -123,6 +142,12 @@ Modders can use the ESD editing framework to build:
 7. **GoofyDemon mood flags use m18_01 section-5 range (`11815700..09`)** — section 7 is not allocated by the game, which is why an earlier build showed no HUD text. Always use flags from an allocated section for EMEVD bridging.
 
 8. **Arxan DRM is disabled at game launch** — `modloader.cpp` calls `dearxan_neuter_arxan()` (FFI to dearxan crate) before game logic runs. This disables all Arxan integrity checks. Requires linking against `dearxan.lib` (pre-compiled or built from https://github.com/tremwil/dearxan). See `mod-framework/DS1Mod.Injector/ARXAN_SETUP.md` for build instructions.
+
+9. **Savestates are opaque file copies** — never decrypt or parse `DRAKS0005.sl2` here. Import copies the live save; load copies a savestate over it. Every load first writes a timestamped backup into the bounded backup area (default 10 kept) so a load is always reversible.
+
+10. **Exactly one save-state writer** — the open GUI holds `save-owner.lock` and serves commands on a named pipe. A CLI in a second process forwards and prints the owner's JSON/exit code; the owner executes the copy off the UI thread and refreshes the Saves page on the UI thread. No GUI: standalone under `save-config.lock`. Owner present but pipe fails: exit 1, never a silent second writer.
+
+11. **Save loads take effect at the DSR main menu** — DSR holds its own in-memory state while in game. `--save-load` warns when `DarkSoulsRemastered` is running; quit to the main menu (or close the game) before loading, otherwise the game can overwrite the loaded file on exit.
 
 ## ESD (EZState) Editing Framework
 
@@ -234,6 +259,25 @@ repeatable `--content-mod <zip|folder>` and `--code-mod <dll|folder>`, `--revert
 Content mods are loose files (`mod.json` + `files/` mirroring the game folder), applied at launch and backed up
 for revert; the code-mod framework (`dinput8.dll` etc.) is only deployed when a code mod is active.
 Launch logic lives in `mod-loader/src/Services/GameLaunchService.cs`; content mods in `randomizer/DS1MegaRando.IO/ContentModService.cs`.
+
+### Save-state CLI
+
+Agents can snapshot and restore progress without touching mods or the game folder:
+
+```sh
+DarkSoulsModLoader --save-status --json
+DarkSoulsModLoader --save-import --save-profile test --save-name pre-boss --json
+DarkSoulsModLoader --save-load --save-profile test --save-name pre-boss --json
+DarkSoulsModLoader --save-backup-list --json
+DarkSoulsModLoader --save-load --save-backup <id> --json
+```
+
+* Flat flags: `--save-list`, `--save-status`, `--save-import`, `--save-load`, `--save-rename`, `--save-delete`, `--save-backup-list`; selectors `--save-profile`, `--save-folder`, `--save-name`, `--save-new-name`, `--save-backup`; paths `--save-profile-root`, `--save-backup-root`, `--save-live`, `--save-backup-keep`. Exit codes stay 0/1/2.
+* Live save auto-detects `Documents\NBGI\DARK SOULS REMASTERED\<steam id>\DRAKS0005.sl2` (including OneDrive); `--save-live <file|folder>` overrides.
+* Defaults: `%APPDATA%\DarkSoulsModLoader\saves\<profile>\<folder>\<name>.sl2`, backups in `saves-backups\` next to the profile root, 10 kept.
+* One writer: an open GUI owns save state and serves the pipe; CLI calls forward and print the same JSON/exit code, and the Saves page refreshes. No GUI: standalone under `save-config.lock`. Owner present but pipe broken: exit 1, no fallback.
+* Loads only take effect at the DSR main menu. Close the game (or return to the main menu) before `--save-load`; every load backs up the live save first.
+* Round-trip check: `powershell -NoProfile -ExecutionPolicy Bypass -File mod-loader/tests/save-roundtrip.ps1` (temp dirs + dummy save; never the real save).
 
 ## Build
 

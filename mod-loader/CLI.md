@@ -25,6 +25,12 @@ DarkSoulsModLoader --headless --revert
 
 # What is installed / what would happen?
 DarkSoulsModLoader --headless --list --json
+
+# Save manager: poll status, list, import the current save, load it back later
+DarkSoulsModLoader --save-status --json
+DarkSoulsModLoader --save-list --save-profile main --save-folder before-boss --json
+DarkSoulsModLoader --save-import --save-profile main --save-folder before-boss --save-name ornstein --json
+DarkSoulsModLoader --save-load --save-profile main --save-folder before-boss --save-name ornstein --json
 ```
 
 ## Game path (read before your first run)
@@ -67,6 +73,27 @@ Steam vs exe launch is auto-detected from the game folder; force it with `--stea
 | `--json` | One JSON object on stdout; progress goes to stderr. |
 | `--quiet`, `--log-file <path>` | Silence progress / tee it to a file. |
 
+### Save manager options
+
+| Option | Meaning |
+|---|---|
+| `--save-list` | List profiles and savestates in the selected profile/folder. |
+| `--save-status` | Game running state, live save path, last-write time, state/backup counts. Cheap to poll. |
+| `--save-import` | Copy the live save into the selected profile/folder. Optional `--save-name`. |
+| `--save-load` | Copy a savestate (or `--save-backup <id>`) over the live save. **Writes the live save.** |
+| `--save-rename` | Rename a savestate (needs `--save-name` and `--save-new-name`). |
+| `--save-delete` | Delete a savestate (needs `--save-name`). |
+| `--save-backup-list` | List the bounded backup area, newest first. |
+| `--save-profile <name>` | Profile directory. Persists as the owner's selection. |
+| `--save-folder <path>` | Relative folder inside the profile, e.g. `slot1/bosses`. |
+| `--save-name <name>` | Savestate name for import/load/rename/delete. |
+| `--save-new-name <name>` | New name for `--save-rename`. |
+| `--save-backup <id>` | Load a backup instead of a savestate (with `--save-load`). |
+| `--save-profile-root <path>` | Profile root for this command. Default `%APPDATA%\DarkSoulsModLoader\saves`. |
+| `--save-backup-root <path>` | Backup area for this command. Default `<profile-root>-backups`. |
+| `--save-backup-keep <n>` | Keep the newest `n` backups after a load. Default 10, range 1-1000. |
+| `--save-live <path>` | `DRAKS0005.sl2` or its folder. Overrides Documents/OneDrive auto-detect. |
+
 Exit codes: `0` success · `1` failure · `2` usage error. The game's own exit code is in the JSON (`gameExitCode`).
 
 ## What a launch does
@@ -78,6 +105,76 @@ Exit codes: `0` success · `1` failure · `2` usage error. The game's own exit c
 5. With `--revert-on-game-close`: restores every file, removes CLI-installed mods, un-pauses code mods, removes the framework.
 
 If the loader dies mid-session, the next run of the loader (GUI or CLI) cleans up automatically — but only for sessions started with `--revert-on-game-close`, and only when the game is not running.
+
+## Save manager
+
+Savestates are opaque whole-file copies of `DRAKS0005.sl2`. Nothing is decrypted or parsed.
+
+```
+%APPDATA%\DarkSoulsModLoader\saves\<profile>\<folder>\<name>.sl2
+%APPDATA%\DarkSoulsModLoader\saves-backups\<timestamp>.sl2    (default backup area)
+```
+
+A profile is a directory. `--save-folder` selects a nested folder inside it; without one, the
+profile root is used. `--save-profile-root` and `--save-backup-root` override the defaults for a
+single command (the GUI's Storage section can persist them).
+
+The live save is auto-detected under `Documents\NBGI\DARK SOULS REMASTERED\` (including a Steam
+ID subfolder and OneDrive-redirected Documents). If the folder is custom or auto-detect fails,
+pass `--save-live <DRAKS0005.sl2 or its folder>`. Check what was resolved with `--save-status`.
+
+### One owner, many callers
+
+The open GUI is the single owner of save state: config, selected profile, savestates and backups.
+It starts a named-pipe command server at process start.
+
+* A CLI command in a second process detects the owner, forwards the command, waits, prints the
+  owner's identical JSON and exits with the owner's exit code. The owner applies it and refreshes
+  the open **Saves** page without a restart.
+* With no GUI running, the command runs standalone against disk under a config lock file.
+* If an owner exists but the pipe fails or the owner dies mid-command, the CLI exits `1` with a
+  clear error. It does **not** fall back to a second writer.
+* `--save-profile` and `--save-folder` update the owner's persisted selection.
+
+`--json` includes `servedBy` (`owner` or `standalone`), `ownerPid`, `clientPid`,
+`appliedOnUiThread`, and (when the owner handled it) `savesPageLoaded` / `savesPageRefreshes`.
+
+### Loads are reversible
+
+Every `--save-load` first writes a timestamped backup of the live save to the backup area, then
+copies the source over the live save. The backup area is pruned to `--save-backup-keep` (default
+10). `--save-backup-list` lists backups newest first, and `--save-load --save-backup <id>` loads
+one back. If the game is running, the load still happens but the JSON/status warns that it takes
+effect only at the main menu; close the game if you do not want it overwriting the save on exit.
+
+```powershell
+# Import the current save, then load it back later
+DarkSoulsModLoader --save-import --save-profile main --save-name before-boss --json
+DarkSoulsModLoader --save-load --save-profile main --save-name before-boss --json
+
+# Backups
+DarkSoulsModLoader --save-backup-list --json
+DarkSoulsModLoader --save-load --save-backup 20261207-153000-123 --json
+
+# Profile and folder switching, rename, delete
+DarkSoulsModLoader --save-list --save-profile main --save-folder slot1/bosses --json
+DarkSoulsModLoader --save-rename --save-name before-boss --save-new-name before-boss-2 --json
+DarkSoulsModLoader --save-delete --save-name before-boss-2 --json
+
+# Custom live save (OneDrive or a non-default install)
+DarkSoulsModLoader --save-status --save-live "D:\Saves\DARK SOULS REMASTERED" --json
+```
+
+The repo includes a repeatable headless round-trip that uses only temp directories and a dummy
+save (it never touches the real save):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File mod-loader/tests/save-roundtrip.ps1
+```
+
+For isolated manual tests, set `DARKSOULSMODLOADER_DATA_DIR` to a temp folder for both the GUI and
+the CLI. It moves config, the owner lock/pipe name and `saves/` under that folder, so the real
+`%APPDATA%\DarkSoulsModLoader` and real save are untouched.
 
 ## Content mod format
 

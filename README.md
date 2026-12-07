@@ -11,7 +11,7 @@ Everything lives in one of these top-level folders. If you are lost, start here.
 | Folder | What it is | Build / run |
 |---|---|---|
 | `randomizer/` | **DS1 Mega Randomizer** (WPF, .NET 10). 12 projects `DS1MegaRando.*`. The randomizer UI is `randomizer/DS1MegaRando.UI` (it still has a legacy MODS tab; the real mod manager is `mod-loader/`). | `dotnet run --project randomizer/DS1MegaRando.UI` |
-| `mod-loader/` | **DarkSoulsModLoader** — the Avalonia **mod manager + launcher + CLI** (assembly/namespace name is still `DarkSoulsModLoader`). Installs code mods and content mods, launches DSR (Steam or exe). CLI reference: `mod-loader/CLI.md`. | `dotnet run --project mod-loader` |
+| `mod-loader/` | **DarkSoulsModLoader** - the Avalonia **mod manager + launcher + CLI** (assembly/namespace name is still `DarkSoulsModLoader`). Installs code mods and content mods, launches DSR (Steam or exe), and keeps opaque save states/backups. CLI reference: `mod-loader/CLI.md`. | `dotnet run --project mod-loader` |
 | `mod-framework/` | **DS1Mod framework**: C++ `dinput8.dll` injector + .NET host/SDK/core/modding libs that run inside the DSR process. | built by `DS1MegaRando.slnx` / `scripts/build.bat` |
 | `bundled-mods/` | Example/shipped code mods (`DS1Mod.*`, one project each). Own solution: `bundled-mods/DS1Mod.Mods.slnx`. | included in root `.slnx` |
 | `vendor/` | Third-party libraries (SoulsFormats, SoulsIds). Treat as read-only. | |
@@ -64,7 +64,7 @@ A `dinput8.dll` sideloader that bootstraps a .NET 10 runtime inside the DSR proc
 | **mod-framework/DS1Mod.Host** | .NET bootstrapper: scans `mods/`, loads each DLL in its own `AssemblyLoadContext`, drives the event pump |
 | **mod-framework/DS1Mod.Core** | In-process memory access, AOB pointer resolution, event hooks, game reader/writer |
 | **mod-framework/DS1Mod.SDK** | `ModBase` abstract class — the only dependency most mods need |
-| **mod-loader** | Avalonia mod manager + launcher + CLI (`DarkSoulsModLoader`): installs code/content mods, launches DSR via Steam or exe, reverts on exit |
+| **mod-loader** | Avalonia mod manager + launcher + CLI (`DarkSoulsModLoader`): installs code/content mods, launches DSR via Steam or exe, reverts on exit, and manages named whole-file save states with automatic backups |
 | **bundled-mods/DS1Mod.DemoMod** | SDK exercise — hits every API surface |
 | **bundled-mods/DS1Mod.FogLogger** | Logs every fog wall crossed (animation-based detection) |
 | **bundled-mods/DS1Mod.HpLogger** | Polls and logs HP changes each tick |
@@ -326,6 +326,8 @@ Read **this section first**, then only the files listed for your task. Everythin
 | **Check a mod without touching the game** | `mod-loader/CLI.md` | `... --headless --validate --content-mod <path> --json` |
 | **Put the game back to vanilla** | `mod-loader/CLI.md` | `... --headless --revert` |
 | **See what the loader detects** (game dir, Steam, installed mods) | `mod-loader/CLI.md` | `... --headless --list --json` |
+| **Save/reload progress while testing mods** (boss attempt, item route) | `mod-loader/CLI.md` → Save manager | `... --save-import --save-name pre-boss --json`, then `... --save-load --save-name pre-boss --json` |
+| **Check the save manager without touching the real save** | `mod-loader/tests/save-roundtrip.ps1` | `powershell -NoProfile -ExecutionPolicy Bypass -File mod-loader/tests/save-roundtrip.ps1` |
 | **Edit game data from a code mod** (params, events, text, AI) | `docs/writing-a-patcher-mod.md`, `docs/adding-items.md`, `docs/emevd-events.md`, `docs/lua-ai-scripts.md`, `skills/ds1mod-modding.SKILL.md` | build the mod, then test as above |
 | **ESD (dialog / bonfire / animation) edits** | "ESD Modding Patterns" in `CLAUDE.md`, `mod-framework/DS1Mod.Modding/ESD_GUIDE.md` | |
 | **Read game memory / hooks / ImGui overlays** | `skills/ds1mod-memory.SKILL.md`, `docs/imgui-overlay.md`, `mod-framework/DS1Mod.Core/GameHooks.cs` | |
@@ -353,6 +355,25 @@ dotnet run --project mod-loader -- --headless --list --json --game-dir "<path>"
 ```
 
 Steam vs exe launch is auto-detected from the game folder; force it with `--steam` / `--no-steam`.
+
+### Save states (mod testing)
+
+The loader also keeps named, opaque copies of `DRAKS0005.sl2` under
+`%APPDATA%\DarkSoulsModLoader\saves\<profile>\<folder>\<name>.sl2`. Every load first writes a
+timestamped backup to `saves-backups\` (keep count configurable, default 10), so a load is
+reversible.
+
+```
+... --save-import --save-name pre-boss --json     # copy the live save
+... --save-load --save-name pre-boss --json       # restore it (backs up first)
+... --save-backup-list --json                     # list backups
+... --save-load --save-backup <id> --json         # restore a backup
+```
+
+If the manager GUI is already open, these commands forward to it (one writer, page refreshes).
+If it is closed, they run standalone. Loads take effect at the DSR main menu — quit to the menu
+(or close the game) before loading. The save manager never writes the game folder or `mods/`.
+See [`mod-loader/CLI.md`](mod-loader/CLI.md) for paths, profiles, `--save-live` and all flags.
 
 ### Standard workflow for a mod
 
