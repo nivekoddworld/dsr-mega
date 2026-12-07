@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
 using DarkSoulsModLoader.Services;
+using DarkSoulsModLoader.Services.Saves;
 using DS1MegaRando.IO;
 
 namespace DarkSoulsModLoader.Cli;
@@ -61,6 +62,9 @@ public class CliRunner
                 return 0;
             }
 
+            if (_o.IsSaveAction)
+                return await RunSaveAsync();
+
             string? gameDir = await ResolveGameDirAsync();
             if (gameDir == null)
                 return Fail("Game folder not found. Pass --game-dir <path> or set it once in the GUI.", 1);
@@ -108,6 +112,51 @@ public class CliRunner
         if (!string.IsNullOrWhiteSpace(saved) && Directory.Exists(saved)) return saved;
 
         return GameLaunchService.FindDarkSoulsRemastered();
+    }
+
+    // ── Saves ─────────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Save commands do not need a game folder. They either go to the running owner (one writer)
+    /// or run standalone under the config lock; a broken owner is a failure, never a fallback.
+    /// </summary>
+    private async Task<int> RunSaveAsync()
+    {
+        var request = new SaveRequest
+        {
+            Command = _o.SaveCommand ?? "",
+            ProfileRoot = _o.SaveProfileRoot,
+            BackupRoot = _o.SaveBackupRoot,
+            BackupRetention = _o.SaveBackupKeep,
+            LivePath = _o.SaveLivePath,
+            Profile = _o.SaveProfile,
+            Folder = _o.SaveFolder,
+            Name = _o.SaveName,
+            NewName = _o.SaveNewName,
+            Backup = _o.SaveBackup,
+            ClientPid = Environment.ProcessId,
+        };
+
+        try
+        {
+            _log?.WriteLine($"{DateTime.Now:HH:mm:ss} save {request.Command}");
+
+            var response = await SaveCommandGateway.ExecuteAsync(request);
+
+            if (_o.Json) Console.Out.WriteLine(response.Json);
+            else if (!_o.Quiet) Console.WriteLine(response.Human);
+
+            _log?.WriteLine($"{DateTime.Now:HH:mm:ss} save {request.Command} exit {response.ExitCode} ({response.Json.Length} bytes of JSON)");
+            return response.ExitCode;
+        }
+        catch (SaveOwnerUnavailableException ex)
+        {
+            return Fail(ex.Message, 1);
+        }
+        catch (Exception ex)
+        {
+            return Fail(ex.Message, 1);
+        }
     }
 
     // ── Launch ────────────────────────────────────────────────────────────────

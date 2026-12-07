@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DarkSoulsModLoader.Services.Saves;
 
 namespace DarkSoulsModLoader.Cli;
 
@@ -32,16 +33,57 @@ public class CliOptions
     public bool Validate { get; set; }
     public bool List { get; set; }
 
+    // Save manager actions
+    public bool SaveList { get; set; }
+    public bool SaveStatus { get; set; }
+    public bool SaveImport { get; set; }
+    public bool SaveLoad { get; set; }
+    public bool SaveRename { get; set; }
+    public bool SaveDelete { get; set; }
+    public bool SaveBackupList { get; set; }
+
+    // Save manager selectors / paths
+    public string? SaveProfileRoot { get; set; }
+    public string? SaveBackupRoot { get; set; }
+    public int? SaveBackupKeep { get; set; }
+    public string? SaveLivePath { get; set; }
+    public string? SaveProfile { get; set; }
+    public string? SaveFolder { get; set; }
+    public string? SaveName { get; set; }
+    public string? SaveNewName { get; set; }
+    public string? SaveBackup { get; set; }
+
     public string? Error { get; set; }
+
+    /// <summary>True when any --save-* action was requested.</summary>
+    public bool IsSaveAction =>
+        SaveList || SaveStatus || SaveImport || SaveLoad || SaveRename || SaveDelete || SaveBackupList;
+
+    /// <summary>The name used in the save command request.</summary>
+    public string? SaveCommand =>
+        SaveList ? "list" :
+        SaveStatus ? "status" :
+        SaveImport ? "import" :
+        SaveLoad ? "load" :
+        SaveRename ? "rename" :
+        SaveDelete ? "delete" :
+        SaveBackupList ? "backup-list" : null;
+
+    /// <summary>True when any save-manager option (action or selector) was given.</summary>
+    public bool HasSaveOptions =>
+        IsSaveAction ||
+        SaveProfileRoot != null || SaveBackupRoot != null || SaveBackupKeep != null ||
+        SaveLivePath != null || SaveProfile != null || SaveFolder != null ||
+        SaveName != null || SaveNewName != null || SaveBackup != null;
 
     /// <summary>True when the command line asks for a launch (or apply-only) run.</summary>
     public bool WantsLaunch =>
-        !Revert && !Validate && !List && !Help && !Version &&
+        !Revert && !Validate && !List && !Help && !Version && !IsSaveAction &&
         (Launch || UseSteam != null || ContentMods.Count > 0 || CodeMods.Count > 0 ||
          RevertOnGameClose || NoLaunch || NoWait || IncludeInstalled);
 
     /// <summary>True when any non-GUI action was requested (these never open a window).</summary>
-    public bool IsAction => Revert || Validate || List || Help || Version || SaveGameDir;
+    public bool IsAction => Revert || Validate || List || Help || Version || SaveGameDir || IsSaveAction;
 
     public static CliOptions Parse(string[] args)
     {
@@ -94,6 +136,32 @@ public class CliOptions
                 case "--validate": o.Validate = true; break;
                 case "--list": case "--status": o.List = true; break;
 
+                case "--save-list": o.SaveList = true; break;
+                case "--save-status": o.SaveStatus = true; break;
+                case "--save-import": o.SaveImport = true; break;
+                case "--save-load": o.SaveLoad = true; break;
+                case "--save-rename": o.SaveRename = true; break;
+                case "--save-delete": o.SaveDelete = true; break;
+                case "--save-backup-list": o.SaveBackupList = true; break;
+
+                case "--save-profile-root": o.SaveProfileRoot = Next(); break;
+                case "--save-backup-root": o.SaveBackupRoot = Next(); break;
+                case "--save-live": o.SaveLivePath = Next(); break;
+                case "--save-profile": o.SaveProfile = Next(); break;
+                case "--save-folder": o.SaveFolder = Next(); break;
+                case "--save-name": o.SaveName = Next(); break;
+                case "--save-new-name": o.SaveNewName = Next(); break;
+                case "--save-backup": o.SaveBackup = Next(); break;
+                case "--save-backup-keep":
+                {
+                    var v = Next();
+                    if (v != null && int.TryParse(v, out int keep) && keep > 0 && keep <= SavePathRules.MaxBackupRetention)
+                        o.SaveBackupKeep = keep;
+                    else
+                        o.Error ??= $"--save-backup-keep needs a number from 1 to {SavePathRules.MaxBackupRetention}.";
+                    break;
+                }
+
                 default: o.Error ??= $"Unknown argument: {a}  (try --help)"; break;
             }
         }
@@ -110,6 +178,58 @@ public class CliOptions
 
         if (o.Error == null && o.SaveGameDir && string.IsNullOrWhiteSpace(o.GameDir))
             o.Error = "--save-game-dir needs --game-dir <path> (the folder to remember).";
+
+        // Save manager combinations. These are usage errors (exit 2), not runtime failures.
+        int saveActions = new[]
+        {
+            o.SaveList, o.SaveStatus, o.SaveImport, o.SaveLoad,
+            o.SaveRename, o.SaveDelete, o.SaveBackupList,
+        }.Count(x => x);
+
+        if (o.Error == null && saveActions > 1)
+            o.Error = "Use only one --save-* action per command.";
+
+        if (o.Error == null && o.HasSaveOptions && saveActions == 0)
+            o.Error = "Save options need an action: --save-list, --save-status, --save-import, --save-load, --save-rename, --save-delete or --save-backup-list.";
+
+        if (o.Error == null && o.IsSaveAction)
+        {
+            if (o.Revert || o.Validate || o.List || o.SaveGameDir ||
+                o.Launch || o.UseSteam != null || o.ContentMods.Count > 0 || o.CodeMods.Count > 0 ||
+                o.RevertOnGameClose || o.NoLaunch || o.NoWait || o.IncludeInstalled)
+                o.Error = "Save commands cannot be combined with launch, revert, validate or mod-list options.";
+
+            if (o.Error == null && o.SaveLoad && o.SaveName != null && o.SaveBackup != null)
+                o.Error = "--save-load takes --save-name or --save-backup, not both.";
+            if (o.Error == null && o.SaveLoad && o.SaveName == null && o.SaveBackup == null)
+                o.Error = "--save-load needs --save-name <name> or --save-backup <id>.";
+            if (o.Error == null && o.SaveRename && string.IsNullOrWhiteSpace(o.SaveName))
+                o.Error = "--save-rename needs --save-name <name>.";
+            if (o.Error == null && o.SaveRename && string.IsNullOrWhiteSpace(o.SaveNewName))
+                o.Error = "--save-rename needs --save-new-name <name>.";
+            if (o.Error == null && o.SaveDelete && string.IsNullOrWhiteSpace(o.SaveName))
+                o.Error = "--save-delete needs --save-name <name>.";
+            if (o.Error == null && o.SaveBackup != null && !o.SaveLoad)
+                o.Error = "--save-backup is only valid with --save-load.";
+            if (o.Error == null && o.SaveNewName != null && !o.SaveRename)
+                o.Error = "--save-new-name is only valid with --save-rename.";
+        }
+
+        if (o.Error == null && o.HasSaveOptions)
+        {
+            try
+            {
+                if (o.SaveProfile != null) SavePathRules.NormalizeProfileName(o.SaveProfile);
+                if (o.SaveFolder != null) SavePathRules.NormalizeFolder(o.SaveFolder);
+                if (o.SaveName != null) SavePathRules.NormalizeStateName(o.SaveName);
+                if (o.SaveNewName != null) SavePathRules.NormalizeStateName(o.SaveNewName);
+                if (o.SaveBackup != null) SavePathRules.NormalizeBackupId(o.SaveBackup);
+            }
+            catch (ArgumentException ex)
+            {
+                o.Error = ex.Message;
+            }
+        }
 
         return o;
     }
@@ -137,6 +257,32 @@ LAUNCH OPTIONS  (a launch happens when any of these are given, or with --launch)
   --no-launch | --apply-only  apply the mods but do not start the game
   --no-wait                   return as soon as the game is running (changes stay applied)
   --steam-timeout <seconds>   how long to wait for Steam to start the game (default 120)
+
+SAVE MANAGER  (whole-file copies of DRAKS0005.sl2, no decryption or parsing)
+  --save-list                 list profiles and savestates in the selected profile/folder
+  --save-status               game running state, live save path, last write time
+  --save-import               copy the live save into the selected profile/folder
+  --save-load                 copy a savestate (or --save-backup) over the live save.
+                              Always writes a timestamped backup of the live save first.
+  --save-rename               rename a savestate (needs --save-name and --save-new-name)
+  --save-delete               delete a savestate (needs --save-name)
+  --save-backup-list          list the bounded backup area (newest first)
+  --save-profile <name>       profile directory to use (persists as the owner's selection)
+  --save-folder <path>        nested folder inside the profile, e.g. slot1/bosses
+  --save-name <name>          savestate name for import/load/rename/delete
+  --save-new-name <name>      new name for --save-rename
+  --save-backup <id>          load a backup instead of a savestate (with --save-load)
+  --save-profile-root <path>  profile root for this command (default %APPDATA%\DarkSoulsModLoader\saves)
+  --save-backup-root <path>   backup area for this command (default <profile-root>-backups)
+  --save-backup-keep <n>      keep the newest n backups after a load (default 10, 1-1000)
+  --save-live <path>          DRAKS0005.sl2 or its folder; overrides Documents/OneDrive auto-detect
+
+  Save commands coordinate through the running GUI: exactly one instance owns config,
+  profile selection, savestates and backups. A second process forwards its command to the
+  owner and prints the same JSON/exit code. With no GUI running the command runs standalone
+  under a config lock. If an owner exists but the pipe fails, the command exits 1 and does
+  NOT fall back to a second writer. Passing --save-profile or --save-folder updates the open
+  Saves page through the owner's UI thread.
 
 OTHER ACTIONS  (these never open a window)
   --revert                    undo everything: applied content mods, session mods, code-mod
@@ -180,5 +326,15 @@ EXAMPLES
 
   # Put the game back to vanilla
   DarkSoulsModLoader --headless --revert
+
+  # Save manager (safe to poll; --json is one object on stdout)
+  DarkSoulsModLoader --save-status --json
+  DarkSoulsModLoader --save-list --save-profile main --save-folder before-boss --json
+  DarkSoulsModLoader --save-import --save-profile main --save-folder before-boss --save-name ornstein --json
+  DarkSoulsModLoader --save-load --save-profile main --save-folder before-boss --save-name ornstein --json
+  DarkSoulsModLoader --save-load --save-backup 20261207-153000-123 --json
+  DarkSoulsModLoader --save-rename --save-name ornstein --save-new-name ornstein-2 --json
+  DarkSoulsModLoader --save-delete --save-name ornstein-2 --json
+  DarkSoulsModLoader --save-backup-list --json
 ";
 }

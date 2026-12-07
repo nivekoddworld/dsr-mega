@@ -16,10 +16,27 @@ public class ConfigService
 
     public ConfigService()
     {
-        var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        _configDirectory = Path.Combine(appDataPath, "DarkSoulsModLoader");
+        _configDirectory = ResolveDataDirectory();
         _configFilePath = Path.Combine(_configDirectory, "config.json");
     }
+
+    /// <summary>
+    /// AppData\DarkSoulsModLoader. DARKSOULSMODLOADER_DATA_DIR overrides it for isolated
+    /// tests and portable setups; coordination (owner lock, pipe, config) lives here too.
+    /// </summary>
+    public static string ResolveDataDirectory()
+    {
+        var overridden = Environment.GetEnvironmentVariable("DARKSOULSMODLOADER_DATA_DIR");
+        if (!string.IsNullOrWhiteSpace(overridden))
+            return Path.GetFullPath(overridden.Trim().Trim('"'));
+        return Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "DarkSoulsModLoader");
+    }
+
+    public string DataDirectory => _configDirectory;
+
+    public string ConfigFilePath => _configFilePath;
 
     public async Task InitializeAsync()
     {
@@ -121,6 +138,14 @@ public class AppConfig
     public string? GameDirectory { get; set; }
     public string? ManifestUrl { get; set; }
     public DateTime LastModified { get; set; } = DateTime.Now;
+
+    // Save manager. Null means "use the default" so existing config files stay valid.
+    public string? SaveProfileRoot { get; set; }
+    public string? SaveBackupRoot { get; set; }
+    public string? SaveLivePath { get; set; }
+    public int SaveBackupRetention { get; set; } = 10;
+    public string? SaveProfile { get; set; } = "default";
+    public string? SaveFolder { get; set; } = "";
 
     public bool IsValid => !string.IsNullOrEmpty(GameDirectory) && Directory.Exists(GameDirectory);
 }

@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using Avalonia;
 using DarkSoulsModLoader.Cli;
+using DarkSoulsModLoader.Services.Saves;
 
 namespace DarkSoulsModLoader;
 
@@ -25,6 +26,10 @@ class Program
         // GUI mode: this is a console-subsystem exe (so CLI output and exit codes work), so drop the
         // console window that Windows attaches when started from Explorer.
         if (OperatingSystem.IsWindows() && args.Length == 0) FreeConsole();
+
+        // Exactly one GUI instance owns save state. Started before the window so an early CLI
+        // command waits for the owner instead of racing it.
+        SaveOwnerHost.TryStart();
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         return GuiExitCode;
