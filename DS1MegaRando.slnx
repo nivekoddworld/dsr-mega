@@ -39,5 +39,7 @@
     <Project Path="bundled-mods/DS1Mod.ImGuiDemo/DS1Mod.ImGuiDemo.csproj" />
     <Project Path="bundled-mods/DS1Mod.ItemsDemo/DS1Mod.ItemsDemo.csproj" />
     <Project Path="bundled-mods/DS1Mod.EnemyRandomizer/DS1Mod.EnemyRandomizer.csproj" />
+      <Project Path="bundled-mods/DS1Mod.MenuProbe/DS1Mod.MenuProbe.csproj" />
+      <Project Path="bundled-mods/DS1Mod.AutoLoad/DS1Mod.AutoLoad.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,66 @@
+DS1Mod Deep Debug Log opened
+Installing Arxan hook (fires after entry point stubs run)...
+[dearxan] Hook installed, waiting for entry point...
+WorkerThread started
+[dearxan] Arxan detected and fully disabled
+Sleep done, applying heap fix...
+Heap fix applied
+Main thread suspended in game code (attempt 18)
+Main thread suspended â€” patching...
+Calling InitModLoader...
+Game Directory: "Z:\SteamLibrary\steamapps\common\DARK SOULS REMASTERED"
+Using hostfxr: "C:\Program Files\dotnet\host\fxr\10.0.4\hostfxr.dll"
+Loading Host DLL: "Z:\SteamLibrary\steamapps\common\DARK SOULS REMASTERED\DS1Mod.Host.dll"
+hostfxr_initialize -> 0x00000000
+hostfxr_get_delegate -> 0x00000000
+Waiting for Arxan entry point callback...
+âœ“ Arxan disabled, proceeding with mod load
+Attempt 1 - Type: "DS1Mod.Host.ModLoader, DS1Mod.Host"
+Final Load Result -> 0x00000000
+Calling managed Initialize...
+Managed Initialize returned -> 0x00000000
+[D3DHook] Initialize â€” creating probe device to read DXGI vtable...
+[D3DHook] Present vtable patched
+D3DHook: Present hook installed
+InitModLoader succeeded
+Main thread resumed â€” game loading proceeds
+[D3DHook] Got D3D11 device â€” HWND=0x00000000014F0BF6
+[D3DHook] ImGui context created
+[D3DHook] ImGui initialised on render thread
+=== WATCH HIT 04:39:23.002 slot 0: [0x77353A4] value 0 (0x0), thread 46032 (game main thread) ===
+  write finished before 00007FFB221A6F96 = DINPUT8.dll+0xB6F96
+  RAX=0 RCX=65D10 RDX=31BE699C RBX=0 RSI=0 RDI=7FFC1D79F578 R8=1 R9=10000
+  code at RIP-48: 4D 8B 7E 48 EB 1A 83 FB 01 75 06 4D 8B 7E 50 EB 0F 83 FB 02 75 06 4D 8B 7E 58 EB 04 4D 8B 7E 60 4C 89 7C 24 68 49 89 76 68 89 74 24 60 41 8B 07 89 44 24 60 EB 14 33 F6 44 8D 46 01 4C 8B 74 24
+  stack 00007FFC1D676DF6 = ntdll.dll+0xC6DF6
+    bytes before it: 00 00 00 00 00 80 00 48 89 84 24 A8 00 00 00 48 C7 44 24 30 00 00 00 00 0F 85 9E 00 00 00 48 8D 4C 24 40 E8 2A 02 0B 00
+  stack 00007FFC1D676595 = ntdll.dll+0xC6595
+    bytes before it: 0F 10 48 30 0F 11 49 30 0F 10 40 40 0F 11 41 40 81 A2 D0 00 00 00 1F 00 10 00 45 33 C0 49 8B D5 48 8B CB E8 8B 07 00 00
+  stack 00007FFB221A6EE0 = DINPUT8.dll+0xB6EE0
+    bytes before it: E8 43 E4 05 00 48 8B 9C 24 70 04 00 00 48 81 C4 40 04 00 00 41 5E 5F 5E C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC
+  stack 00007FFC1D71A47E = ntdll.dll+0x16A47E
+    bytes before it: 08 00 48 85 C0 74 0F 48 8B CC 48 81 C1 F0 04 00 00 48 8B D4 FF D0 48 8B CC 48 81 C1 F0 04 00 00 48 8B D4 E8 12 BF F5 FF
+  stack 00007FFB221A6F96 = DINPUT8.dll+0xB6F96
+    bytes before it: 01 75 06 4D 8B 7E 50 EB 0F 83 FB 02 75 06 4D 8B 7E 58 EB 04 4D 8B 7E 60 4C 89 7C 24 68 49 89 76 68 89 74 24 60 41 8B 07
+  stack 00007FFB221A6F96 = DINPUT8.dll+0xB6F96
+    bytes before it: 01 75 06 4D 8B 7E 50 EB 0F 83 FB 02 75 06 4D 8B 7E 58 EB 04 4D 8B 7E 60 4C 89 7C 24 68 49 89 76 68 89 74 24 60 41 8B 07
+  stack 00007FFB221A6F96 = DINPUT8.dll+0xB6F96
+=== WATCH HIT 04:39:23.003 slot 0: [0x77353A4] value 0 (0x0), thread 46032 (game main thread) ===
+  write finished before 000000014071ABDE = DarkSoulsRemastered.exe+0x71ABDE
+  RAX=0 RCX=1D RDX=1D RBX=0 RSI=114EF3A0 RDI=0 R8=6811280 R9=0
+  code at RIP-48: 26 03 55 01 0F 28 CE 0F 28 74 24 20 48 83 C4 38 E9 0D C7 A9 FF B2 3F 97 3B 1D 0A 00 00 90 E5 73 81 86 48 8B 05 C1 E1 56 01 48 63 D1 8B 44 90 30 C3 89 85 D4 00 00 00 8B 85 D4 00 00 00 E9 45 34
+  stack 00000001406A3BFE = DarkSoulsRemastered.exe+0x6A3BFE
+    bytes before it: 01 00 00 E8 F2 6F 07 00 83 F8 FF 0F 94 C0 48 83 C4 28 C3 31 DB 00 00 90 48 8B 48 83 EC 28 B9 1D 00 00 00 E8 D2 6F 07 00
+  stack 000000014071AEB7 = DarkSoulsRemastered.exe+0x71AEB7
+    bytes before it: 48 B8 00 00 00 00 40 00 00 00 48 0B F8 E8 BF 27 01 00 84 C0 74 0D 48 B8 00 00 00 00 08 00 00 00 48 0B F8 E8 39 8D F8 FF
+  stack 00000001401ACF70 = DarkSoulsRemastered.exe+0x1ACF70
+    bytes before it: AB 01 0F 8F D0 01 00 00 48 8D 05 49 D7 AB 01 EB 07 48 8B 01 48 83 C0 20 8B 38 E8 09 D7 56 00 84 C0 74 16 E8 A0 DC 56 00
+  stack 00007FFB6A87F3B2 = gameoverlayrenderer64.dll+0x9F3B2
+    bytes before it: 44 24 24 7F 31 8B 05 DB 9B 0A 00 39 44 24 28 7C 25 8B 05 D3 9B 0A 00 39 44 24 2C 7C 19 48 8B 05 42 D1 0B 00 33 C9 FF D0
+  stack 00000001401AF0E3 = DarkSoulsRemastered.exe+0x1AF0E3
+    bytes before it: 91 18 FD FF 33 C9 FF 15 CD 8A E6 01 49 8B 0F 48 85 C9 74 14 48 8B 05 CA BD AB 01 44 0F B6 40 68 0F 28 CE E8 0D DE FF FF
+  stack 000000014015D4D5 = DarkSoulsRemastered.exe+0x15D4D5
+    bytes before it: EF 8D 02 00 48 8B C8 33 D2 E8 B5 7F 02 00 E8 E0 8D 02 00 48 8B C8 BA 02 00 00 00 E8 93 7F 02 00 0F 28 C6 E8 DB 1E 05 00
+  stack 0000000140137F35 = DarkSoulsRemastered.exe+0x137F35
+  stack 0000000140000000 = DarkSoulsRemastered.exe+0x0
+  stack 0000000141C69090 = DarkSoulsRemastered.exe+0x1C69090
+  stack 00000001412E0318 = DarkSoulsRemastered.exe+0x12E0318

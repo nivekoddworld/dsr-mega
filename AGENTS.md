@@ -80,7 +80,7 @@ Entry point: `DS1MegaRando.UI` → `MegaRandomizer.cs` orchestrates everything.
 
 | File | Role |
 |---|---|
-| `mod-loader/src/Cli/CliOptions.cs` | All CLI flags and `--help`; save actions are `--save-list`, `--save-status`, `--save-import`, `--save-load`, `--save-rename`, `--save-delete`, `--save-backup-list` |
+| `mod-loader/src/Cli/CliOptions.cs` | All CLI flags and `--help`; save actions are `--save-list`, `--save-list-all`, `--save-status`, `--save-import`, `--save-load`, `--save-rename`, `--save-delete`, `--save-backup-list` |
 | `mod-loader/src/Cli/CliRunner.cs` | Save actions run before game-dir resolution and go through `SaveCommandGateway` |
 | `mod-loader/src/Services/Saves/SaveCommandExecutor.cs` | Resolves profile/folder/live save, executes one command, persists selection |
 | `mod-loader/src/Services/Saves/SaveRepository.cs` | Opaque file copies, timestamped backup-on-load, retention pruning, rename/delete |
@@ -259,6 +259,14 @@ repeatable `--content-mod <zip|folder>` and `--code-mod <dll|folder>`, `--revert
 Content mods are loose files (`mod.json` + `files/` mirroring the game folder), applied at launch and backed up
 for revert; the code-mod framework (`dinput8.dll` etc.) is only deployed when a code mod is active.
 Launch logic lives in `mod-loader/src/Services/GameLaunchService.cs`; content mods in `randomizer/DS1MegaRando.IO/ContentModService.cs`.
+
+### Auto-load a character (skip logos + menus)
+
+`--auto-load-character <0-9>` deploys the `DS1Mod.AutoLoad` code mod and writes `mods/autoload.json` (`{"row": N}`) for the session. The game skips the logos, bypasses "press any key", closes the unclean-exit/offline dialogs in-process (no OS input) and loads that character slot straight into the world. Undone by `--revert` / `--revert-on-game-close`. Needs `bundled-mods/DS1Mod.AutoLoad` built (Release). Combine with `--save-load` for a fixed starting state.
+
+```sh
+DarkSoulsModLoader --headless --auto-load-character 2 --revert-on-game-close
+```
 
 ### Save-state CLI
 

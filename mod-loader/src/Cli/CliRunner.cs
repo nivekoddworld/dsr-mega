@@ -31,6 +31,22 @@ public class CliRunner
         if (_o.Json) Console.Error.WriteLine(message); else Console.WriteLine(message);
     }
 
+    /// <summary>Finds the built AutoLoad mod: next to the exe (bundled-mods/), or in the repo build output.</summary>
+    private static string? FindAutoLoadMod()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            foreach (var rel in new[] { "bundled-mods/DS1Mod.AutoLoad", "bundled-mods/DS1Mod.AutoLoad/bin/Release/net10.0-windows" })
+            {
+                var c = Path.Combine(dir.FullName, rel);
+                if (File.Exists(Path.Combine(c, "DS1Mod.AutoLoad.dll"))) return c;
+            }
+            dir = dir.Parent;
+        }
+        return null;
+    }
+
     private int Fail(string message, int code = 1)
     {
         _log?.WriteLine($"{DateTime.Now:HH:mm:ss} ERROR {message}");
@@ -175,6 +191,13 @@ public class CliRunner
         };
         lo.ContentMods.AddRange(_o.ContentMods.Select(Path.GetFullPath));
         lo.CodeMods.AddRange(_o.CodeMods.Select(Path.GetFullPath));
+        if (_o.AutoLoadCharacter != null)
+        {
+            var al = FindAutoLoadMod();
+            if (al == null) return Fail("AutoLoad mod not found. Build bundled-mods/DS1Mod.AutoLoad (dotnet build -c Release) or place it in bundled-mods/DS1Mod.AutoLoad next to the loader.");
+            lo.CodeMods.Add(al);
+            lo.AutoLoadCharacter = _o.AutoLoadCharacter;
+        }
 
         Progress($"Game folder: {gameDir}");
         var r = await launcher.LaunchAsync(lo);

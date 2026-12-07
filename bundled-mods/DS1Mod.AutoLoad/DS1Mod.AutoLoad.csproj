@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DS1Mod.AutoLoad</AssemblyName>
+    <RootNamespace>DS1Mod.AutoLoad</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\mod-framework\DS1Mod.SDK\DS1Mod.SDK.csproj" />
+    <!-- Core gives us IGuiMod -->
+    <ProjectReference Include="..\..\mod-framework\DS1Mod.Core\DS1Mod.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Test config, copied next to the mod so a code-mod launch deploys it. The CLI flag will generate this later. -->
+    <None Include="autoload.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

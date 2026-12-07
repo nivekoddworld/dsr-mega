@@ -46,7 +46,7 @@ public class CodeModSessionService
     }
 
     /// <summary>Adds the given code mods; if <paramref name="isolate"/>, pauses all other enabled code mods.</summary>
-    public string? Begin(IEnumerable<string> paths, bool isolate)
+    public string? Begin(IEnumerable<string> paths, bool isolate, int? autoLoadRow = null)
     {
         try
         {
@@ -69,6 +69,13 @@ public class CodeModSessionService
                         if (rel.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)) continue;
                         CopyIn(f, rel, state);
                     }
+            }
+
+            if (autoLoadRow != null)
+            {
+                string tmp = Path.Combine(Path.GetTempPath(), "autoload-" + Guid.NewGuid().ToString("N") + ".json");
+                File.WriteAllText(tmp, "{ \"row\": " + autoLoadRow + " }");
+                try { CopyIn(tmp, "autoload.json", state); } finally { File.Delete(tmp); }
             }
 
             if (isolate)

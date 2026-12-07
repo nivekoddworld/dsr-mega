@@ -1,0 +1,486 @@
+==== N:\FRPG\data\INTERROOT_x64\menu\t00-00.esd (id 0, 1764 bytes) ====
+  -- state group 0: 3 states
+    state 0:
+      entry 1:18 ("t00" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      entry 1:1008 ("T00待機" ;)
+      cond -> 2: i1004 20 CALL1 1 >= ;
+        pass 1:17 ("t00" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "T00" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T00-00" ; | "DIALOG_タイトル" ; | "FrpgMenuDlgTitle" ;)
+        pass 1:15 ("DIALOG_タイトル" ; | "button1_0" ; | "FrpgMenuDlgObjSetColor" ;)
+        pass 1:7 ("DIALOG_タイトル" ; | i1004 ; | 0 ;)
+    state 2:
+      entry 1:1008 ("T00タイトル表示" ;)
+      cond -> 1: i1004 20 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t01-00.esd (id 1, 7996 bytes) ====
+  -- state group 0: 12 states
+    state 0:
+      entry 1:18 ("Icon" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      entry 1:1008 ("T01待機" ;)
+      cond -> 2: i1004 29 CALL1 3 >= ;
+        pass 1:17 ("Icon" ;)
+        pass 1:1 ("DIALOG_T01配置ダイアログ" ; | "T01" ; | -1 ; | "FrpgMenuDlgProfileSelect" ;)
+        pass 1:27 ("DIALOG_T01配置ダイアログ" ; | "T01-00" ; | "DIALOG_プロファイル一覧" ; | "FrpgMenuDlgProfileSelectList" ;)
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1004 ; | 0 ;)
+        pass 1:7 ("DIALOG_プロファイル一覧" ; | i1004 ; | 0 ;)
+        pass 1:27 ("DIALOG_T01配置ダイアログ" ; | "T02-02" ; | "DIALOG_キャラ情報プレート" ; | "" ;)
+        pass 1:27 ("DIALOG_T01配置ダイアログ" ; | "T02-00" ; | "DIALOG_キャラクターシート" ; | "FrpgMenuDlgCharacterSeat" ;)
+        pass 1:7 ("DIALOG_キャラクターシート" ; | i1004 ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:1 ("DIALOG_アイコンダイアログ" ; | "Icon" ; | -1 ; | "FrpgMenuDlgIcon" ;)
+        pass 1:3 ("DIALOG_アイコンダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_アイコンダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 0 ;)
+    state 2:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1016 ; | 0 ;)
+      entry 1:1008 ("T01開くアニメ待ち" ;)
+      cond -> 3: i1004 29 CALL1 4 >= ;
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 3:
+      entry 1:1008 ("T01プロファイル選択" ;)
+      entry 1:20 ("DIALOG_プロファイル一覧" ; | 1 ;)
+      exit  1:20 ("DIALOG_プロファイル一覧" ; | 0 ;)
+      cond -> 4: i1004 29 CALL1 6 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 1 ;)
+      cond -> 8: i1004 29 CALL1 5 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 1 ;)
+      cond -> 9: i1004 29 CALL1 7 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 1 ;)
+      cond -> 5: i1004 29 CALL1 10 >= ;
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 4:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1016 ; | 1 ;)
+      entry 1:1008 ("T01閉じるアニメ待ち" ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 5:
+      entry 1:1008 ("T01プロファイルロード待ち" ;)
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1017 ; | 3 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 9: i1004 29 CALL1 7 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 1 ;)
+      cond -> 3: i1004 29 CALL1 4 >= ;
+    state 6:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1017 ; | 0 ;)
+      entry 1:1008 ("T01プロファイル削除待ち" ;)
+      cond -> 7: i1004 29 CALL1 2 >= ;
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 7:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1017 ; | 1 ;)
+      entry 1:1008 ("T01プロファイル保存待ち" ;)
+      cond -> 3: i1004 29 CALL1 4 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 0 ;)
+      cond -> 10: i1004 29 CALL1 9 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 0 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 11: i1004 29 CALL1 8 >= ;
+      cond -> 4: i1004 29 CALL1 6 >= ;
+    state 8:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1017 ; | 2 ;)
+      entry 1:1008 ("T01プロファイル削除確認" ;)
+      cond -> 6: i1004 29 CALL1 1 >= ;
+      cond -> 3: i1004 29 CALL1 4 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 0 ;)
+      cond -> 10: i1004 29 CALL1 9 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 0 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 9:
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1016 ; | 2 ;)
+      entry 1:1008 ("T01キャラシート遷移待ち" ;)
+      cond -> 10: i1004 29 CALL1 9 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 0 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 10:
+      entry 1:1008 ("T01キャラシート表示" ;)
+      entry 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+      exit  1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+      cond -> 11: i1004 29 CALL1 8 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 1 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 4: i1004 29 CALL1 6 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 1 ;)
+      cond -> 8: i1004 29 CALL1 5 >= ;
+        pass 1:3 ("DIALOG_プロファイル一覧" ; | 1 ;)
+    state 11:
+      entry 1:1008 ("T01プロファイル選択遷移待ち" ;)
+      entry 1:7 ("DIALOG_T01配置ダイアログ" ; | i1016 ; | 3 ;)
+      cond -> 3: i1004 29 CALL1 4 >= ;
+        pass 1:3 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラ情報プレート" ; | 0 ;)
+      cond -> 1: i1004 29 CALL1 0 >= ;
+        pass 1:7 ("DIALOG_T01配置ダイアログ" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_T01配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t02-00.esd (id 2, 7694 bytes) ====
+  -- state group 0: 11 states
+    state 0:
+      entry 1:18 ("t02" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      entry 1:1008 ("T02待機" ;)
+      cond -> 2: i1004 30 CALL1 1 >= ;
+        pass 1:17 ("t02" ;)
+        pass 1:1 ("DIALOG_T02配置ダイアログ" ; | "T02" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_T02配置ダイアログ" ; | "T02-00" ; | "DIALOG_キャラクターシート" ; | "FrpgMenuDlgCharacterSeat" ;)
+        pass 1:27 ("DIALOG_T02配置ダイアログ" ; | "T02-01" ; | "DIALOG_選択項目シート" ; | "FrpgMenuDlgSelectSeat" ;)
+        pass 1:27 ("DIALOG_T02配置ダイアログ" ; | "T02-02" ; | "DIALOG_項目一覧シート" ; | "" ;)
+        pass 1:7 ("DIALOG_キャラクターシート" ; | i1004 ; | 2 ;)
+        pass 1:7 ("DIALOG_キャラクターシート" ; | i3000 ; | 10 ;)
+        pass 1:7 ("DIALOG_キャラクターシート" ; | i3001 ; | 1 ;)
+        pass 1:7 ("DIALOG_キャラクターシート" ; | i3003 ; | 10 ;)
+        pass 1:7 ("DIALOG_選択項目シート" ; | i3000 ; | 10 ;)
+        pass 1:7 ("DIALOG_選択項目シート" ; | i3001 ; | 1 ;)
+        pass 1:7 ("DIALOG_選択項目シート" ; | i3003 ; | 10 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+        pass 1:1 ("DIALOG_アイコンダイアログ" ; | "Icon" ; | -1 ; | "FrpgMenuDlgIcon" ;)
+        pass 1:3 ("DIALOG_アイコンダイアログ" ; | 0 ;)
+    state 2:
+      entry 1:1008 ("T02開くアニメ" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1016 ; | 0 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+    state 3:
+      entry 1:1008 ("T02プロファイル作成" ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 8: i1004 30 CALL1 6 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+      cond -> 6: i1004 30 CALL1 5 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+      cond -> 5: i1004 30 CALL1 3 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:20 ("DIALOG_選択項目シート" ; | 1 ;)
+      cond -> 4: i1004 30 CALL1 4 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+      cond -> 9: i1004 30 CALL1 8 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+      cond -> 10: i1004 30 CALL1 9 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 0 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 0 ;)
+    state 4:
+      entry 1:1008 ("T02閉じるアニメ" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1016 ; | 1 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+    state 5:
+      entry 1:1008 ("T02項目選択" ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:20 ("DIALOG_選択項目シート" ; | 0 ;)
+    state 6:
+      entry 1:1008 ("T02ソフトウェアKBD起動待ち" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1017 ; | 0 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 7: i1004 30 CALL1 7 >= ;
+    state 7:
+      entry 1:1008 ("T02ソフトウェアKBD結果待ち" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1017 ; | 2 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+    state 8:
+      entry 1:1008 ("T02キャンセル終了確認" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1017 ; | 1 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 4: i1004 30 CALL1 4 >= ;
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+    state 9:
+      entry 1:1008 ("T02性別変更警告結果待ち" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1017 ; | 3 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 5: i1004 30 CALL1 3 >= ;
+        pass 1:20 ("DIALOG_選択項目シート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+    state 10:
+      entry 1:1008 ("T02決定確認待ち" ;)
+      entry 1:7 ("DIALOG_キャラクターシート" ; | i1017 ; | 4 ;)
+      cond -> 1: i1004 30 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_T02配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:4 ("DIALOG_アイコンダイアログ" ; | 0 ; | 1 ;)
+      cond -> 4: i1004 30 CALL1 4 >= ;
+      cond -> 3: i1004 30 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_キャラクターシート" ; | 1 ;)
+        pass 1:3 ("DIALOG_選択項目シート" ; | 1 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t03-00.esd (id 3, 6512 bytes) ====
+  -- state group 0: 7 states
+    state 0:
+      entry 1:18 ("t03" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      entry 1:1008 ("T03待機" ;)
+      cond -> 2: i1004 37 CALL1 1 >= ;
+        pass 1:17 ("t03" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "T03" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-00" ; | "DIALOG_簡易編集ダイアログ" ; | "FrpgMenuDlgFaceEdit" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-01" ; | "DIALOG_モデル表示ダイアログ" ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-02" ; | "DIALOG_大項目編集ダイアログ" ; | "FrpgMenuDlgFaceEditDetailList" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-03" ; | "DIALOG_詳細編集ダイアログ" ; | "FrpgMenuDlgFaceEditSetDetail" ;)
+        pass 1:7 ("DIALOG_簡易編集ダイアログ" ; | i1004 ; | 0 ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-04" ; | "削除予定1" ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-05" ; | "削除予定2" ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-06" ; | "削除予定3" ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-07" ; | "削除予定4" ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T03-08" ; | "削除予定5" ; | "" ;)
+        pass 1:3 ("削除予定1" ; | 0 ;)
+        pass 1:3 ("削除予定2" ; | 0 ;)
+        pass 1:3 ("削除予定3" ; | 0 ;)
+        pass 1:3 ("削除予定4" ; | 0 ;)
+        pass 1:3 ("削除予定5" ; | 0 ;)
+        pass 1:3 ("DIALOG_大項目編集ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_詳細編集ダイアログ" ; | 0 ;)
+    state 2:
+      entry 1:1008 ("T03開くアニメ" ;)
+      entry 1:7 ("DIALOG_簡易編集ダイアログ" ; | i1016 ; | 0 ;)
+      cond -> 3: i1004 37 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_簡易編集ダイアログ" ; | 1 ;)
+    state 3:
+      entry 1:1008 ("T03簡易編集" ;)
+      cond -> 4: i1004 37 CALL1 3 >= ;
+        pass 1:20 ("DIALOG_簡易編集ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_簡易編集ダイアログ" ; | 0 ;)
+        pass 1:20 ("DIALOG_大項目編集ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_大項目編集ダイアログ" ; | 1 ;)
+      cond -> 6: i1004 37 CALL1 5 >= ;
+        pass 1:20 ("DIALOG_簡易編集ダイアログ" ; | 0 ;)
+      cond -> 1: i1004 37 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+    state 4:
+      entry 1:1008 ("T03大項目編集" ;)
+      cond -> 5: i1004 37 CALL1 4 >= ;
+        pass 1:20 ("DIALOG_大項目編集ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_大項目編集ダイアログ" ; | 0 ;)
+        pass 1:20 ("DIALOG_詳細編集ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_詳細編集ダイアログ" ; | 1 ;)
+      cond -> 3: i1004 37 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_簡易編集ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_簡易編集ダイアログ" ; | 1 ;)
+        pass 1:20 ("DIALOG_大項目編集ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_大項目編集ダイアログ" ; | 0 ;)
+    state 5:
+      entry 1:1008 ("T03詳細編集" ;)
+      cond -> 4: i1004 37 CALL1 3 >= ;
+        pass 1:20 ("DIALOG_大項目編集ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_大項目編集ダイアログ" ; | 1 ;)
+        pass 1:20 ("DIALOG_詳細編集ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_詳細編集ダイアログ" ; | 0 ;)
+      cond -> 1: i1004 37 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+    state 6:
+      entry 1:1008 ("T03閉じるアニメ" ;)
+      entry 1:7 ("DIALOG_簡易編集ダイアログ" ; | i1016 ; | 1 ;)
+      cond -> 1: i1004 37 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t06-00.esd (id 4, 4286 bytes) ====
+  -- state group 0: 4 states
+    state 0:
+      entry 1:18 ("t06" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+        pass 1:17 ("t06" ;)
+        pass 1:1 ("DIALOG_T06配置ダイアログ" ; | "T06" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_T06配置ダイアログ" ; | "T06-00" ; | "DIALOG_エディットメニュー" ; | "FrpgMenuDlgSelectArchitype" ;)
+        pass 1:27 ("DIALOG_T06配置ダイアログ" ; | "T06-01" ; | "DIALOG_キャラクタモデル表示" ; | "" ;)
+        pass 1:15 ("DIALOG_エディットメニュー" ; | "T06_graph" ; | "FrpgMenuDlgProfileParam" ;)
+        pass 1:3 ("DIALOG_T06配置ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラクタモデル表示" ; | 0 ;)
+        pass 1:3 ("DIALOG_エディットメニュー" ; | 0 ;)
+    state 1:
+      cond -> 2: i1004 39 CALL1 1 >= ;
+        pass 1:3 ("DIALOG_T06配置ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_キャラクタモデル表示" ; | 1 ;)
+        pass 1:20 ("DIALOG_エディットメニュー" ; | 1 ;)
+        pass 1:3 ("DIALOG_エディットメニュー" ; | 1 ;)
+    state 2:
+      entry 1:1004 (i78 ; | i42500 ;)
+      entry 1:1004 (i79 ; | i42500 ;)
+      cond -> 1: i1004 39 CALL1 0 >= ;
+        pass 1:3 ("DIALOG_T06配置ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラクタモデル表示" ; | 0 ;)
+        pass 1:20 ("DIALOG_エディットメニュー" ; | 0 ;)
+        pass 1:3 ("DIALOG_エディットメニュー" ; | 0 ;)
+        pass 1:1004 (i79 ; | -1 ;)
+        pass 1:1004 (i79 ; | -1 ;)
+      cond -> 3: i1004 39 CALL1 3 >= ;
+        pass 1:20 ("DIALOG_エディットメニュー" ; | 0 ;)
+        pass 1:1004 (i78 ; | -1 ;)
+        pass 1:1004 (i79 ; | i45060 ;)
+    state 3:
+      entry 1:1004 (i78 ; | -1 ;)
+      entry 1:1004 (i79 ; | i45060 ;)
+      cond -> 1: i1004 39 CALL1 0 >= ;
+        pass 1:3 ("DIALOG_T06配置ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_キャラクタモデル表示" ; | 0 ;)
+        pass 1:3 ("DIALOG_エディットメニュー" ; | 0 ;)
+        pass 1:1004 (i79 ; | -1 ;)
+        pass 1:1004 (i79 ; | -1 ;)
+      cond -> 2: i1004 39 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_エディットメニュー" ; | 1 ;)
+        pass 1:1004 (i78 ; | i42500 ;)
+        pass 1:1004 (i79 ; | i42500 ;)
+      cond -> 2: i1004 39 CALL1 2 >= ;
+        pass 1:20 ("DIALOG_エディットメニュー" ; | 1 ;)
+        pass 1:1004 (i78 ; | i42500 ;)
+        pass 1:1004 (i79 ; | i42500 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\r06-00.esd (id 5, 1564 bytes) ====
+  -- state group 0: 3 states
+    state 0:
+      entry 1:18 ("R06" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+        pass 1:17 ("R06" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "R06" ; | -1 ; | "FrpgMenuDlgMovieDisplay" ;)
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 0 ;)
+    state 1:
+      cond -> 2: i1004 41 CALL1 0 <= ;
+        pass 1:20 ("DIALOG_配置ダイアログ" ; | 1 ;)
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 1 ;)
+    state 2:
+      cond -> 1: i1004 41 CALL1 0 >= ;
+        pass 1:20 ("DIALOG_配置ダイアログ" ; | 0 ;)
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 0 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\bg.esd (id 7, 1350 bytes) ====
+  -- state group 0: 3 states
+    state 0:
+      entry 1:18 ("black" ; | "menu:/fade.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+        pass 1:17 ("black" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "black" ; | -1 ; | "" ;)
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 0 ;)
+    state 1:
+      cond -> 2: i1004 38 CALL1 1 >= ;
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 1 ;)
+    state 2:
+      cond -> 1: i1004 38 CALL1 0 >= ;
+        pass 1:3 ("DIALOG_配置ダイアログ" ; | 0 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t08-00.esd (id 8, 1296 bytes) ====
+  -- state group 0: 3 states
+    state 0:
+      entry 1:18 ("t08" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      cond -> 2: i1004 60 CALL1 1 >= ;
+        pass 1:17 ("t08" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "T08" ; | -1 ; | "FrpgMenuDlgLogo" ;)
+        pass 1:20 ("DIALOG_配置ダイアログ" ; | 1 ;)
+    state 2:
+      cond -> 1: i1004 60 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t09-00.esd (id 9, 2188 bytes) ====
+  -- state group 0: 5 states
+    state 0:
+      entry 1:18 ("t09" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      cond -> 3: i1004 61 CALL1 1 >= ;
+        pass 1:17 ("t09" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "T09" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T09-00" ; | "Ins_T09-00" ; | "FrpgMenuDlgProgress" ;)
+        pass 1:7 ("Ins_T09-00" ; | i1004 ; | 0 ;)
+    state 2:
+      cond -> 4: i1004 61 CALL1 2 >= ;
+    state 3:
+      entry 1:26 ("DIALOG_配置ダイアログ" ; | "T09_open" ; | 1 ;)
+      cond -> 2: i1004 61 CALL1 ;
+    state 4:
+      entry 1:26 ("DIALOG_配置ダイアログ" ; | "T09_close" ; | 1 ;)
+      cond -> 1: i1004 61 CALL1 ;
+        pass 1:7 ("Ins_T09-00" ; | i1005 ; | 0 ;)
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+        pass 1:1004 (61 ; | 0 ;)
+==== N:\FRPG\data\INTERROOT_x64\menu\t11-00.esd (id 10, 1780 bytes) ====
+  -- state group 0: 3 states
+    state 0:
+      entry 1:18 ("T11" ; | "menu:/menu.drb" ; | "menutexture:/menu.tpf" ;)
+      cond -> 1: 1 ;
+    state 1:
+      cond -> 2: i1004 i181 CALL1 1 >= ;
+        pass 1:17 ("T11" ;)
+        pass 1:1 ("DIALOG_配置ダイアログ" ; | "T11" ; | -1 ; | "" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "T11-00" ; | "DIALOG_clearscreen" ; | "FrpgMenuDlgClearScreen" ;)
+        pass 1:27 ("DIALOG_配置ダイアログ" ; | "BG" ; | "DIALOG_bg" ; | "" ;)
+        pass 1:7 ("DIALOG_clearscreen" ; | i1004 ; | 0 ;)
+        pass 1:20 ("DIALOG_clearscreen" ; | 1 ;)
+    state 2:
+      cond -> 1: i1004 i181 CALL1 0 >= ;
+        pass 1:4 ("DIALOG_配置ダイアログ" ; | 0 ; | 1 ;)
+
+==== command frequency ====
+  1:1008  x29
+  1:7  x17
+  1:18  x10
+  1:20  x4
+  1:1004  x4
+  1:26  x2
+
+==== condition function frequency ====
+  fn29  x31
+  fn30  x26
+  fn37  x10
+  fn39  x6
+  fn61  x4
+  fn20  x2
+  fn41  x2
+  fn38  x2
+  fn60  x2

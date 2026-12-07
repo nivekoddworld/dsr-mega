@@ -33,6 +33,7 @@ public sealed class SaveCommandExecutor
             {
                 "status" => Status(settings),
                 "list" => List(settings),
+                "list-all" => ListAll(settings),
                 "import" => Import(settings),
                 "load" => Load(settings),
                 "rename" => Rename(settings),
@@ -219,6 +220,35 @@ public sealed class SaveCommandExecutor
         if (states.Count == 0)
             lines.Add("  (none)");
 
+        return SaveOutcome.Ok(payload, string.Join(Environment.NewLine, lines));
+    }
+
+    private SaveOutcome ListAll(Settings s)
+    {
+        var profiles = _repository.ListProfiles(s.ProfileRoot, s.BackupRoot);
+        var entries = profiles.Select(p =>
+        {
+            var st = _repository.ListStates(s.ProfileRoot, p);
+            return (name: p, states: st);
+        }).ToList();
+
+        var payload = Start();
+        payload["profileRoot"] = s.ProfileRoot;
+        payload["profiles"] = entries.Select(e => new Dictionary<string, object?>
+        {
+            ["name"] = e.name,
+            ["stateCount"] = e.states.Count,
+            ["states"] = e.states.Select(StateJson).ToList(),
+        }).ToList();
+
+        var lines = new List<string>();
+        foreach (var e in entries)
+        {
+            lines.Add($"Profile: {e.name}  ({e.states.Count} savestate(s))");
+            foreach (var state in e.states)
+                lines.Add($"  - {state.RelativePath}  {FormatSize(state.Size)}  {state.LastWriteUtc.ToLocalTime():yyyy-MM-dd HH:mm:ss}");
+        }
+        if (entries.Count == 0) lines.Add("(no profiles)");
         return SaveOutcome.Ok(payload, string.Join(Environment.NewLine, lines));
     }
 

@@ -23,6 +23,9 @@ public class LaunchOptions
     /// <summary>Code mod .dll files or folders for this launch only.</summary>
     public List<string> CodeMods { get; } = new();
 
+    /// <summary>Character slot (0-9) for the AutoLoad mod; null = off.</summary>
+    public int? AutoLoadCharacter { get; set; }
+
     /// <summary>Also use mods installed through the GUI. False = only the mods listed above (everything else is paused/reverted).</summary>
     public bool IncludeInstalled { get; set; } = true;
 
@@ -165,7 +168,7 @@ public class GameLaunchService
             // ── 2. Code mods ─────────────────────────────────────────────────
             if (o.CodeMods.Count > 0 || !o.IncludeInstalled)
             {
-                var err = code.Begin(o.CodeMods, isolate: !o.IncludeInstalled);
+                var err = code.Begin(o.CodeMods, isolate: !o.IncludeInstalled, o.AutoLoadCharacter);
                 if (err != null) return Fail(err);
             }
 

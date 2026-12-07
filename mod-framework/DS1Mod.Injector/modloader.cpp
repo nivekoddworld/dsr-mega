@@ -120,13 +120,20 @@ bool InitModLoader(const wchar_t* gameDir) {
     ExpandEnvironmentStringsW(L"%ProgramFiles%", progFiles, MAX_PATH);
     fs::path fxrPath = fs::path(progFiles) / L"dotnet" / L"host" / L"fxr";
 
+    // Pick the NEWEST installed hostfxr by numeric version. (Directory order is alphabetical, so
+    // taking the last entry picked "9.0.19" over "10.0.4".) Preview/rc suffixes are ignored.
     fs::path bestDll;
+    long long bestKey = -1;
     if (fs::exists(fxrPath)) {
         for (auto& entry : fs::directory_iterator(fxrPath)) {
-            if (entry.is_directory()) {
-                fs::path p = entry.path() / L"hostfxr.dll";
-                if (fs::exists(p)) bestDll = p;
-            }
+            if (!entry.is_directory()) continue;
+            fs::path p = entry.path() / L"hostfxr.dll";
+            if (!fs::exists(p)) continue;
+            unsigned major = 0, minor = 0, patch = 0;
+            std::wstring name = entry.path().filename().wstring();
+            if (swscanf_s(name.c_str(), L"%u.%u.%u", &major, &minor, &patch) < 1) continue;
+            long long key = (static_cast<long long>(major) << 40) | (static_cast<long long>(minor) << 20) | patch;
+            if (key > bestKey) { bestKey = key; bestDll = p; }
         }
     }
 

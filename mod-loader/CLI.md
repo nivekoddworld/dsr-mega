@@ -197,3 +197,11 @@ my-mod/                      (or the same layout inside a .zip)
 * A `.dll` is copied as-is. A folder is copied recursively (minus `.pdb`) — include any dependencies the mod needs.
 * Mods run **inside the game process**; an unhandled exception crashes the game. See `DS1Mod/README.md`.
 * The loader does not rebuild mods. Build first, then pass the output path.
+
+### Auto-load a character (skip logos + menus)
+
+`--auto-load-character <0-9>` deploys the `DS1Mod.AutoLoad` code mod and writes `mods/autoload.json` (`{"row": N}`) for the session. The game skips the logos, bypasses "press any key", closes the unclean-exit/offline dialogs in-process (no OS input) and loads that character slot straight into the world. Undone by `--revert` / `--revert-on-game-close`. Needs `bundled-mods/DS1Mod.AutoLoad` built (Release). Combine with `--save-load` for a fixed starting state.
+
+```sh
+DarkSoulsModLoader --headless --auto-load-character 2 --revert-on-game-close
+```

@@ -23,6 +23,7 @@ public class CliOptions
     public List<string> ContentMods { get; } = new();
     public List<string> CodeMods { get; } = new();
     public bool IncludeInstalled { get; set; }
+    public int? AutoLoadCharacter { get; set; }
     public bool RevertOnGameClose { get; set; }
     public bool NoLaunch { get; set; }
     public bool NoWait { get; set; }
@@ -35,6 +36,7 @@ public class CliOptions
 
     // Save manager actions
     public bool SaveList { get; set; }
+    public bool SaveListAll { get; set; }
     public bool SaveStatus { get; set; }
     public bool SaveImport { get; set; }
     public bool SaveLoad { get; set; }
@@ -57,11 +59,12 @@ public class CliOptions
 
     /// <summary>True when any --save-* action was requested.</summary>
     public bool IsSaveAction =>
-        SaveList || SaveStatus || SaveImport || SaveLoad || SaveRename || SaveDelete || SaveBackupList;
+        SaveList || SaveListAll || SaveStatus || SaveImport || SaveLoad || SaveRename || SaveDelete || SaveBackupList;
 
     /// <summary>The name used in the save command request.</summary>
     public string? SaveCommand =>
         SaveList ? "list" :
+        SaveListAll ? "list-all" :
         SaveStatus ? "status" :
         SaveImport ? "import" :
         SaveLoad ? "load" :
@@ -79,7 +82,7 @@ public class CliOptions
     /// <summary>True when the command line asks for a launch (or apply-only) run.</summary>
     public bool WantsLaunch =>
         !Revert && !Validate && !List && !Help && !Version && !IsSaveAction &&
-        (Launch || UseSteam != null || ContentMods.Count > 0 || CodeMods.Count > 0 ||
+        (Launch || AutoLoadCharacter != null || UseSteam != null || ContentMods.Count > 0 || CodeMods.Count > 0 ||
          RevertOnGameClose || NoLaunch || NoWait || IncludeInstalled);
 
     /// <summary>True when any non-GUI action was requested (these never open a window).</summary>
@@ -120,6 +123,13 @@ public class CliOptions
                 case "--no-steam": o.UseSteam = false; break;
                 case "--content-mod": { var v = Next(); if (v != null) o.ContentMods.Add(v); break; }
                 case "--code-mod": { var v = Next(); if (v != null) o.CodeMods.Add(v); break; }
+                case "--auto-load-character":
+                {
+                    var v = Next();
+                    if (v == null || !int.TryParse(v, out var slot) || slot < 0 || slot > 9) o.Error = "--auto-load-character needs a slot number 0-9.";
+                    else o.AutoLoadCharacter = slot;
+                    break;
+                }
                 case "--include-installed": o.IncludeInstalled = true; break;
                 case "--revert-on-game-close": o.RevertOnGameClose = true; break;
                 case "--no-launch": case "--apply-only": o.NoLaunch = true; break;
@@ -137,6 +147,7 @@ public class CliOptions
                 case "--list": case "--status": o.List = true; break;
 
                 case "--save-list": o.SaveList = true; break;
+                case "--save-list-all": o.SaveListAll = true; break;
                 case "--save-status": o.SaveStatus = true; break;
                 case "--save-import": o.SaveImport = true; break;
                 case "--save-load": o.SaveLoad = true; break;
@@ -182,7 +193,7 @@ public class CliOptions
         // Save manager combinations. These are usage errors (exit 2), not runtime failures.
         int saveActions = new[]
         {
-            o.SaveList, o.SaveStatus, o.SaveImport, o.SaveLoad,
+            o.SaveList, o.SaveListAll, o.SaveStatus, o.SaveImport, o.SaveLoad,
             o.SaveRename, o.SaveDelete, o.SaveBackupList,
         }.Count(x => x);
 
@@ -190,12 +201,12 @@ public class CliOptions
             o.Error = "Use only one --save-* action per command.";
 
         if (o.Error == null && o.HasSaveOptions && saveActions == 0)
-            o.Error = "Save options need an action: --save-list, --save-status, --save-import, --save-load, --save-rename, --save-delete or --save-backup-list.";
+            o.Error = "Save options need an action: --save-list, --save-list-all, --save-status, --save-import, --save-load, --save-rename, --save-delete or --save-backup-list.";
 
         if (o.Error == null && o.IsSaveAction)
         {
             if (o.Revert || o.Validate || o.List || o.SaveGameDir ||
-                o.Launch || o.UseSteam != null || o.ContentMods.Count > 0 || o.CodeMods.Count > 0 ||
+                o.Launch || o.AutoLoadCharacter != null || o.UseSteam != null || o.ContentMods.Count > 0 || o.CodeMods.Count > 0 ||
                 o.RevertOnGameClose || o.NoLaunch || o.NoWait || o.IncludeInstalled)
                 o.Error = "Save commands cannot be combined with launch, revert, validate or mod-list options.";
 
@@ -247,6 +258,8 @@ LAUNCH OPTIONS  (a launch happens when any of these are given, or with --launch)
                               Default: auto (Steam copy + Steam installed => Steam, else exe)
   --content-mod <path>        a loose-file content mod: a .zip or a folder with mod.json + files/.
                               Repeat the option to load several.
+  --auto-load-character <0-9> skip logos/menus and load this character slot straight into the world
+                              (deploys the AutoLoad mod; undone by --revert / --revert-on-game-close)
   --code-mod <path>           a code mod: a .dll, or a folder of mod files. Repeatable.
   --include-installed         also use mods installed via the GUI. Default: ONLY the mods given
                               on the command line (other code mods are paused, other content
@@ -259,6 +272,7 @@ LAUNCH OPTIONS  (a launch happens when any of these are given, or with --launch)
   --steam-timeout <seconds>   how long to wait for Steam to start the game (default 120)
 
 SAVE MANAGER  (whole-file copies of DRAKS0005.sl2, no decryption or parsing)
+  --save-list-all             every profile with all of its savestates (JSON: one object per profile)
   --save-list                 list profiles and savestates in the selected profile/folder
   --save-status               game running state, live save path, last write time
   --save-import               copy the live save into the selected profile/folder
