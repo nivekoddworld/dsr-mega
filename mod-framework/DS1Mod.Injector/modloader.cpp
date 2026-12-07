@@ -1,4 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
+#include <algorithm>
+#include <vector>
 #include <windows.h>
 #include <string>
 #include <filesystem>
@@ -115,33 +117,46 @@ void DisableArxan() {
 bool InitModLoader(const wchar_t* gameDir) {
     LogFmt(L"Game Directory: ", gameDir);
 
-    // 1. Locate hostfxr
+    // 1. Locate hostfxr. Candidate roots: DOTNET_ROOT_X64, DOTNET_ROOT, %ProgramFiles%\dotnet\x64 (where the
+    // x64 runtime lives on ARM64 Windows) and %ProgramFiles%\dotnet. Every hostfxr found is tried newest
+    // first; a wrong-architecture one (ARM64 hostfxr in this x64 process) fails LoadLibrary and is skipped.
+    std::vector<fs::path> roots;
+    wchar_t envBuf[MAX_PATH] = {};
+    for (const wchar_t* name : { L"DOTNET_ROOT_X64", L"DOTNET_ROOT" })
+        if (GetEnvironmentVariableW(name, envBuf, MAX_PATH) > 0) roots.emplace_back(envBuf);
     wchar_t progFiles[MAX_PATH] = {};
     ExpandEnvironmentStringsW(L"%ProgramFiles%", progFiles, MAX_PATH);
-    fs::path fxrPath = fs::path(progFiles) / L"dotnet" / L"host" / L"fxr";
+    roots.push_back(fs::path(progFiles) / L"dotnet" / L"x64");
+    roots.push_back(fs::path(progFiles) / L"dotnet");
 
-    // Pick the NEWEST installed hostfxr by numeric version. (Directory order is alphabetical, so
-    // taking the last entry picked "9.0.19" over "10.0.4".) Preview/rc suffixes are ignored.
-    fs::path bestDll;
-    long long bestKey = -1;
-    if (fs::exists(fxrPath)) {
-        for (auto& entry : fs::directory_iterator(fxrPath)) {
+    // Newest installed version first (numeric compare; preview/rc suffixes ignored).
+    std::vector<std::pair<long long, fs::path>> found;
+    for (auto& root : roots) {
+        std::error_code ec;
+        fs::path fxrPath = root / L"host" / L"fxr";
+        if (!fs::exists(fxrPath, ec)) continue;
+        for (auto& entry : fs::directory_iterator(fxrPath, ec)) {
             if (!entry.is_directory()) continue;
             fs::path p = entry.path() / L"hostfxr.dll";
-            if (!fs::exists(p)) continue;
+            if (!fs::exists(p, ec)) continue;
             unsigned major = 0, minor = 0, patch = 0;
             std::wstring name = entry.path().filename().wstring();
             if (swscanf_s(name.c_str(), L"%u.%u.%u", &major, &minor, &patch) < 1) continue;
-            long long key = (static_cast<long long>(major) << 40) | (static_cast<long long>(minor) << 20) | patch;
-            if (key > bestKey) { bestKey = key; bestDll = p; }
+            found.emplace_back((static_cast<long long>(major) << 40) | (static_cast<long long>(minor) << 20) | patch, p);
         }
     }
+    std::stable_sort(found.begin(), found.end(), [](auto& x, auto& y) { return x.first > y.first; });
 
-    if (bestDll.empty()) { Log(L"FAIL: No hostfxr.dll found"); return false; }
-    LogFmt(L"Using hostfxr: ", bestDll.wstring().c_str());
-
-    HMODULE hFxr = LoadLibraryW(bestDll.wstring().c_str());
-    if (!hFxr) return false;
+    if (found.empty()) { Log(L"FAIL: No hostfxr.dll found"); return false; }
+    HMODULE hFxr = nullptr;
+    for (auto& f : found) {
+        LogFmt(L"Trying hostfxr: ", f.second.wstring().c_str());
+        hFxr = LoadLibraryW(f.second.wstring().c_str());
+        if (hFxr) { LogFmt(L"Using hostfxr: ", f.second.wstring().c_str()); break; }
+        DWORD err = GetLastError();
+        Log((L"  LoadLibrary failed, error " + std::to_wstring(err) + (err == 193 ? L" (wrong architecture)" : L"")).c_str());
+    }
+    if (!hFxr) { Log(L"FAIL: no loadable hostfxr.dll (install the x64 .NET 10 runtime)"); return false; }
 
     auto pfn_init = (hostfxr_init_fn)GetProcAddress(hFxr, "hostfxr_initialize_for_runtime_config");
     auto pfn_delegate = (hostfxr_delegate_fn)GetProcAddress(hFxr, "hostfxr_get_runtime_delegate");
