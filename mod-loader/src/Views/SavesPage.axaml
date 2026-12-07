@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DarkSoulsModLoader.Views.SavesPage"
+             Background="#0f0f0f">
+
+    <UserControl.Styles>
+        <Style Selector="Button.gold">
+            <Setter Property="Background" Value="#d4af37" />
+            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.gold:pointerover">
+            <Setter Property="Background" Value="#e5c158" />
+        </Style>
+        <Style Selector="Button.gold:pressed">
+            <Setter Property="Background" Value="#b8930f" />
+        </Style>
+        <Style Selector="Button.plain">
+            <Setter Property="Background" Value="#444444" />
+            <Setter Property="Foreground" Value="#d4af37" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="10,6" />
+        </Style>
+        <Style Selector="TextBox.dark">
+            <Setter Property="Background" Value="#2a2a2a" />
+            <Setter Property="Foreground" Value="#cccccc" />
+            <Setter Property="BorderBrush" Value="#444444" />
+            <Setter Property="Padding" Value="6" />
+        </Style>
+        <Style Selector="ComboBox.dark">
+            <Setter Property="Background" Value="#2a2a2a" />
+            <Setter Property="Foreground" Value="#cccccc" />
+            <Setter Property="BorderBrush" Value="#444444" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+            <TextBlock Text="Saves" FontSize="18" FontWeight="Bold" Foreground="#ffd700" />
+
+            <!-- Live save status -->
+            <Border Background="#2a2a2a" CornerRadius="4" Padding="12" BorderBrush="#444444" BorderThickness="1">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                    <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                        <TextBlock Text="Live save (DRAKS0005.sl2)" FontWeight="Bold" Foreground="#d4af37" />
+                        <TextBlock Text="{Binding LiveSavePath}" Foreground="#cccccc" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding LiveSaveStatus}" Foreground="#888888" FontSize="12" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding GameRunningText}" Foreground="#d4af37" />
+                        <TextBlock Text="{Binding LastWriteText}" Foreground="#888888" FontSize="12" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                               Text="A load copies a savestate over the live save. The live save is backed up first, so it is always reversible."
+                               Foreground="#888888" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+                    <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Classes="plain"
+                            Content="Refresh" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnRefresh" />
+                </Grid>
+            </Border>
+
+            <!-- Profile / folder selection -->
+            <Border Background="#2a2a2a" CornerRadius="4" Padding="12" BorderBrush="#444444" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Profile and folder" FontWeight="Bold" Foreground="#d4af37" />
+                    <Grid ColumnDefinitions="Auto,*,Auto,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Profile" VerticalAlignment="Center" Foreground="#cccccc" Margin="0,0,8,0" />
+                        <ComboBox Grid.Column="1" Classes="dark" ItemsSource="{Binding Profiles}"
+                                  SelectedItem="{Binding SelectedProfile}" MinWidth="160" />
+                        <TextBlock Grid.Column="2" Text="Folder" VerticalAlignment="Center" Foreground="#cccccc" Margin="16,0,8,0" />
+                        <TextBox Grid.Column="3" Classes="dark" Text="{Binding SelectedFolder}" Watermark="slot1/bosses" />
+                        <Button Grid.Column="4" Classes="plain" Content="Go" Margin="8,0,0,0" Click="OnRefresh" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="NewProfileInput" Classes="dark" Width="180" Watermark="new profile name" />
+                        <Button Classes="plain" Content="Create profile" Click="OnCreateProfile" />
+                        <Button Classes="plain" Content="Open profile folder" Click="OnOpenProfileFolder" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Savestate actions -->
+            <Border Background="#2a2a2a" CornerRadius="4" Padding="12" BorderBrush="#444444" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Savestates" FontWeight="Bold" Foreground="#d4af37" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="ImportNameInput" Classes="dark" Width="220"
+                                 Watermark="name (blank = timestamp)" />
+                        <Button Classes="gold" Content="Import live save" Click="OnImport" />
+                        <Button Classes="plain" Content="Load selected" Click="OnLoadSelected" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="RenameNameInput" Classes="dark" Width="220" Watermark="new name" />
+                        <Button Classes="plain" Content="Rename selected" Click="OnRename" />
+                        <Button Classes="plain" Content="Delete selected" Click="OnDelete" />
+                    </StackPanel>
+                    <TextBlock Text="Saves are opaque whole-file copies of DRAKS0005.sl2. Import copies the live save; load is the only action that writes the live save."
+                               Foreground="#888888" FontSize="12" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Lists -->
+            <Grid ColumnDefinitions="*,*">
+                <Border Grid.Column="0" Background="#2a2a2a" CornerRadius="4" Padding="12" BorderBrush="#444444" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Savestates in this profile" FontWeight="Bold" Foreground="#d4af37" />
+                        <ListBox ItemsSource="{Binding States}" SelectedItem="{Binding SelectedState}" Height="220">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="2" Margin="2">
+                                        <TextBlock Text="{Binding DisplayName}" Foreground="#cccccc" />
+                                        <TextBlock Text="{Binding Details}" Foreground="#888888" FontSize="11" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="#2a2a2a" CornerRadius="4" Padding="12" Margin="12,0,0,0"
+                        BorderBrush="#444444" BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Backups (newest first, bounded)" FontWeight="Bold" Foreground="#d4af37" />
+                        <ListBox ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}" Height="220">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="2" Margin="2">
+                                        <TextBlock Text="{Binding DisplayName}" Foreground="#cccccc" />
+                                        <TextBlock Text="{Binding Details}" Foreground="#888888" FontSize="11" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button Classes="plain" Content="Load selected backup" HorizontalAlignment="Left" Click="OnLoadBackup" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Storage settings -->
+            <Border Background="#2a2a2a" CornerRadius="4" Padding="12" BorderBrush="#444444" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Storage" FontWeight="Bold" Foreground="#d4af37" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Profile root" Foreground="#cccccc" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Classes="dark" Text="{Binding ProfileRoot}" />
+                        <Button Grid.Row="0" Grid.Column="2" Classes="plain" Content="Browse" Margin="8,0,0,0" Click="OnBrowseProfileRoot" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Backup root" Foreground="#cccccc" VerticalAlignment="Center" Margin="0,8,8,0" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Classes="dark" Text="{Binding BackupRoot}" Margin="0,8,0,0" Watermark="blank = default next to the profile root" />
+                        <Button Grid.Row="1" Grid.Column="2" Classes="plain" Content="Browse" Margin="8,8,0,0" Click="OnBrowseBackupRoot" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Live save override" Foreground="#cccccc" VerticalAlignment="Center" Margin="0,8,8,0" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Classes="dark" Text="{Binding LiveSaveOverride}" Margin="0,8,0,0" Watermark="DRAKS0005.sl2 or its folder (OneDrive/custom)" />
+                        <Button Grid.Row="2" Grid.Column="2" Classes="plain" Content="Browse" Margin="8,8,0,0" Click="OnBrowseLiveSave" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Backups kept" Foreground="#cccccc" VerticalAlignment="Center" Margin="0,8,8,0" />
+                        <TextBox Grid.Row="3" Grid.Column="1" Classes="dark" Text="{Binding BackupRetentionText}" Width="80" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Classes="gold" Content="Save settings" Click="OnSaveSettings" />
+                        <TextBlock Text="Changes are persisted by the running owner; the page refreshes without a restart."
+                                   Foreground="#888888" FontSize="12" VerticalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding StatusText}" Foreground="#a89968" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#cc4125" TextWrapping="Wrap"
+                       IsVisible="{Binding HasError}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

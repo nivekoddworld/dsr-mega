@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private ModsPage _modsPage;
     private LaunchPage _launchPage;
     private SettingsPage _settingsPage;
+    private SavesPage _savesPage;
     private ModBrowserPage _modBrowserPage;
     private DebugPage _debugPage;
     private LogService _logService = new();
@@ -90,6 +91,7 @@ public partial class MainWindow : Window
             var modsVM = new ModManagerViewModel(modService, configService);
             var launchVM = new LaunchPageViewModel(gameLaunchService, modService, configService);
             var settingsVM = new SettingsPageViewModel(configService, gameLaunchService, modService);
+            var savesVM = new SavesPageViewModel(configService);
             var modBrowserService = new ModBrowserService();
             var modBrowserVM = new ModBrowserViewModel(modBrowserService, configService, modService);
             var debugVM = new DebugPageViewModel(_logService);
@@ -108,6 +110,7 @@ public partial class MainWindow : Window
             _modsPage = new ModsPage { DataContext = modsVM };
             _launchPage = new LaunchPage { DataContext = launchVM };
             _settingsPage = new SettingsPage { DataContext = settingsVM };
+            _savesPage = new SavesPage { DataContext = savesVM };
             _modBrowserPage = new ModBrowserPage { DataContext = modBrowserVM };
             _debugPage = new DebugPage { DataContext = debugVM };
 
@@ -143,14 +146,18 @@ public partial class MainWindow : Window
             var settingsItem = new ListBoxItem { Padding = new Thickness(0), Background = new SolidColorBrush(Colors.Transparent) };
             settingsItem.Content = new TextBlock { Text = "Settings", Margin = new Thickness(12, 12, 12, 12), Foreground = new SolidColorBrush(Color.Parse("#d4af37")), FontWeight = FontWeight.Bold, FontSize = 14 };
 
+            var savesItem = new ListBoxItem { Padding = new Thickness(0), Background = new SolidColorBrush(Colors.Transparent) };
+            savesItem.Content = new TextBlock { Text = "Saves", Margin = new Thickness(12, 12, 12, 12), Foreground = new SolidColorBrush(Color.Parse("#d4af37")), FontWeight = FontWeight.Bold, FontSize = 14 };
+
             var debugItem = new ListBoxItem { Padding = new Thickness(0), Background = new SolidColorBrush(Colors.Transparent) };
             debugItem.Content = new TextBlock { Text = "Debug", Margin = new Thickness(12, 12, 12, 12), Foreground = new SolidColorBrush(Color.Parse("#d4af37")), FontWeight = FontWeight.Bold, FontSize = 14 };
 
             // Store nav items to update styling
-            var navItems = new[] { modsItem, launchItem, browserItem, settingsItem, debugItem };
+            var navItems = new[] { modsItem, launchItem, browserItem, savesItem, settingsItem, debugItem };
             navListBox.Items.Add(modsItem);
             navListBox.Items.Add(launchItem);
             navListBox.Items.Add(browserItem);
+            navListBox.Items.Add(savesItem);
             navListBox.Items.Add(settingsItem);
             navListBox.Items.Add(debugItem);
 
@@ -176,8 +183,9 @@ public partial class MainWindow : Window
                     0 => _modsPage,
                     1 => _launchPage,
                     2 => _modBrowserPage,
-                    3 => _settingsPage,
-                    4 => _debugPage,
+                    3 => _savesPage,
+                    4 => _settingsPage,
+                    5 => _debugPage,
                     _ => null
                 };
             };
