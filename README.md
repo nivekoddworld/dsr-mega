@@ -344,8 +344,8 @@ The loader finds the Dark Souls Remastered folder in this order:
 2. The saved setting `GameDirectory` in `%APPDATA%\DarkSoulsModLoader\config.json` (written by the GUI).
 3. Steam auto-detect (searches the Steam libraries).
 
-`--game-dir` is **per command**: it is not saved, so pass it on every call unless a saved setting already
-points at the right folder. If nothing is found the command exits 1 with an error; ask the user for the path.
+`--game-dir` is **per command** unless you add `--save-game-dir`, which writes it to the saved setting once:
+`dotnet run --project mod-loader -- --headless --game-dir "<path>" --save-game-dir`. After that, `--game-dir` can be omitted. If nothing is found the command exits 1 with an error; ask the user for the path.
 The folder must be UXM-extracted. Check what was resolved first:
 
 ```

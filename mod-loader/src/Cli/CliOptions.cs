@@ -14,6 +14,7 @@ public class CliOptions
     public bool Quiet { get; set; }
     public string? LogFile { get; set; }
     public string? GameDir { get; set; }
+    public bool SaveGameDir { get; set; }
 
     // Launch
     public bool Launch { get; set; }
@@ -40,7 +41,7 @@ public class CliOptions
          RevertOnGameClose || NoLaunch || NoWait || IncludeInstalled);
 
     /// <summary>True when any non-GUI action was requested (these never open a window).</summary>
-    public bool IsAction => Revert || Validate || List || Help || Version;
+    public bool IsAction => Revert || Validate || List || Help || Version || SaveGameDir;
 
     public static CliOptions Parse(string[] args)
     {
@@ -70,6 +71,7 @@ public class CliOptions
                 case "--quiet": case "-q": o.Quiet = true; break;
                 case "--log-file": o.LogFile = Next(); break;
                 case "--game-dir": o.GameDir = Next(); break;
+                case "--save-game-dir": o.SaveGameDir = true; break;
 
                 case "--launch": o.Launch = true; break;
                 case "--steam": o.UseSteam = true; break;
@@ -105,6 +107,9 @@ public class CliOptions
             o.Error = "--validate needs at least one --content-mod or --code-mod to check.";
         if (o.Error == null && o.Revert && (o.ContentMods.Count > 0 || o.CodeMods.Count > 0))
             o.Error = "--revert undoes changes and cannot be combined with --content-mod/--code-mod.";
+
+        if (o.Error == null && o.SaveGameDir && string.IsNullOrWhiteSpace(o.GameDir))
+            o.Error = "--save-game-dir needs --game-dir <path> (the folder to remember).";
 
         return o;
     }
@@ -144,7 +149,9 @@ OTHER ACTIONS  (these never open a window)
 
 GENERAL
   --headless                  no GUI; run the command and exit
-  --game-dir <path>           DSR folder (default: saved setting, then Steam auto-detect)
+  --game-dir <path>           DSR folder for THIS command (default: saved setting, then Steam auto-detect)
+  --save-game-dir             remember --game-dir as the default for future runs (saved in
+                              %APPDATA%\DarkSoulsModLoader\config.json). Alone it just saves and exits.
   --json                      machine-readable result on stdout (progress goes to stderr)
   --quiet, -q                 no progress output
   --log-file <path>           also write progress to a file
@@ -167,6 +174,9 @@ EXAMPLES
 
   # Check a mod folder before using it
   DarkSoulsModLoader --headless --validate --content-mod ./my-mod --json
+
+  # Remember the game folder once, then omit --game-dir afterwards
+  DarkSoulsModLoader --headless --game-dir ""D:\Games\DARK SOULS REMASTERED"" --save-game-dir
 
   # Put the game back to vanilla
   DarkSoulsModLoader --headless --revert

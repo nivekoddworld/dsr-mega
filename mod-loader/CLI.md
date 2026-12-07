@@ -35,8 +35,8 @@ The loader finds the Dark Souls Remastered folder in this order:
 2. The saved setting `GameDirectory` in `%APPDATA%\DarkSoulsModLoader\config.json` (written by the GUI).
 3. Steam auto-detect (searches the Steam libraries).
 
-`--game-dir` is **per command**: it is not saved, so pass it on every call unless a saved setting already
-points at the right folder. If nothing is found the command exits 1 with an error; ask the user for the path.
+`--game-dir` is **per command** unless you add `--save-game-dir`, which writes it to the saved setting once:
+`DarkSoulsModLoader --headless --game-dir "<path>" --save-game-dir`. After that, `--game-dir` can be omitted. If nothing is found the command exits 1 with an error; ask the user for the path.
 The folder must be UXM-extracted. Check what was resolved first:
 
 ```
@@ -62,7 +62,8 @@ Steam vs exe launch is auto-detected from the game folder; force it with `--stea
 | `--validate` | Check `--content-mod`/`--code-mod` paths without changing anything. |
 | `--list` / `--status` | Show game folder, Steam detection, installed mods, whether the game is running. |
 | `--headless` | No GUI. Without it, launch options open the GUI and run the launch inside it (and `--revert-on-game-close` closes the window afterwards). |
-| `--game-dir <path>` | DSR folder. Per command, not saved. Default: the GUI's saved setting, then Steam auto-detect (see Game path). |
+| `--save-game-dir` | Remember `--game-dir` as the saved default (needs `--game-dir`). Alone: saves and exits; combined with other flags: saves, then runs them. |
+| `--game-dir <path>` | DSR folder. Per command unless `--save-game-dir` is also given. Default: the GUI's saved setting, then Steam auto-detect (see Game path). |
 | `--json` | One JSON object on stdout; progress goes to stderr. |
 | `--quiet`, `--log-file <path>` | Silence progress / tee it to a file. |
 

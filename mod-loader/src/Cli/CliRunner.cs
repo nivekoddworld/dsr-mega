@@ -65,6 +65,19 @@ public class CliRunner
             if (gameDir == null)
                 return Fail("Game folder not found. Pass --game-dir <path> or set it once in the GUI.", 1);
 
+            if (_o.SaveGameDir)
+            {
+                await new ConfigService().SetGameDirectoryAsync(gameDir);
+                Progress($"Saved game folder: {gameDir}");
+                bool hasExe = File.Exists(Path.Combine(gameDir, "DarkSoulsRemastered.exe"));
+                if (!_o.List && !_o.Validate && !_o.Revert && !_o.WantsLaunch)
+                {
+                    Result(new { success = true, savedGameDir = gameDir, looksLikeDsr = hasExe },
+                           $"Saved game folder: {gameDir}" + (hasExe ? "" : "\nwarning: DarkSoulsRemastered.exe not found there - is this the right folder?"));
+                    return 0;
+                }
+            }
+
             var modService = new ModService(gameDir);
             var launcher = new GameLaunchService(gameDir, modService);
             launcher.RecoverIfGameClosed(); // undo anything a crashed revert-on-close session left behind
