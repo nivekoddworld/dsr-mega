@@ -6,7 +6,7 @@ overlay directly into the game window — no separate process, no window, no
 external renderer.
 
 The reference implementation is `DS1Mod.ImGuiDemo` in
-`DS1Mod/mods/DS1Mod.ImGuiDemo/`.
+`bundled-mods/DS1Mod.ImGuiDemo/`.
 
 ---
 
@@ -37,7 +37,7 @@ Your mod needs `DS1Mod.SDK` and `DS1Mod.Core`:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MyOverlayMod</AssemblyName>
@@ -237,6 +237,6 @@ If the overlay never appears:
 
 ## 7. Full example
 
-See `DS1Mod/mods/DS1Mod.ImGuiDemo/ImGuiDemoMod.cs` for a complete implementation
+See `bundled-mods/DS1Mod.ImGuiDemo/ImGuiDemoMod.cs` for a complete implementation
 with a stats panel (HP bar, soul level, position, map ID), a collapsible debug
 window, checkboxes to toggle each panel, and FPS display.

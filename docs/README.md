@@ -2,7 +2,7 @@
 
 Field notes from modding **Dark Souls Remastered** — everything worked out in
 this repo, with a hard rule: **all of it runs on Linux** (no Windows GUI tools),
-using [SoulsFormats](../lib/SoulsFormats) for the file formats.
+using [SoulsFormats](../vendor/SoulsFormats) for the file formats.
 
 These docs are practical and grounded in things that actually shipped here (the
 `DS1Mod.GoofyDemon` mod), including the gotchas that cost real debugging time.
@@ -11,6 +11,8 @@ These docs are practical and grounded in things that actually shipped here (the
 
 | Guide | What it covers |
 |---|---|
+| [how-to-make-a-code-mod.md](how-to-make-a-code-mod.md) | Start here for **code mods**: scaffold, write, build, test |
+| [how-to-make-a-content-mod.md](how-to-make-a-content-mod.md) | Start here for **content mods** (loose files): scaffold, validate, test |
 | [lua-ai-scripts.md](lua-ai-scripts.md) | Enemy/boss **AI** — decompile, edit, **compile Lua 5.0 on Linux**, repack the `luabnd` |
 | [emevd-events.md](emevd-events.md) | **Event scripts** (EMEVD / "DarkScript") — decompile, edit, **add brand-new events**, on-screen text |
 | [adding-items.md](adding-items.md) | **New items** — params, item text, drops/awards (low-level SoulsFormats approach) |
@@ -19,7 +21,7 @@ These docs are practical and grounded in things that actually shipped here (the
 
 ## The helper library
 
-[`DS1Mod.Modding`](../DS1Mod/framework/DS1Mod.Modding/) wraps all the patterns below (DCX round-trip, idempotent FMG/PARAM/EMEVD edits, the constructor and flag-section gotchas) into a small API, so a new data mod is ~50 lines. The guides here explain *what's going on underneath*; the library is the *how*.
+[`DS1Mod.Modding`](../mod-framework/DS1Mod.Modding/) wraps all the patterns below (DCX round-trip, idempotent FMG/PARAM/EMEVD edits, the constructor and flag-section gotchas) into a small API, so a new data mod is ~50 lines. The guides here explain *what's going on underneath*; the library is the *how*.
 
 ## The three scripting systems (don't mix them up)
 
@@ -79,5 +81,13 @@ edits the real game files in place at launch. The rules we follow:
 - `../tools/ds1_ai_mods/` — the goofy AI source + the Linux `luac` build scripts
 - `../gamedata/decompiled_lua/` — every AI script, decompiled
 - `../gamedata/decompiled_emevd/` + `../tools/event_tools/` — every event script, decompiled, + the decompiler
-- `../DS1Mod/mods/DS1Mod.GoofyDemon/` — one mod that does AI + EMEVD + FMG + PARAM edits
-- `../DS1Mod/mods/DS1Mod.ImGuiDemo/` — minimal ImGui overlay mod template
+- `../bundled-mods/DS1Mod.GoofyDemon/` — one mod that does AI + EMEVD + FMG + PARAM edits
+- `../bundled-mods/DS1Mod.ImGuiDemo/` — minimal ImGui overlay mod template
+
+## Other documentation folders
+
+- [`plans/`](plans/) — design plans and proposals
+- [`avalonia/`](avalonia/) — Avalonia animation notes for the mod-loader UI
+- [`research/`](research/) — reverse-engineering notes and ESD dumps
+- [`mod-framework-architecture.md`](mod-framework-architecture.md) — DS1Mod framework architecture
+- [`MOVED.md`](MOVED.md) — old path → new path after the repo reorganization

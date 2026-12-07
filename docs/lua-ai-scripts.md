@@ -31,7 +31,7 @@ game — they're just string constants in the bytecode.
 ## Reading: decompile
 
 [DSLuaDecompiler](https://github.com/katalash/DSLuaDecompiler) (the `Lua50`
-frontend). Retarget its `.csproj`s from `net9.0` to `net8.0` and it builds/runs
+frontend). Retarget its `.csproj`s from `net9.0` to `net10.0` and it builds/runs
 on Linux. Local-variable names and constants survive (Lua 5.0 keeps debug info),
 so output is genuinely readable.
 
