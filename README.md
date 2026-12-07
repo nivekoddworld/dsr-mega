@@ -336,6 +336,24 @@ Read **this section first**, then only the files listed for your task. Everythin
 
 In the table, `...` means `dotnet run --project mod-loader --`. After `dotnet build` you can instead run `mod-loader/bin/Debug/net10.0/DarkSoulsModLoader.exe` directly with the same flags.
 
+### Game path (read before your first run)
+
+The loader finds the Dark Souls Remastered folder in this order:
+
+1. `--game-dir <path>` on the command line. If that folder does not exist the run fails (no fallback).
+2. The saved setting `GameDirectory` in `%APPDATA%\DarkSoulsModLoader\config.json` (written by the GUI).
+3. Steam auto-detect (searches the Steam libraries).
+
+`--game-dir` is **per command**: it is not saved, so pass it on every call unless a saved setting already
+points at the right folder. If nothing is found the command exits 1 with an error; ask the user for the path.
+The folder must be UXM-extracted. Check what was resolved first:
+
+```
+dotnet run --project mod-loader -- --headless --list --json --game-dir "<path>"
+```
+
+Steam vs exe launch is auto-detected from the game folder; force it with `--steam` / `--no-steam`.
+
 ### Standard workflow for a mod
 
 1. **Scaffold**: run the `tools/make_*_mod.py` script (both accept `--json`, `--out`, `--force`; exit 0 = ok).

@@ -27,6 +27,24 @@ DarkSoulsModLoader --headless --revert
 DarkSoulsModLoader --headless --list --json
 ```
 
+## Game path (read before your first run)
+
+The loader finds the Dark Souls Remastered folder in this order:
+
+1. `--game-dir <path>` on the command line. If that folder does not exist the run fails (no fallback).
+2. The saved setting `GameDirectory` in `%APPDATA%\DarkSoulsModLoader\config.json` (written by the GUI).
+3. Steam auto-detect (searches the Steam libraries).
+
+`--game-dir` is **per command**: it is not saved, so pass it on every call unless a saved setting already
+points at the right folder. If nothing is found the command exits 1 with an error; ask the user for the path.
+The folder must be UXM-extracted. Check what was resolved first:
+
+```
+DarkSoulsModLoader --headless --list --json --game-dir "<path>"
+```
+
+Steam vs exe launch is auto-detected from the game folder; force it with `--steam` / `--no-steam`.
+
 ## Options
 
 | Option | Meaning |
@@ -44,7 +62,7 @@ DarkSoulsModLoader --headless --list --json
 | `--validate` | Check `--content-mod`/`--code-mod` paths without changing anything. |
 | `--list` / `--status` | Show game folder, Steam detection, installed mods, whether the game is running. |
 | `--headless` | No GUI. Without it, launch options open the GUI and run the launch inside it (and `--revert-on-game-close` closes the window afterwards). |
-| `--game-dir <path>` | DSR folder. Default: the GUI's saved setting, then Steam auto-detect. |
+| `--game-dir <path>` | DSR folder. Per command, not saved. Default: the GUI's saved setting, then Steam auto-detect (see Game path). |
 | `--json` | One JSON object on stdout; progress goes to stderr. |
 | `--quiet`, `--log-file <path>` | Silence progress / tee it to a file. |
 

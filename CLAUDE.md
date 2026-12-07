@@ -230,7 +230,7 @@ Without both patches, every Seath replacement is permanently unkillable.
 
 `DarkSoulsModLoader` (Avalonia GUI) doubles as a CLI so agents can test mods: `--headless`, `--steam/--no-steam`,
 repeatable `--content-mod <zip|folder>` and `--code-mod <dll|folder>`, `--revert-on-game-close`, `--no-launch`,
-`--revert`, `--validate`, `--list`, `--json`. Full reference: `mod-loader/CLI.md` (or `--help`).
+`--revert`, `--validate`, `--list`, `--json`. Game path: `--game-dir` (per command, not saved) → saved GUI setting → Steam auto-detect. Full reference: `mod-loader/CLI.md` (or `--help`).
 Content mods are loose files (`mod.json` + `files/` mirroring the game folder), applied at launch and backed up
 for revert; the code-mod framework (`dinput8.dll` etc.) is only deployed when a code mod is active.
 Launch logic lives in `mod-loader/src/Services/GameLaunchService.cs`; content mods in `randomizer/DS1MegaRando.IO/ContentModService.cs`.
