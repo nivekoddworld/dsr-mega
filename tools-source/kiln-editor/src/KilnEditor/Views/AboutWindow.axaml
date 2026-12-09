@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KilnEditor.Views.AboutWindow"
+        Title="About Kiln Editor"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Background="#FF141414"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24" Spacing="12">
+        <TextBlock Text="Kiln Editor" FontSize="26" FontWeight="Bold" />
+        <TextBlock Text="A FLVER editor for the Dark Souls family of games."
+                   Foreground="#FFB0B0B0"
+                   TextWrapping="Wrap" />
+        <TextBlock x:Name="VersionText"
+                   Foreground="#FF9A9A9A"
+                   FontSize="12" />
+        <Border Height="1" Background="#FF2C2C2C" Margin="0,4" />
+        <TextBlock TextWrapping="Wrap"
+                   Foreground="#FF9A9A9A"
+                   Text="Opens loose FLVER, .flver.dcx, BND3 and BND4 containers (.partsbnd / .chrbnd). Rendering, editing and interchange arrive in later phases." />
+        <Button Content="Close"
+                HorizontalAlignment="Right"
+                MinWidth="96"
+                IsDefault="True"
+                IsCancel="True"
+                Click="OnClose" />
+    </StackPanel>
+</Window>

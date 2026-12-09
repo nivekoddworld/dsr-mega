@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KilnEditor/KilnEditor.csproj" />
+    <Project Path="src/KilnEditor.Core/KilnEditor.Core.csproj" />
+    <Project Path="src/KilnEditor.Render/KilnEditor.Render.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KilnEditor.Tests/KilnEditor.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KilnEditor.ViewModels"
+        x:Class="KilnEditor.Views.PreferencesWindow"
+        x:DataType="vm:PreferencesViewModel"
+        Title="Kiln Editor Preferences"
+        Width="440"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Background="#FF141414"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24" Spacing="14">
+        <TextBlock Text="Preferences" FontSize="24" FontWeight="Bold" />
+        <TextBlock Text="Applies to the 3D viewport. Changes take effect as soon as you click Save."
+                   Foreground="#FFB0B0B0"
+                   TextWrapping="Wrap" />
+        <Border Height="1" Background="#FF2C2C2C" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Maximum frames per second" FontWeight="SemiBold" />
+            <NumericUpDown Value="{Binding MaxFps}"
+                           Minimum="0"
+                           Maximum="500"
+                           Increment="10"
+                           FormatString="0" />
+            <TextBlock Text="0 = uncapped. Lower this if the viewport feels hot or loud."
+                       Foreground="#FF9A9A9A"
+                       FontSize="12"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <CheckBox Content="Show ground grid in the viewport"
+                  IsChecked="{Binding ShowGrid}" />
+
+        <CheckBox Content="Render on a dedicated thread (recommended)"
+                  IsChecked="{Binding DedicatedRenderThread}" />
+        <TextBlock Text="Off uses the UI timer; on Windows this often caps at ~30 fps. Turn off only if you hit rendering issues."
+                   Foreground="#FF9A9A9A"
+                   FontSize="12"
+                   TextWrapping="Wrap" />
+
+        <Border Height="1" Background="#FF2C2C2C" Margin="0,4" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="Cancel" MinWidth="96" Click="OnCancel" />
+            <Button Content="Save" MinWidth="96" Classes="accent" Click="OnSave" />
+        </StackPanel>
+    </StackPanel>
+</Window>

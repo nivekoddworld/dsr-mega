@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KilnEditor.Views.MessageDialog"
+        Width="500"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Background="#FF141414"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="16">
+        <SelectableTextBlock x:Name="MessageText"
+                             TextWrapping="Wrap"
+                             MaxWidth="460" />
+        <Button Content="OK"
+                HorizontalAlignment="Right"
+                MinWidth="96"
+                IsDefault="True"
+                IsCancel="True"
+                Click="OnOk" />
+    </StackPanel>
+</Window>

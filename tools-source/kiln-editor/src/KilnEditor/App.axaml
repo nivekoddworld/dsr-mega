@@ -1,0 +1,71 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KilnEditor.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml" />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#FF101010" />
+        </Style>
+
+        <Style Selector="Menu">
+            <Setter Property="Background" Value="#FF161616" />
+        </Style>
+
+        <Style Selector="Button, ToggleButton">
+            <Setter Property="MinWidth" Value="74" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+
+        <Style Selector="Button.apply">
+            <Setter Property="MinWidth" Value="96" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="TextBox.inspector">
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="MinHeight" Value="30" />
+        </Style>
+
+        <!-- The Fluent ToggleButton template paints its checked/hover states on
+             PART_ContentPresenter, so those states must be styled through the template. -->
+        <Style Selector="ToggleButton /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF242424" />
+            <Setter Property="BorderBrush" Value="#FF3C3C3C" />
+            <Setter Property="Foreground" Value="#FFE8E8E8" />
+        </Style>
+
+        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF2E2E2E" />
+            <Setter Property="BorderBrush" Value="#FF4A4A4A" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+
+        <Style Selector="ToggleButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF1E1E1E" />
+        </Style>
+
+        <Style Selector="ToggleButton:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF2E5B7E" />
+            <Setter Property="BorderBrush" Value="#FF3E7BA8" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+
+        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF386C94" />
+            <Setter Property="BorderBrush" Value="#FF4A90C4" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+
+    </Application.Styles>
+</Application>

@@ -1,0 +1,456 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KilnEditor.ViewModels"
+        xmlns:views="using:KilnEditor.Views"
+        xmlns:tdg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.TreeDataGrid"
+        x:Class="KilnEditor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding WindowTitle}"
+        Width="1440"
+        Height="900"
+        MinWidth="940"
+        MinHeight="560"
+        Background="#FF101010"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenCommand}" />
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+        <!-- Camera shortcuts: always work, even if pointer input is captured elsewhere. -->
+        <KeyBinding Gesture="Left" Command="{Binding NudgeCameraCommand}" CommandParameter="orbit-left" />
+        <KeyBinding Gesture="Right" Command="{Binding NudgeCameraCommand}" CommandParameter="orbit-right" />
+        <KeyBinding Gesture="Up" Command="{Binding NudgeCameraCommand}" CommandParameter="orbit-up" />
+        <KeyBinding Gesture="Down" Command="{Binding NudgeCameraCommand}" CommandParameter="orbit-down" />
+        <KeyBinding Gesture="Shift+Left" Command="{Binding NudgeCameraCommand}" CommandParameter="pan-left" />
+        <KeyBinding Gesture="Shift+Right" Command="{Binding NudgeCameraCommand}" CommandParameter="pan-right" />
+        <KeyBinding Gesture="Shift+Up" Command="{Binding NudgeCameraCommand}" CommandParameter="pan-up" />
+        <KeyBinding Gesture="Shift+Down" Command="{Binding NudgeCameraCommand}" CommandParameter="pan-down" />
+        <KeyBinding Gesture="PageUp" Command="{Binding NudgeCameraCommand}" CommandParameter="zoom-in" />
+        <KeyBinding Gesture="PageDown" Command="{Binding NudgeCameraCommand}" CommandParameter="zoom-out" />
+        <KeyBinding Gesture="F" Command="{Binding FrameSceneCommand}" />
+    </Window.KeyBindings>
+
+    <!-- Inspector panels. Each selected kind gets its own editable template. -->
+    <Window.DataTemplates>
+
+        <DataTemplate DataType="vm:InspectorProperty" x:DataType="vm:InspectorProperty">
+            <Grid ColumnDefinitions="126,*" Margin="0,2">
+                <TextBlock Text="{Binding Name}" Foreground="#FF9A9A9A" />
+                <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="vm:MeshInspectorViewModel" x:DataType="vm:MeshInspectorViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Background="#FF24384C" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Kind}" FontSize="11" Foreground="#FF9CC7F0" />
+                    </Border>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding Subtitle}" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                <Border Height="1" Background="#FF2C2C2C" />
+
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="Name" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                                 Text="{Binding Name, Mode=TwoWay}"
+                                 ToolTip.Tip="FLVER meshes have no name of their own: renaming a mesh renames its material, so every mesh that shares the material is renamed too." />
+                    </Grid>
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="Material" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                                 Text="{Binding MaterialIndex, Mode=TwoWay}"
+                                 ToolTip.Tip="Index of the material this mesh uses." />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="Apply Name" Classes="apply" Command="{Binding ApplyNameCommand}" />
+                    <Button Content="Apply Material" Classes="apply" Command="{Binding ApplyMaterialCommand}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="Delete" Command="{Binding DeleteCommand}" />
+                    <Button Content="Move Up" Command="{Binding MoveUpCommand}" />
+                    <Button Content="Move Down" Command="{Binding MoveDownCommand}" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           Foreground="#FFE06C5A"
+                           TextWrapping="Wrap" />
+
+                <Border Height="1" Background="#FF2C2C2C" Margin="0,2" />
+                <TextBlock Text="Details" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Stats}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="vm:MaterialInspectorViewModel" x:DataType="vm:MaterialInspectorViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Background="#FF24384C" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Kind}" FontSize="11" Foreground="#FF9CC7F0" />
+                    </Border>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding Subtitle}" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                <Border Height="1" Background="#FF2C2C2C" />
+
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="Name" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Text="{Binding Name, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="MTD" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                                 Text="{Binding Mtd, Mode=TwoWay}"
+                                 ToolTip.Tip="Material shader path (MTD)." />
+                    </Grid>
+                </StackPanel>
+
+                <Button Content="Apply" Classes="apply" HorizontalAlignment="Left"
+                        Command="{Binding ApplyFieldsCommand}" />
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           Foreground="#FFE06C5A"
+                           TextWrapping="Wrap" />
+
+                <Border Height="1" Background="#FF2C2C2C" Margin="0,2" />
+                <TextBlock Text="Details" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Stats}" />
+
+                <StackPanel IsVisible="{Binding HasTextures}" Spacing="6">
+                    <TextBlock Text="Textures" FontWeight="SemiBold" Margin="0,6,0,0" />
+                    <ItemsControl ItemsSource="{Binding TextureSlots}" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="vm:TextureSlotViewModel" x:DataType="vm:TextureSlotViewModel">
+            <Border Background="#FF1B1B1B" CornerRadius="4" Padding="8,6" Margin="0,0,0,4">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding Header}" FontSize="11" Foreground="#FF9CC7F0" />
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="66,*">
+                            <TextBlock Text="Type" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Margin="6,0,0,0" Classes="inspector" Text="{Binding Type, Mode=TwoWay}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="66,*">
+                            <TextBlock Text="Path" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Margin="6,0,0,0" Classes="inspector"
+                                     Text="{Binding Path, Mode=TwoWay}"
+                                     FontFamily="Consolas,Menlo,monospace" />
+                        </Grid>
+                    </StackPanel>
+                    <Button Content="Apply slot" Classes="apply"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ApplyCommand}" />
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               IsVisible="{Binding HasError}"
+                               Foreground="#FFE06C5A"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="vm:BoneInspectorViewModel" x:DataType="vm:BoneInspectorViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Background="#FF24384C" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Kind}" FontSize="11" Foreground="#FF9CC7F0" />
+                    </Border>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding Subtitle}" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                <Border Height="1" Background="#FF2C2C2C" />
+
+                <Grid ColumnDefinitions="88,*">
+                    <TextBlock Text="Name" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Text="{Binding Name, Mode=TwoWay}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="88,*,*,*">
+                    <TextBlock Text="Translation" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding TranslationX, Mode=TwoWay}" />
+                    <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding TranslationY, Mode=TwoWay}" />
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding TranslationZ, Mode=TwoWay}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="88,*,*,*">
+                    <TextBlock Text="Rotation" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding RotationX, Mode=TwoWay}" />
+                    <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding RotationY, Mode=TwoWay}" />
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding RotationZ, Mode=TwoWay}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="88,*,*,*">
+                    <TextBlock Text="Scale" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding ScaleX, Mode=TwoWay}" />
+                    <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding ScaleY, Mode=TwoWay}" />
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding ScaleZ, Mode=TwoWay}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="88,*">
+                    <TextBlock Text="Parent" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                             Text="{Binding ParentIndex, Mode=TwoWay}"
+                             ToolTip.Tip="Parent bone index. Use -1 for none; cycles are rejected." />
+                </Grid>
+
+                <Button Content="Apply" Classes="apply" HorizontalAlignment="Left"
+                        Command="{Binding ApplyCommand}" />
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           Foreground="#FFE06C5A"
+                           TextWrapping="Wrap" />
+
+                <Border Height="1" Background="#FF2C2C2C" Margin="0,2" />
+                <TextBlock Text="Details" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Stats}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="vm:DummyInspectorViewModel" x:DataType="vm:DummyInspectorViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Background="#FF24384C" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Kind}" FontSize="11" Foreground="#FF9CC7F0" />
+                    </Border>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Text="{Binding Subtitle}" Foreground="#FF9A9A9A" TextWrapping="Wrap" />
+                <Border Height="1" Background="#FF2C2C2C" />
+
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="88,*,*,*">
+                        <TextBlock Text="Position" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding PositionX, Mode=TwoWay}" />
+                        <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding PositionY, Mode=TwoWay}" />
+                        <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding PositionZ, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="88,*,*,*">
+                        <TextBlock Text="Forward" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding ForwardX, Mode=TwoWay}" />
+                        <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding ForwardY, Mode=TwoWay}" />
+                        <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding ForwardZ, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="88,*,*,*">
+                        <TextBlock Text="Upward" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector" Watermark="X" Text="{Binding UpwardX, Mode=TwoWay}" />
+                        <TextBox Grid.Column="2" Margin="6,0,0,0" Classes="inspector" Watermark="Y" Text="{Binding UpwardY, Mode=TwoWay}" />
+                        <TextBox Grid.Column="3" Margin="6,0,0,0" Classes="inspector" Watermark="Z" Text="{Binding UpwardZ, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="Reference id" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                                 Text="{Binding ReferenceId, Mode=TwoWay}"
+                                 ToolTip.Tip="Dummy type id; must fit in a signed 16-bit value." />
+                    </Grid>
+                    <Grid ColumnDefinitions="88,*">
+                        <TextBlock Text="Parent bone" Foreground="#FF9A9A9A" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Margin="8,0,0,0" Classes="inspector"
+                                 Text="{Binding ParentBoneIndex, Mode=TwoWay}"
+                                 ToolTip.Tip="Parent bone index. Use -1 for none." />
+                    </Grid>
+                </StackPanel>
+
+                <Button Content="Apply" Classes="apply" HorizontalAlignment="Left"
+                        Command="{Binding ApplyCommand}" />
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           Foreground="#FFE06C5A"
+                           TextWrapping="Wrap" />
+
+                <Border Height="1" Background="#FF2C2C2C" Margin="0,2" />
+                <TextBlock Text="Details" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Stats}" />
+            </StackPanel>
+        </DataTemplate>
+
+    </Window.DataTemplates>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Menu -->
+        <Menu Grid.Row="0" Background="#FF161616" Padding="4,2">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open..." Command="{Binding OpenCommand}" InputGesture="Ctrl+O" />
+                <MenuItem Header="_Save" Command="{Binding SaveCommand}" InputGesture="Ctrl+S" />
+                <MenuItem Header="Save _As..." Command="{Binding SaveAsCommand}" InputGesture="Ctrl+Shift+S" />
+                <Separator />
+                <MenuItem Header="E_xit" Command="{Binding ExitCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" Command="{Binding UndoCommand}" InputGesture="Ctrl+Z" />
+                <MenuItem Header="_Redo" Command="{Binding RedoCommand}" InputGesture="Ctrl+Y" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="Frame Scene" Command="{Binding FrameSceneCommand}" />
+                <MenuItem Header="Reset Camera" Command="{Binding ResetCameraCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="_Preferences..." Command="{Binding PreferencesCommand}" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About Kiln Editor" Command="{Binding AboutCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="1"
+                Background="#FF161616"
+                BorderBrush="#FF2C2C2C"
+                BorderThickness="0,0,0,1"
+                Padding="8,6">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="Open" Command="{Binding OpenCommand}" />
+                <Button Content="Save" Command="{Binding SaveCommand}" />
+                <Button Content="Save As" Command="{Binding SaveAsCommand}" />
+                <Border Width="1" Background="#FF2C2C2C" Margin="6,2" />
+                <Button Content="Undo" Command="{Binding UndoCommand}" />
+                <Button Content="Redo" Command="{Binding RedoCommand}" />
+                <Border Width="1" Background="#FF2C2C2C" Margin="6,2" />
+                <ToggleButton Content="Wireframe" IsChecked="{Binding ShowWireframe, Mode=TwoWay}" />
+                <ToggleButton Content="Bones" IsChecked="{Binding ShowBones, Mode=TwoWay}" />
+                <ToggleButton Content="Dummies" IsChecked="{Binding ShowDummies, Mode=TwoWay}" />
+                <ToggleButton Content="Textures" IsChecked="{Binding ShowTextures, Mode=TwoWay}" />
+                <Border Width="1" Background="#FF2C2C2C" Margin="6,2" />
+                <Button Content="Frame" Command="{Binding FrameSceneCommand}" />
+                <Button Content="Reset View" Command="{Binding ResetCameraCommand}" />
+                <TextBlock Text="Drag: orbit · Shift+drag / right-drag: pan · Wheel: zoom"
+                           Foreground="#FF8A8A8A" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Docks and viewport -->
+        <Grid Grid.Row="2" ColumnDefinitions="320,5,*,5,320">
+
+            <!-- Left dock: meshes / materials / bones / dummies -->
+            <Border Grid.Column="0"
+                    Background="#FF141414"
+                    BorderBrush="#FF2C2C2C"
+                    BorderThickness="0,0,1,0">
+                <TabControl Padding="0" Background="Transparent">
+                    <TabItem Header="Meshes">
+                        <tdg:TreeDataGrid Source="{Binding MeshSource}" />
+                    </TabItem>
+                    <TabItem Header="Materials">
+                        <tdg:TreeDataGrid Source="{Binding MaterialSource}" />
+                    </TabItem>
+                    <TabItem Header="Bones">
+                        <tdg:TreeDataGrid Source="{Binding BoneSource}" />
+                    </TabItem>
+                    <TabItem Header="Dummies">
+                        <tdg:TreeDataGrid Source="{Binding DummySource}" />
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <GridSplitter Grid.Column="1"
+                          ResizeDirection="Columns"
+                          Background="#FF0B0B0B" />
+
+            <!-- Center: native viewport with error / empty overlays -->
+            <Border Grid.Column="2" Background="#FF0B0B0B" ClipToBounds="True">
+                <Grid>
+                    <views:ViewportControl x:Name="Viewport"
+                                           IsVisible="{Binding !HasViewportError}" />
+
+                    <TextBlock Text="Open a .flver, .flver.dcx, .partsbnd or .chrbnd to begin."
+                               IsVisible="{Binding IsEmptyDocument}"
+                               IsHitTestVisible="False"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#FF7A7A7A"
+                               FontSize="14" />
+
+                    <Border IsVisible="{Binding HasViewportError}"
+                            Background="#E60B0B0B"
+                            IsHitTestVisible="False">
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    MaxWidth="560"
+                                    Spacing="10">
+                            <TextBlock Text="3D viewport unavailable"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <SelectableTextBlock Text="{Binding ViewportError}"
+                                                 Foreground="#FFB0B0B0"
+                                                 TextWrapping="Wrap"
+                                                 TextAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="3"
+                          ResizeDirection="Columns"
+                          Background="#FF0B0B0B" />
+
+            <!-- Right dock: editable single-item inspector -->
+            <Border Grid.Column="4"
+                    Background="#FF141414"
+                    BorderBrush="#FF2C2C2C"
+                    BorderThickness="1,0,0,0">
+                <Grid RowDefinitions="Auto,*">
+                    <Border Grid.Row="0"
+                            Padding="12,10"
+                            BorderBrush="#FF2C2C2C"
+                            BorderThickness="0,0,0,1">
+                        <TextBlock Text="Inspector" FontWeight="SemiBold" />
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1">
+                        <Panel Margin="12">
+                            <TextBlock Text="Select a mesh, material, bone or dummy."
+                                       IsVisible="{Binding !HasSelection}"
+                                       Foreground="#FF8A8A8A"
+                                       TextWrapping="Wrap" />
+
+                            <ContentControl Content="{Binding Inspector}"
+                                            IsVisible="{Binding HasSelection}" />
+                        </Panel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="3"
+                Background="#FF161616"
+                BorderBrush="#FF2C2C2C"
+                BorderThickness="0,1,0,0"
+                Padding="10,4">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DocumentName}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding DocumentSummary}" Foreground="#FF9A9A9A" />
+                    <TextBlock Text="● Unsaved changes"
+                               Foreground="#FFE0B050"
+                               IsVisible="{Binding IsDirty}" />
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#FF7A7A7A" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           Text="{Binding RendererStatus}"
+                           Foreground="#FF9A9A9A"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
