@@ -23,6 +23,48 @@ dotnet build DS1Dev.slnx
 
 Needs the .NET 10 SDK, and MSVC for the C++ injector. The game must be a UXM-extracted Dark Souls Remastered.
 
+## Migrating from the old single repo
+
+Before the split, dsr-mega held everything (`mod-framework/`, `mod-loader/`, `bundled-mods/`, `randomizer/` and more). If you have an old checkout, move it over like this.
+
+1. **Save your work.** Commit or stash anything in the old checkout. If it is not pushed, push it (or copy the folder) first; step 4 deletes the old folders.
+2. **Note which old folders hold your changes**, and map them with the table below. Commit and push those changes inside the new repos (step 5), not in dsr-mega.
+3. **Switch to the new layout:**
+
+   ```powershell
+   git fetch
+   git checkout dev-environment
+   git pull
+   ```
+
+4. **Delete the leftover old folders.** Git removes the tracked files, but ignored build output (`bin/`, `obj/`, `publish/`) stays behind. Remove whichever of these still exist: `mod-framework/`, `mod-loader/`, `bundled-mods/`, `randomizer/`, `config/`, `skills/`, `tools-source/kiln-editor/`.
+5. **Get the new repos:**
+
+   ```powershell
+   powershell -File scripts/setup.ps1
+   ```
+
+   If you already have local checkouts of the new repos, link them instead with `-Workspace "<folder that contains them>"`; the folders there must be named like the repos (`FirstFlame-Modding-Framework`, `FirstFlame-Mod-Loader`, `FirstFlame-Example-Mods`, `Kiln-Editor`).
+6. **Rebuild** with `dotnet build DS1Dev.slnx`. Delete any old `bin/` and `obj/` folders first if the build complains about stale references.
+
+| Old path | Now |
+|---|---|
+| `mod-framework/`, `skills/` | `framework/` (FirstFlame-Modding-Framework) |
+| `bundled-mods/DS1Mod.AutoLoad`, `DS1Mod.Eval` | `framework/mods/` |
+| `mod-loader/` | `loader/` (FirstFlame-Mod-Loader) |
+| other `bundled-mods/` | `example-mods/` (FirstFlame-Example-Mods) |
+| `tools-source/kiln-editor/` | `kiln-editor/` (Kiln-Editor) |
+| `randomizer/`, `config/` | not part of dsr-mega; kept in a separate local repo |
+| `DS1MegaRando.slnx` | `DS1Dev.slnx` |
+| `scripts/build.bat`, `scripts/uninstall.bat` | removed (see `docs/build-setup.md`) |
+
+Things that changed besides paths:
+
+- Project references now use `$(FrameworkDir)` and `$(SoulsFormatsProject)`, set in each repo's `Directory.Build.props`. They need `vendor/` above them (or `DS1_VENDOR_DIR`) and the framework in a sibling folder (or `DS1_FRAMEWORK_DIR`). `setup.ps1` gives you that layout.
+- Mods can live anywhere. `python tools/make_code_mod.py "Name" --out <folder>` writes a `Directory.Build.props` that finds the framework from a sibling `FirstFlame-Modding-Framework` or `framework` folder.
+- Namespaces and assembly names did not change (`DS1Mod.*`, `DarkSoulsModLoader`).
+- History: the four repos start fresh. The full old history stays in dsr-mega's git log on `main`.
+
 ## Working
 
 Edit inside a project folder, then commit and push from that folder. Each repo can also be built on its own from inside its folder.
