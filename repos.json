@@ -1,0 +1,9 @@
+{
+  "_comment": "The repos that make up the dev environment. scripts/setup.ps1 puts each one in dir. Fill in url once a repo has a remote.",
+  "repos": [
+    { "dir": "framework",    "name": "FirstFlame-Modding-Framework", "url": "" },
+    { "dir": "loader",       "name": "FirstFlame-Mod-Loader",        "url": "" },
+    { "dir": "example-mods", "name": "FirstFlame-Example-Mods",      "url": "" },
+    { "dir": "kiln-editor",  "name": "Kiln-Editor",                  "url": "" }
+  ]
+}

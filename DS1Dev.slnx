@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/framework/">
+    <Project Path="framework/DS1Mod.Core/DS1Mod.Core.csproj" />
+    <Project Path="framework/DS1Mod.SDK/DS1Mod.SDK.csproj" />
+    <Project Path="framework/DS1Mod.Host/DS1Mod.Host.csproj" />
+    <Project Path="framework/DS1Mod.Modding/DS1Mod.Modding.csproj" />
+    <Project Path="framework/DS1Mod.Rendering/DS1Mod.Rendering.csproj" />
+    <Project Path="framework/mods/DS1Mod.AutoLoad/DS1Mod.AutoLoad.csproj" />
+    <Project Path="framework/mods/DS1Mod.Eval/DS1Mod.Eval.csproj" />
+  </Folder>
+  <Folder Name="/loader/">
+    <Project Path="loader/DarkSoulsModLoader.csproj" />
+  </Folder>
+  <Folder Name="/example-mods/">
+    <Project Path="example-mods/DS1Mod.AsylumSlam/DS1Mod.AsylumSlam.csproj" />
+    <Project Path="example-mods/DS1Mod.AutoEquip/DS1Mod.AutoEquip.csproj" />
+    <Project Path="example-mods/DS1Mod.BossTracker/DS1Mod.BossTracker.csproj" />
+    <Project Path="example-mods/DS1Mod.CameraProbe/DS1Mod.CameraProbe.csproj" />
+    <Project Path="example-mods/DS1Mod.ChaosMod/DS1Mod.ChaosMod.csproj" />
+    <Project Path="example-mods/DS1Mod.ChrumburGoofyRings/DS1Mod.ChrumburGoofyRings.csproj" />
+    <Project Path="example-mods/DS1Mod.DebugMenu/DS1Mod.DebugMenu.csproj" />
+    <Project Path="example-mods/DS1Mod.DemoMod/DS1Mod.DemoMod.csproj" />
+    <Project Path="example-mods/DS1Mod.DiscordRPC/DS1Mod.DiscordRPC.csproj" />
+    <Project Path="example-mods/DS1Mod.EnemyRandomizer/DS1Mod.EnemyRandomizer.csproj" />
+    <Project Path="example-mods/DS1Mod.EsdTestMod/DS1Mod.EsdTestMod.csproj" />
+    <Project Path="example-mods/DS1Mod.FirstPerson/DS1Mod.FirstPerson.csproj" />
+    <Project Path="example-mods/DS1Mod.FogLogger/DS1Mod.FogLogger.csproj" />
+    <Project Path="example-mods/DS1Mod.GoofyDemon/DS1Mod.GoofyDemon.csproj" />
+    <Project Path="example-mods/DS1Mod.HpLogger/DS1Mod.HpLogger.csproj" />
+    <Project Path="example-mods/DS1Mod.ImGuiDemo/DS1Mod.ImGuiDemo.csproj" />
+    <Project Path="example-mods/DS1Mod.ItemsDemo/DS1Mod.ItemsDemo.csproj" />
+    <Project Path="example-mods/DS1Mod.MenuProbe/DS1Mod.MenuProbe.csproj" />
+  </Folder>
+  <Folder Name="/kiln-editor/">
+    <Project Path="kiln-editor/src/KilnEditor/KilnEditor.csproj" />
+    <Project Path="kiln-editor/src/KilnEditor.Core/KilnEditor.Core.csproj" />
+    <Project Path="kiln-editor/src/KilnEditor.Render/KilnEditor.Render.csproj" />
+    <Project Path="kiln-editor/tests/KilnEditor.Tests/KilnEditor.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -44,5 +44,11 @@ dump/
 *.rep/
 dsr_dump.lock*
 
+# Repos checked out (or linked) here by scripts/setup.ps1; each has its own git history
+/framework/
+/loader/
+/example-mods/
+/kiln-editor/
+
 # Throw-away prototypes and test data
 scratch/
