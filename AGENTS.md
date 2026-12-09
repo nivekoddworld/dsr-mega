@@ -5,6 +5,19 @@
 - Repo: `nivekoddworld/dsr-mega`
 - Primary branch: `main`
 
+## Dev environment layout (current — supersedes the old layout below)
+
+This repo is now only the **dev environment**. The projects live in their own repos, checked out (or linked) into gitignored folders by `scripts/setup.ps1` from `repos.json`:
+
+| Folder here | Repo | Old path |
+|---|---|---|
+| `framework/` | FirstFlame-Modding-Framework (injector, Host/SDK/Core/Modding/Rendering, AutoLoad + Eval mods, `skills/`) | `mod-framework/`, `skills/` |
+| `loader/` | FirstFlame-Mod-Loader (`DarkSoulsModLoader`) | `mod-loader/` |
+| `example-mods/` | FirstFlame-Example-Mods (all other `DS1Mod.*` mods) | `bundled-mods/` |
+| `kiln-editor/` | Kiln-Editor | `tools-source/kiln-editor` |
+
+The DS1 Mega Randomizer moved to its own local repo (`DS1-Mega-Randomizer`, not part of this repo). `DS1Dev.slnx` builds everything. `vendor/` stays here; each repo finds SoulsFormats by walking up to `vendor/` (or `DS1_VENDOR_DIR`), and the framework via `DS1_FRAMEWORK_DIR` or a sibling `framework/`. Anywhere below that names an old path, use the table above.
+
 ## Repository Layout (read this first)
 
 Everything lives in one of these top-level folders. If you are lost, start here.
