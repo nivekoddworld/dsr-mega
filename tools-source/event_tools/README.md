@@ -12,8 +12,8 @@ Tools and definitions for working with DSR EMEVD event scripts.
 ## Running the decompiler
 
 ```sh
-dotnet run --project tools/event_tools/emevd_decompile -- \
-    tools/event_tools/ds1emedf.json \
+dotnet run --project tools-source/event_tools/emevd_decompile -- \
+    tools-source/event_tools/ds1emedf.json \
     gamedata/DSR_Event_Folder/event \
     gamedata/decompiled_emevd
 ```

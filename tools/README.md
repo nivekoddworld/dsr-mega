@@ -1,10 +1,16 @@
 # tools
 
-Developer tools for working with DSR game files.
+Ready-to-run developer tools. Sources live in [`../tools-source/`](../tools-source/); rebuild everything with
+`powershell -File scripts/build-tools.ps1`.
 
-| Folder / file | Purpose |
+| Tool | Purpose |
 |---|---|
-| **event_tools/** | EMEVD decompiler + DS1 EMEDF definition. See `event_tools/README.md`. |
-| **ds1_ai_mods/** | Hand-written Lua AI scripts + full Linux toolchain to compile and repack them. See `ds1_ai_mods/README.md`. |
-| **luac50** | Lua 5.0.3 compiler, Linux x86_64. Used by `DS1Mod.Modding.AiBuilder` when iterating on a Linux dev host. |
-| **luac50.exe** | Lua 5.0.3 compiler, Windows x86_64 (static, stripped). Staged into `publish\framework\tools\` by `scripts/build.bat` and copied into `<gameDir>\tools\` by the UI's "Launch with Mod Framework" button so `AiBuilder.EditAi` has a compiler at mod-load time. Cross-built from upstream `lua-5.0.3` via `x86_64-w64-mingw32-gcc`. |
+| `emevd_decompile.exe` | EMEVD decompiler. See `tools-source/event_tools/README.md` for usage and `ds1emedf.json`. |
+| `menu_esd_dump.exe` | Dumps DSR menu ESDs (research tool). |
+| `lagbar_chain.exe` | Out-of-process pointer walker for the HP lag-bar chain (diagnostic). |
+| `luac50`, `luac50.exe` | Lua 5.0.3 compiler (Linux / Windows), used by `AiBuilder` and `scripts/build.bat`. |
+| `make_code_mod.py`, `make_content_mod.py` | Scaffold a new code mod / content mod. |
+| `ds1eval.py` | Client for the in-game `DS1Mod.Eval` REPL. |
+| `scripts/generate_textures.csx` | `dotnet-script` texture generator. |
+
+The .NET exes are framework-dependent single files (need the .NET 10 runtime).
