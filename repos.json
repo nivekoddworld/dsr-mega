@@ -1,9 +1,9 @@
 {
   "_comment": "The repos that make up the dev environment. scripts/setup.ps1 puts each one in dir. Fill in url once a repo has a remote.",
   "repos": [
-    { "dir": "framework",    "name": "FirstFlame-Modding-Framework", "url": "" },
-    { "dir": "loader",       "name": "FirstFlame-Mod-Loader",        "url": "" },
-    { "dir": "example-mods", "name": "FirstFlame-Example-Mods",      "url": "" },
-    { "dir": "kiln-editor",  "name": "Kiln-Editor",                  "url": "" }
+    { "dir": "framework",    "name": "FirstFlame-Modding-Framework", "url": "https://github.com/TheKilnKeeper/FirstFlame-Modding-Framework.git" },
+    { "dir": "loader",       "name": "FirstFlame-Mod-Loader",        "url": "https://github.com/TheKilnKeeper/FirstFlame-Mod-Loader.git" },
+    { "dir": "example-mods", "name": "FirstFlame-Example-Mods",      "url": "https://github.com/TheKilnKeeper/FirstFlame-Example-Mods.git" },
+    { "dir": "kiln-editor",  "name": "Kiln-Editor",                  "url": "https://github.com/TheKilnKeeper/Kiln-Editor.git" }
   ]
 }
