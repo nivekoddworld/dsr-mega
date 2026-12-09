@@ -37,3 +37,8 @@ desktop.ini
 DSR-Gadget/
 ListParamsTool/
 luac.out
+
+# tools/flver-editor: restored NuGet packages (run nuget restore) and per-user VS settings
+tools/flver-editor/packages/
+tools/flver-editor/MySFformat/*.csproj.user
+tools/flver-editor/.nuget/
