@@ -4,6 +4,8 @@ Convert the DS1 Mega Randomizer into a `DS1Randomizer.dll` patcher mod, and
 evolve the UI from a bespoke randomizer app into a general mod manager that
 knows how to configure it.
 
+> **Note:** the randomizer (`randomizer/`) moved out of dsr-mega into its own local repo, `DS1-Mega-Randomizer`. Paths below that start with `randomizer/` refer to that repo.
+
 **Status: unstarted**  
 **Depends on:** DS1Mod framework additions (Phase 2), no blockers for Phase 1
 

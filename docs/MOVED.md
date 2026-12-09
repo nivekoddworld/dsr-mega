@@ -1,5 +1,22 @@
 # Where things moved
 
+## Split into separate repos (current)
+
+dsr-mega is now only the dev environment. The projects live in their own repos, checked out by `scripts/setup.ps1`. Paths in the older tables below map as follows:
+
+| Old | Now |
+|---|---|
+| `mod-framework/`, `skills/` | `framework/` (FirstFlame-Modding-Framework) |
+| `bundled-mods/DS1Mod.AutoLoad`, `DS1Mod.Eval` | `framework/mods/` |
+| `mod-loader/` | `loader/` (FirstFlame-Mod-Loader) |
+| `bundled-mods/` (all other mods) | `example-mods/` (FirstFlame-Example-Mods) |
+| `tools-source/kiln-editor/` | `kiln-editor/` (Kiln-Editor) |
+| `randomizer/`, `config/` | the local `DS1-Mega-Randomizer` repo (not part of dsr-mega) |
+| `DS1MegaRando.slnx` | `DS1Dev.slnx` |
+| `scripts/build.bat`, `scripts/uninstall.bat` | removed; see `docs/build-setup.md` |
+
+## Earlier reorganization
+
 The repo was reorganized so each top-level folder has one job. Old path → new path:
 
 | Old | New |
