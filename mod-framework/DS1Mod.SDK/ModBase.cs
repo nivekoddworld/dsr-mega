@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using DS1Mod.Core;
+using DS1Mod.Core.Native;
+using Iced.Intel;
 
 namespace DS1Mod.SDK;
 
@@ -28,7 +30,7 @@ namespace DS1Mod.SDK;
 ///       }
 ///   }
 /// </summary>
-public abstract class ModBase : IGameMod
+public abstract class ModBase : IGameMod, ITickMod
 {
     /// <summary>
     /// The mod's configuration. Access after calling LoadConfigAsync.
@@ -42,6 +44,48 @@ public abstract class ModBase : IGameMod
     public virtual void OnLoad  (IModContext ctx) { }
     public virtual void OnUnload()                { }
     public virtual void OnTick  ()                { }
+
+    // ── Per-frame loops ────────────────────────────────────────────────────
+    // Override either one and the host subscribes the mod to that loop (and unsubscribes it on unload / hot-reload).
+
+    /// <summary>
+    /// Main simulation thread, once per player update, before the game's own player movement code runs. Use it for race-free
+    /// input, movement and state changes. Only runs while a player character exists (not on menus or loading screens).
+    /// </summary>
+    public virtual void OnGameTick() { }
+
+    /// <summary>Render thread, once per presented frame, before the ImGui overlays are drawn.</summary>
+    public virtual void OnRenderTick() { }
+
+    bool ITickMod.WantsGameTick   => Overrides(nameof(OnGameTick));
+    bool ITickMod.WantsRenderTick => Overrides(nameof(OnRenderTick));
+    private bool Overrides(string method) => GetType().GetMethod(method)!.DeclaringType != typeof(ModBase);
+
+    // ── Native helpers (owned by this mod, released automatically on unload) ─
+
+    /// <summary>
+    /// Install a chainable code hook at <c>exe + rva</c>. <paramref name="emit"/> assembles your code with Iced; it must preserve
+    /// the registers and flags the game relies on (use <see cref="CodeGen.EmitSafeCall"/> to call managed code).
+    /// </summary>
+    protected HookHandle InstallHook(long rva, Action<Assembler> emit, HookPoint point = HookPoint.Before)
+        => HookRegistry.Install(this, rva, emit, point);
+
+    /// <summary>Patch <c>exe + rva</c> in place. With <paramref name="expected"/> set, a mismatching build refuses the patch (returns false).</summary>
+    protected bool PatchBytes(long rva, byte[] bytes, byte[]? expected = null) => BytePatches.Apply(this, rva, bytes, expected);
+
+    /// <summary>Undo this mod's patch at <paramref name="rva"/>.</summary>
+    protected void UnpatchBytes(long rva) => BytePatches.Remove(this, rva);
+
+    /// <summary>Allocate RWX memory within +-2 GB of the exe (shared pool; never freed).</summary>
+    protected static nint AllocCave(int size) => CaveAllocator.Allocate(size);
+
+    /// <summary>Remove every hook, byte patch and tick subscription this mod owns. The host calls this on unload; mods may call it early.</summary>
+    public void ReleaseNative()
+    {
+        HookRegistry.ReleaseOwner(this);
+        BytePatches.ReleaseOwner(this);
+        TickDispatcher.Unsubscribe(this);
+    }
 
     /// <summary>
     /// Called by the mod loader to initialize the mod's configuration schema.

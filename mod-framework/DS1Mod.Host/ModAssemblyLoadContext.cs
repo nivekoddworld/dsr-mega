@@ -27,6 +27,8 @@ internal sealed class ModAssemblyLoadContext : AssemblyLoadContext
         // SoulsFormats/ZstdSharp types cross the host/mod boundary via Modding.
         "SoulsFormats",
         "ZstdSharp",
+        // Iced's Assembler/Instruction types cross the boundary in hook callbacks (HookRegistry.Install).
+        "Iced",
     };
 
     private readonly AssemblyDependencyResolver _resolver;

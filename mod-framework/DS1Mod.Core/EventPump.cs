@@ -40,17 +40,25 @@ public sealed class EventPump : IDisposable
                 {
                     _hooks.PollAll();
                     GameDialog.Poll();   // drive dialog button-result callbacks
-                    foreach (var mod in _mods)
-                    {
-                        try { mod.OnTick(); }
-                        catch { /* isolate per-mod exceptions */ }
-                    }
+                    TickMods();
                 }
             }
             catch { /* guard against hook exceptions */ }
 
             cycle++;
             await Task.Delay(intervalMs, ct).ConfigureAwait(false);
+        }
+    }
+
+    // Not inlined and outside the async method: an async state machine hoists its locals into fields that live across the
+    // await, which would keep the last mod it ticked (and so its load context) alive after a hot reload.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private void TickMods()
+    {
+        foreach (var mod in _mods)
+        {
+            try { mod.OnTick(); }
+            catch { /* isolate per-mod exceptions */ }
         }
     }
 

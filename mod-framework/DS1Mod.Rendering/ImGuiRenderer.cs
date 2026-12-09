@@ -65,6 +65,8 @@ public sealed class ImGuiRenderer : IDisposable
 
         _frameCount++;
 
+        TickDispatcher.RaiseRender();   // OnRenderTick subscribers, before the overlays
+
         foreach (var mod in _mods)
         {
             try { mod.OnGui(); }

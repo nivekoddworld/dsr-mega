@@ -1,6 +1,7 @@
 using System.Reflection;
 using DS1Mod.Core;
 using DS1Mod.Core.Memory;
+using DS1Mod.Core.Native;
 using DS1Mod.Modding;
 using DS1Mod.Rendering;
 using SoulsFormats;
@@ -11,9 +12,17 @@ internal sealed class ModLifecycleManager : IDisposable
 {
     private sealed record LoadedMod(
         IGameMod Mod,
-        ModAssemblyLoadContext Alc);
+        ModAssemblyLoadContext Alc,
+        string DllPath);
 
     private readonly List<LoadedMod> _mods   = new();
+    private readonly SnapshotList<IGameMod> _modList = new();   // what the event pump iterates
+    private readonly SnapshotList<IGuiMod>  _guiList = new();   // what the ImGui renderer iterates
+    private ModContext? _modCtx;
+    private bool _hotReload;
+    private FileSystemWatcher? _watcher;
+    private readonly Dictionary<string, Timer> _debounce = new(StringComparer.OrdinalIgnoreCase);
+    private readonly object _reloadGate = new();
     private readonly GameHooks       _hooks  = new();
     private readonly GameReader      _reader = new();
     private readonly GameWriter      _writer = new();
@@ -51,6 +60,9 @@ internal sealed class ModLifecycleManager : IDisposable
 
         // ── Phase 1: load assemblies, instantiate mods ────────────────
         var modCtx = new ModContext(_hooks, _reader, _writer, modsDir);
+        _modCtx = modCtx;
+        // Hot reload: opt-in via mods/.hotreload (written by the loader's --hot-reload) or DS1MOD_HOTRELOAD=1.
+        _hotReload = File.Exists(Path.Combine(modsDir, ".hotreload")) || Environment.GetEnvironmentVariable("DS1MOD_HOTRELOAD") == "1";
         var patchCtx = new PatchContext(gameDir, modsDir);
 
         foreach (string dll in dllPaths)
@@ -75,8 +87,9 @@ internal sealed class ModLifecycleManager : IDisposable
         // ── Phase 2: Load bonfire ESD + run patchers ──────────────────
         LoadSharedBonfireEsd(patchCtx, gameDir);
 
-        foreach (var (mod, _) in _mods)
+        foreach (var lm in _mods)
         {
+            var mod = lm.Mod;
             if (mod is not IGamePatcher patcher) continue;
             try
             {
@@ -94,8 +107,9 @@ internal sealed class ModLifecycleManager : IDisposable
         WriteSharedBonfireEsd(patchCtx, gameDir);
 
         // ── Phase 3: OnLoad ───────────────────────────────────────────
-        foreach (var (mod, _) in _mods)
+        foreach (var lm in _mods)
         {
+            var mod = lm.Mod;
             try
             {
                 mod.OnLoad(modCtx);
@@ -108,23 +122,28 @@ internal sealed class ModLifecycleManager : IDisposable
             }
         }
 
-        _pump = new EventPump(_hooks, _mods.Select(m => m.Mod).ToList());
+        foreach (var lm in _mods) { _modList.Add(lm.Mod); if (lm.Mod is IGuiMod g) _guiList.Add(g); RegisterTicks(lm.Mod); }
+        _pump = new EventPump(_hooks, _modList);
         Console.WriteLine("[DS1Mod.Host] Event pump started — listening for game events.");
 
         // ── Phase 4: ImGui overlay ────────────────────────────────────
-        var guiMods = _mods
-            .Select(m => m.Mod)
-            .OfType<IGuiMod>()
-            .ToList();
-
-        if (guiMods.Count > 0)
+        if (_guiList.Count > 0 || _hotReload)
         {
-            _renderer = new ImGuiRenderer(guiMods);
-            Console.WriteLine($"[DS1Mod.Host] ImGui renderer started ({guiMods.Count} overlay mod(s)).");
+            _renderer = new ImGuiRenderer(_guiList);
+            Console.WriteLine($"[DS1Mod.Host] ImGui renderer started ({_guiList.Count} overlay mod(s)).");
         }
+
+        if (_hotReload) StartWatcher(modsDir);
     }
 
     private void InstantiateMod(string dllPath)
+    {
+        var lm = CreateMod(dllPath);
+        if (lm != null) _mods.Add(lm);
+    }
+
+    /// <summary>Loads a mod DLL into its own context and constructs it. Does not register or call OnLoad.</summary>
+    private LoadedMod? CreateMod(string dllPath)
     {
         string file = Path.GetFileName(dllPath);
         Console.WriteLine($"[DS1Mod.Host] Inspecting {file}...");
@@ -134,14 +153,15 @@ internal sealed class ModLifecycleManager : IDisposable
         Assembly asm;
         try
         {
-            asm = alc.LoadFromAssemblyPath(dllPath);
+            // Hot reload loads from bytes so the file on disk is never locked (a rebuild can overwrite it).
+            asm = _hotReload ? alc.LoadFromStream(new MemoryStream(File.ReadAllBytes(dllPath))) : alc.LoadFromAssemblyPath(dllPath);
         }
         catch (Exception ex)
         {
             // BadImageFormatException = native / non-.NET DLL; that's fine to skip.
             Console.Error.WriteLine($"[DS1Mod.Host]   {file}: could not load as a .NET assembly: {ex.Message}");
             alc.Unload();
-            return;
+            return null;
         }
 
         Type[] types;
@@ -182,11 +202,105 @@ internal sealed class ModLifecycleManager : IDisposable
             // Silently skip — this is normal for dependency DLLs (e.g. DiscordRPC.dll)
             // that get copied next to the mod but are not mods themselves.
             alc.Unload();
-            return;
+            return null;
         }
 
-        _mods.Add(new LoadedMod(mod, alc));
         Console.WriteLine($"[DS1Mod.Host]   {file}: found mod '{mod.Name}'.");
+        return new LoadedMod(mod, alc, dllPath);
+    }
+
+    // ── hot reload ────────────────────────────────────────────────────────────
+
+    private void StartWatcher(string modsDir)
+    {
+        try
+        {
+            _watcher = new FileSystemWatcher(modsDir, "*.dll") { NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size, EnableRaisingEvents = true };
+            FileSystemEventHandler h = (_, e) => QueueReload(e.FullPath);
+            _watcher.Changed += h; _watcher.Created += h;
+            _watcher.Renamed += (_, e) => QueueReload(e.FullPath);
+            Console.WriteLine("[DS1Mod.Host] Hot reload ON - watching mods/*.dll for changes.");
+        }
+        catch (Exception ex) { Console.Error.WriteLine($"[DS1Mod.Host] Hot reload watcher failed: {ex.Message}"); }
+    }
+
+    // A single build writes the file several times; wait for the writes to settle before reloading.
+    private void QueueReload(string path)
+    {
+        if (FrameworkDlls.Contains(Path.GetFileName(path))) return;
+        lock (_debounce)
+        {
+            if (_debounce.TryGetValue(path, out var t)) t.Dispose();
+            _debounce[path] = new Timer(_ => { lock (_debounce) _debounce.Remove(path); ReloadMod(path); }, null, 600, Timeout.Infinite);
+        }
+    }
+
+    /// <summary>
+    /// Unloads the running copy of the mod at <paramref name="path"/> and returns a weak reference to its load context (null when none ran).
+    /// Kept in its own non-inlined method so no local of the caller can keep the old mod alive while we wait for it to be collected.
+    /// </summary>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private WeakReference? UnloadExisting(string path)
+    {
+        var old = _mods.FirstOrDefault(m => string.Equals(m.DllPath, path, StringComparison.OrdinalIgnoreCase));
+        if (old == null) return null;
+        Console.WriteLine($"[DS1Mod.Host] Hot reload: unloading {old.Mod.Name} v{old.Mod.Version}...");
+        _modList.Remove(old.Mod);
+        if (old.Mod is IGuiMod og) _guiList.Remove(og);
+        TickDispatcher.Unsubscribe(old.Mod); // no more ticks into a mod that is unloading
+        try { old.Mod.OnUnload(); } catch (Exception ex) { Console.Error.WriteLine($"[DS1Mod.Host]   OnUnload threw: {ex.Message}"); }
+        ReleaseNative(old.Mod); // safety net: hooks and patches the mod forgot to undo
+        _mods.Remove(old);
+        var alcRef = new WeakReference(old.Alc);
+        old.Alc.Unload();
+        return alcRef;
+    }
+
+    private void ReloadMod(string path)
+    {
+        lock (_reloadGate)
+        {
+            string file = Path.GetFileName(path);
+            if (_modCtx is null) return;
+            LoadedMod? fresh = null;
+            for (int attempt = 0; attempt < 10 && fresh is null; attempt++)
+            {
+                try { fresh = CreateMod(path); break; }
+                catch (IOException) { Thread.Sleep(300); }              // still being written
+                catch (Exception ex) { Console.Error.WriteLine($"[DS1Mod.Host] Hot reload: {file} failed to load, keeping the old version: {ex.Message}"); return; }
+            }
+            if (fresh is null) { Console.WriteLine($"[DS1Mod.Host] Hot reload: {file} is not a mod (or could not be read) - ignored."); return; }
+
+            WeakReference? oldAlcRef = UnloadExisting(path);
+
+            try
+            {
+                fresh.Mod.OnLoad(_modCtx);
+                _mods.Add(fresh);
+                _modList.Add(fresh.Mod);
+                RegisterTicks(fresh.Mod);
+                if (fresh.Mod is IGuiMod g)
+                {
+                    _guiList.Add(g);
+                    _renderer ??= new ImGuiRenderer(_guiList);
+                }
+                if (fresh.Mod is IGamePatcher) Console.WriteLine($"[DS1Mod.Host]   note: {fresh.Mod.Name} is a game patcher; patches are NOT re-applied on hot reload.");
+                Console.WriteLine($"[DS1Mod.Host] Hot reload: {fresh.Mod.Name} v{fresh.Mod.Version} loaded.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[DS1Mod.Host] Hot reload: OnLoad failed for {fresh.Mod.Name}: {ex.Message}");
+                fresh.Alc.Unload();
+            }
+
+            if (oldAlcRef != null)
+            {
+                for (int i = 0; i < 20 && oldAlcRef.IsAlive; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); Thread.Sleep(150); }
+                Console.WriteLine(oldAlcRef.IsAlive
+                    ? "[DS1Mod.Host]   old version is still referenced (a hook/thread/timer was not cleaned up in OnUnload) - it will leak until restart."
+                    : "[DS1Mod.Host]   old version fully unloaded.");
+            }
+        }
     }
 
     private void LoadSharedBonfireEsd(PatchContext patchCtx, string gameDir)
@@ -275,15 +389,33 @@ internal sealed class ModLifecycleManager : IDisposable
 
     public void Dispose()
     {
+        _watcher?.Dispose();
         _renderer?.Dispose();
         _pump?.Dispose();
 
-        foreach (var (mod, alc) in _mods)
+        foreach (var lm in _mods)
         {
-            try { mod.OnUnload(); } catch { }
-            alc.Unload();
+            TickDispatcher.Unsubscribe(lm.Mod);
+            try { lm.Mod.OnUnload(); } catch { }
+            ReleaseNative(lm.Mod);
+            lm.Alc.Unload();
         }
 
         _mods.Clear();
+    }
+
+    /// <summary>Subscribe a mod to the per-frame loops it overrides (game thread and/or render thread).</summary>
+    private static void RegisterTicks(IGameMod mod)
+    {
+        if (mod is not ITickMod t || !(t.WantsGameTick || t.WantsRenderTick)) return;
+        try { TickDispatcher.Register(mod, t); Console.WriteLine($"[DS1Mod.Host]   {mod.Name}: ticks game={t.WantsGameTick} render={t.WantsRenderTick}"); }
+        catch (Exception ex) { Console.Error.WriteLine($"[DS1Mod.Host]   tick registration failed for {mod.Name}: {ex.Message}"); }
+    }
+
+    /// <summary>Remove any hook, byte patch or tick subscription a mod still owns.</summary>
+    private static void ReleaseNative(IGameMod mod)
+    {
+        try { HookRegistry.ReleaseOwner(mod); BytePatches.ReleaseOwner(mod); TickDispatcher.Unsubscribe(mod); }
+        catch (Exception ex) { Console.Error.WriteLine($"[DS1Mod.Host]   releasing native resources of {mod.Name} failed: {ex.Message}"); }
     }
 }
