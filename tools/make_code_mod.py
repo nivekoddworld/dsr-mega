@@ -2,22 +2,45 @@
 """Create an empty DS1Mod code mod (a C# class library loaded inside the DSR process).
 
 Usage:
-    python tools/make_code_mod.py "My Mod"                       # -> bundled-mods/DS1Mod.MyMod/
+    python tools/make_code_mod.py "My Mod"                       # -> example-mods/DS1Mod.MyMod/
     python tools/make_code_mod.py "My Mod" --author me --description "Does X"
     python tools/make_code_mod.py "My Mod" --out D:/somewhere    # -> D:/somewhere/DS1Mod.MyMod/
     python tools/make_code_mod.py "My Mod" --gui --patcher       # add IGuiMod / IGamePatcher stubs
     python tools/make_code_mod.py "My Mod" --json                # machine-readable result
 
-Inside bundled-mods/ the project is also added to bundled-mods/DS1Mod.Mods.slnx and the root
-DS1MegaRando.slnx. Next step: see docs/how-to-make-a-code-mod.md.
+Inside example-mods/ the project is also added to example-mods/DS1Mod.Mods.slnx and DS1Dev.slnx.
+With --out elsewhere, a Directory.Build.props is written there (if none exists above) so the mod finds the
+framework via DS1_FRAMEWORK_DIR or a sibling FirstFlame-Modding-Framework / framework folder. Next step: see docs/how-to-make-a-code-mod.md.
 Standard library only; exit 0 = ok, 1 = failure, 2 = bad usage.
 """
 import argparse, json, os, re, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SDK = os.path.join(REPO, "mod-framework", "DS1Mod.SDK", "DS1Mod.SDK.csproj")
-MODDING = os.path.join(REPO, "mod-framework", "DS1Mod.Modding", "DS1Mod.Modding.csproj")
-BUNDLED = os.path.join(REPO, "bundled-mods")
+FRAMEWORK = os.path.join(REPO, "framework")
+SDK = os.path.join(FRAMEWORK, "DS1Mod.SDK", "DS1Mod.SDK.csproj")
+BUNDLED = os.path.join(REPO, "example-mods")
+
+# Written next to mods created outside the example-mods repo, so $(FrameworkDir) resolves
+FRAMEWORK_PROPS = """<Project>
+  <PropertyGroup>
+    <!-- Where the framework (DS1Mod.Core/SDK/Modding) lives: DS1_FRAMEWORK_DIR, else a sibling folder -->
+    <FrameworkDir Condition="'$(DS1_FRAMEWORK_DIR)' != ''">$([MSBuild]::EnsureTrailingSlash('$(DS1_FRAMEWORK_DIR)'))</FrameworkDir>
+    <FrameworkDir Condition="'$(FrameworkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\\FirstFlame-Modding-Framework\\DS1Mod.Core')">$(MSBuildThisFileDirectory)..\\FirstFlame-Modding-Framework\\</FrameworkDir>
+    <FrameworkDir Condition="'$(FrameworkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\\framework\\DS1Mod.Core')">$(MSBuildThisFileDirectory)..\\framework\\</FrameworkDir>
+  </PropertyGroup>
+</Project>
+"""
+
+
+def has_props_above(folder):
+    d = os.path.abspath(folder)
+    while True:
+        if os.path.exists(os.path.join(d, "Directory.Build.props")):
+            return True
+        up = os.path.dirname(d)
+        if up == d:
+            return False
+        d = up
 
 
 def pascal(name):
@@ -38,7 +61,7 @@ def add_to_slnx(path, project_rel, root_style):
         return False
     line = '    <Project Path="%s" />\n' % project_rel if root_style else '  <Project Path="%s" />\n' % project_rel
     if root_style:
-        marker = '<Folder Name="/bundled-mods/">'
+        marker = '<Folder Name="/example-mods/">'
         i = text.find(marker)
         if i < 0:
             return False
@@ -54,7 +77,7 @@ def add_to_slnx(path, project_rel, root_style):
 def main():
     ap = argparse.ArgumentParser(description="Create an empty DS1Mod code mod.")
     ap.add_argument("name", help='Human name, e.g. "Big Head Mode"')
-    ap.add_argument("--out", help="parent folder (default: <repo>/bundled-mods)")
+    ap.add_argument("--out", help="parent folder (default: <repo>/example-mods)")
     ap.add_argument("--author", default="Unknown")
     ap.add_argument("--description", default="")
     ap.add_argument("--version", default="1.0.0")
@@ -79,9 +102,9 @@ def main():
         return 1
     os.makedirs(folder, exist_ok=True)
 
-    refs = ['    <ProjectReference Include="%s" />' % rel(folder, SDK)]
+    refs = ['    <ProjectReference Include="$(FrameworkDir)DS1Mod.SDK\\DS1Mod.SDK.csproj" />']
     if a.patcher:
-        refs.append('    <ProjectReference Include="%s" />' % rel(folder, MODDING))
+        refs.append('    <ProjectReference Include="$(FrameworkDir)DS1Mod.Modding\\DS1Mod.Modding.csproj" />')
     csproj = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0%s</TargetFramework>
@@ -139,12 +162,15 @@ public sealed class %sMod : %s
         open(os.path.join(folder, n), "w", encoding="utf-8", newline="\n").write(c)
 
     registered = []
+    if not has_props_above(folder):
+        open(os.path.join(parent, "Directory.Build.props"), "w", encoding="utf-8", newline="\n").write(FRAMEWORK_PROPS)
+        registered.append(os.path.join(parent, "Directory.Build.props"))
     if os.path.normcase(parent) == os.path.normcase(BUNDLED):
         pr = "%s\\%s.csproj" % (project, project)
         if add_to_slnx(os.path.join(BUNDLED, "DS1Mod.Mods.slnx"), pr, False):
-            registered.append("bundled-mods/DS1Mod.Mods.slnx")
-        if add_to_slnx(os.path.join(REPO, "DS1MegaRando.slnx"), "bundled-mods/%s/%s.csproj" % (project, project), True):
-            registered.append("DS1MegaRando.slnx")
+            registered.append("example-mods/DS1Mod.Mods.slnx")
+        if add_to_slnx(os.path.join(REPO, "DS1Dev.slnx"), "example-mods/%s/%s.csproj" % (project, project), True):
+            registered.append("DS1Dev.slnx")
 
     result = {"success": True, "folder": folder, "project": os.path.join(folder, project + ".csproj"),
               "source": os.path.join(folder, ident + "Mod.cs"), "registered_in": registered,
