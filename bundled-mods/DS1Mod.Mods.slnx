@@ -17,4 +17,7 @@
 	<Project Path="DS1Mod.EnemyRandomizer\DS1Mod.EnemyRandomizer.csproj" />
   <Project Path="DS1Mod.MenuProbe\DS1Mod.MenuProbe.csproj" />
   <Project Path="DS1Mod.AutoLoad\DS1Mod.AutoLoad.csproj" />
+  <Project Path="DS1Mod.CameraProbe\DS1Mod.CameraProbe.csproj" />
+  <Project Path="DS1Mod.FirstPerson\DS1Mod.FirstPerson.csproj" />
+  <Project Path="DS1Mod.Eval\DS1Mod.Eval.csproj" />
 </Solution>
