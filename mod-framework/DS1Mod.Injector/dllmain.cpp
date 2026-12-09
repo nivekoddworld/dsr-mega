@@ -66,6 +66,8 @@ static void DescribeAddress(const wchar_t* label, void* addr)
     Log(line);
 }
 
+static void HexDump(const wchar_t* label, const BYTE* p, int n);
+
 static LONG CALLBACK CrashLogger(EXCEPTION_POINTERS* ep)
 {
     if (ep->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION) return EXCEPTION_CONTINUE_SEARCH;
@@ -76,13 +78,13 @@ static LONG CALLBACK CrashLogger(EXCEPTION_POINTERS* ep)
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                             static_cast<LPCWSTR>(where), &mod) || !mod) return EXCEPTION_CONTINUE_SEARCH;
     GetModuleFileNameW(mod, path, MAX_PATH);
-    if (!wcsstr(path, L"coreclr")) return EXCEPTION_CONTINUE_SEARCH;
-
+    // Logs access violations in any module (coreclr, the game, or our own code), a handful per run.
     static volatile LONG count = 0;
-    if (InterlockedIncrement(&count) > 3) return EXCEPTION_CONTINUE_SEARCH;
+    if (InterlockedIncrement(&count) > 4) return EXCEPTION_CONTINUE_SEARCH;
 
     wchar_t line[300];
-    swprintf_s(line, L"!!! ACCESS VIOLATION in coreclr (thread %lu, current thread is %s the game's main thread)",
+    swprintf_s(line, L"!!! ACCESS VIOLATION in %s (thread %lu, current thread is %s the game's main thread)",
+               wcsrchr(path, L'\\') ? wcsrchr(path, L'\\') + 1 : path,
                GetCurrentThreadId(), GetCurrentThreadId() == g_mainThreadId ? L"" : L"NOT");
     Log(line);
     DescribeAddress(L"fault at", where);
@@ -91,6 +93,9 @@ static LONG CALLBACK CrashLogger(EXCEPTION_POINTERS* ep)
                static_cast<unsigned long long>(ep->ExceptionRecord->ExceptionInformation[1]));
     Log(line);
     CONTEXT* c = ep->ContextRecord;
+    swprintf_s(line, L"  RIP=%llX RSP=%llX R10=%llX R11=%llX", c->Rip, c->Rsp, c->R10, c->R11);
+    Log(line);
+    HexDump(L"bytes at RIP", reinterpret_cast<const BYTE*>(where), 24);
     swprintf_s(line, L"  RAX=%llX RCX=%llX RDX=%llX RBX=%llX RSI=%llX RDI=%llX R8=%llX R9=%llX",
                c->Rax, c->Rcx, c->Rdx, c->Rbx, c->Rsi, c->Rdi, c->R8, c->R9);
     Log(line);
@@ -266,9 +271,12 @@ extern "C" __declspec(dllexport) int DS1Mod_Watch(int slot, void* addr, int len,
             ctx.ContextFlags = CONTEXT_DEBUG_REGISTERS;
             if (GetThreadContext(h, &ctx))
             {
-                (&ctx.Dr0)[slot] = reinterpret_cast<DWORD64>(addr);
                 ctx.Dr7 &= ~((3ULL << (slot * 2)) | (0xFULL << (16 + slot * 4)));
-                ctx.Dr7 |= (1ULL << (slot * 2)) | (static_cast<DWORD64>(rw & 3) << (16 + slot * 4)) | (lenBits << (18 + slot * 4));
+                if (addr)   // addr == nullptr clears the slot (used when a hot-reloaded mod unloads)
+                {
+                    (&ctx.Dr0)[slot] = reinterpret_cast<DWORD64>(addr);
+                    ctx.Dr7 |= (1ULL << (slot * 2)) | (static_cast<DWORD64>(rw & 3) << (16 + slot * 4)) | (lenBits << (18 + slot * 4));
+                }
                 ctx.Dr6 = 0;
                 if (SetThreadContext(h, &ctx)) ++armed;
             }
@@ -280,6 +288,7 @@ extern "C" __declspec(dllexport) int DS1Mod_Watch(int slot, void* addr, int len,
     return armed;
 }
 
+extern "C" __declspec(dllexport) int DS1Mod_ClearWatch(int slot) { return DS1Mod_Watch(slot, nullptr, 4, 1); }
 extern "C" __declspec(dllexport) int DS1Mod_WatchWrite(int slot, void* addr, int len) { return DS1Mod_Watch(slot, addr, len, 1); }
 
 static DWORD WINAPI WorkerThread(LPVOID)

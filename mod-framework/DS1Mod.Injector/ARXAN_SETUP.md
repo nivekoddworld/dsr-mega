@@ -69,4 +69,4 @@ msbuild DS1Mod.Injector.vcxproj /p:Configuration=Release /p:Platform=x64
 
 - dearxan repo: https://github.com/tremwil/dearxan
 - Modified file: `modloader.cpp`
-- See `/tools/arxan_patcher/` for comprehensive documentation
+- See `/vendor/dearxan/` for comprehensive documentation

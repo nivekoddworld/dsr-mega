@@ -26,6 +26,9 @@ public class LaunchOptions
     /// <summary>Character slot (0-9) for the AutoLoad mod; null = off.</summary>
     public int? AutoLoadCharacter { get; set; }
 
+    /// <summary>Write mods/.hotreload so the in-game host reloads mod DLLs when they change.</summary>
+    public bool HotReload { get; set; }
+
     /// <summary>Also use mods installed through the GUI. False = only the mods listed above (everything else is paused/reverted).</summary>
     public bool IncludeInstalled { get; set; } = true;
 
@@ -166,9 +169,9 @@ public class GameLaunchService
             if (result.ContentMods.Count > 0) Say($"Applied {result.ContentMods.Count} content mod(s): {string.Join(", ", result.ContentMods)}");
 
             // ── 2. Code mods ─────────────────────────────────────────────────
-            if (o.CodeMods.Count > 0 || !o.IncludeInstalled)
+            if (o.CodeMods.Count > 0 || !o.IncludeInstalled || o.HotReload)
             {
-                var err = code.Begin(o.CodeMods, isolate: !o.IncludeInstalled, o.AutoLoadCharacter);
+                var err = code.Begin(o.CodeMods, isolate: !o.IncludeInstalled, o.AutoLoadCharacter, o.HotReload);
                 if (err != null) return Fail(err);
             }
 

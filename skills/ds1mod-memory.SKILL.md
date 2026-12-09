@@ -72,4 +72,4 @@ The inventory block is found by signature: 8-byte self-pointer (`*(ulong*)X == X
 
 ## External Diagnosis
 
-`tools/lagbar_chain` — out-of-process pointer/RTTI walker (run while the game is alive): give it a heap address, it finds who points there and names owning classes via RTTI. Use it to identify an unknown value's owning object, then switch to in-process RTTI scan for the production locator.
+`tools-source/lagbar_chain` — out-of-process pointer/RTTI walker (run while the game is alive): give it a heap address, it finds who points there and names owning classes via RTTI. Use it to identify an unknown value's owning object, then switch to in-process RTTI scan for the production locator.

@@ -191,6 +191,7 @@ public class CliRunner
         };
         lo.ContentMods.AddRange(_o.ContentMods.Select(Path.GetFullPath));
         lo.CodeMods.AddRange(_o.CodeMods.Select(Path.GetFullPath));
+        lo.HotReload = _o.HotReload;
         if (_o.AutoLoadCharacter != null)
         {
             var al = FindAutoLoadMod();

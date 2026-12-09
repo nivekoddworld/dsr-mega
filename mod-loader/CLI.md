@@ -205,3 +205,14 @@ my-mod/                      (or the same layout inside a .zip)
 ```sh
 DarkSoulsModLoader --headless --auto-load-character 2 --revert-on-game-close
 ```
+
+### Hot reload (no relaunch)
+
+`--hot-reload` makes the in-game host watch `<game>/mods/*.dll`. Launch once with it, then iterate: rebuild the mod and copy the new DLL over the one in `<game>/mods/`. The host debounces, loads the new DLL from bytes (so the file is never locked), calls the old mod's `OnUnload`, unloads its context, then calls `OnLoad` on the new one and logs whether the old version was fully collected. A failed load keeps the old version. Mods must undo hooks/threads/timers/patches in `OnUnload`, or the old version leaks and may double-patch. Game *patchers* (`IGamePatcher`) are not re-applied on reload. Opt-in only (`mods/.hotreload`, removed on revert, or env `DS1MOD_HOTRELOAD=1`).
+
+```sh
+DarkSoulsModLoader --headless --hot-reload --auto-load-character 0 --code-mod ./bin/MyMod --revert-on-game-close
+# then, while the game runs:
+dotnet build -c Release; copy bin\Release
+et10.0-windows\MyMod.dll "<game>\mods\"
+```

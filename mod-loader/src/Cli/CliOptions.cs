@@ -24,6 +24,7 @@ public class CliOptions
     public List<string> CodeMods { get; } = new();
     public bool IncludeInstalled { get; set; }
     public int? AutoLoadCharacter { get; set; }
+    public bool HotReload { get; set; }
     public bool RevertOnGameClose { get; set; }
     public bool NoLaunch { get; set; }
     public bool NoWait { get; set; }
@@ -82,7 +83,7 @@ public class CliOptions
     /// <summary>True when the command line asks for a launch (or apply-only) run.</summary>
     public bool WantsLaunch =>
         !Revert && !Validate && !List && !Help && !Version && !IsSaveAction &&
-        (Launch || AutoLoadCharacter != null || UseSteam != null || ContentMods.Count > 0 || CodeMods.Count > 0 ||
+        (Launch || AutoLoadCharacter != null || HotReload || UseSteam != null || ContentMods.Count > 0 || CodeMods.Count > 0 ||
          RevertOnGameClose || NoLaunch || NoWait || IncludeInstalled);
 
     /// <summary>True when any non-GUI action was requested (these never open a window).</summary>
@@ -123,6 +124,7 @@ public class CliOptions
                 case "--no-steam": o.UseSteam = false; break;
                 case "--content-mod": { var v = Next(); if (v != null) o.ContentMods.Add(v); break; }
                 case "--code-mod": { var v = Next(); if (v != null) o.CodeMods.Add(v); break; }
+                case "--hot-reload": o.HotReload = true; break;
                 case "--auto-load-character":
                 {
                     var v = Next();
@@ -206,7 +208,7 @@ public class CliOptions
         if (o.Error == null && o.IsSaveAction)
         {
             if (o.Revert || o.Validate || o.List || o.SaveGameDir ||
-                o.Launch || o.AutoLoadCharacter != null || o.UseSteam != null || o.ContentMods.Count > 0 || o.CodeMods.Count > 0 ||
+                o.Launch || o.AutoLoadCharacter != null || o.HotReload || o.UseSteam != null || o.ContentMods.Count > 0 || o.CodeMods.Count > 0 ||
                 o.RevertOnGameClose || o.NoLaunch || o.NoWait || o.IncludeInstalled)
                 o.Error = "Save commands cannot be combined with launch, revert, validate or mod-list options.";
 
@@ -260,6 +262,8 @@ LAUNCH OPTIONS  (a launch happens when any of these are given, or with --launch)
                               Repeat the option to load several.
   --auto-load-character <0-9> skip logos/menus and load this character slot straight into the world
                               (deploys the AutoLoad mod; undone by --revert / --revert-on-game-close)
+  --hot-reload                reload code mods in the running game when their .dll in mods/ changes
+                              (rebuild, copy the dll into <game>/mods, no relaunch). Undone on revert.
   --code-mod <path>           a code mod: a .dll, or a folder of mod files. Repeatable.
   --include-installed         also use mods installed via the GUI. Default: ONLY the mods given
                               on the command line (other code mods are paused, other content
