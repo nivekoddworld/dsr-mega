@@ -37,7 +37,7 @@ Before the split, dsr-mega held everything (`mod-framework/`, `mod-loader/`, `bu
    git pull
    ```
 
-4. **Delete the leftover old folders.** Git removes the tracked files, but ignored build output (`bin/`, `obj/`, `publish/`) stays behind. Remove whichever of these still exist: `mod-framework/`, `mod-loader/`, `bundled-mods/`, `randomizer/`, `config/`, `skills/`, `tools-source/kiln-editor/`.
+4. **Delete the leftover old folders.** Git removes the tracked files, but ignored build output (`bin/`, `obj/`, `publish/`) stays behind. Remove whichever of these still exist: `mod-framework/`, `mod-loader/`, `bundled-mods/`, `randomizer/`, `config/`, `skills/`, `tools-source/kiln-editor/`. If Windows says a folder is "in use", run `dotnet build-server shutdown`, close any terminal or editor opened in it, and try again (a reboot clears it).
 5. **Get the new repos:**
 
    ```powershell
