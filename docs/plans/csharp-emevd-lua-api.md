@@ -142,7 +142,7 @@ DS1Mod.Modding/
     Intermediates.cs       — AST nodes: Instr, IfBlock, WaitCond, End (port of DarkScript3 ScriptAst)
 ```
 
-The EMEDF file (`tools/event_tools/ds1emedf.json`) is loaded at startup and embedded as a
+The EMEDF file (`tools-source/event_tools/ds1emedf.json`) is loaded at startup and embedded as a
 resource in `DS1Mod.Modding.dll` so mod authors don't need the file at runtime.
 
 **DarkScript3 prior art:** DarkScript3's `ScriptAst.cs` (internal AST) + `EventCFG.cs`

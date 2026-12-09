@@ -207,7 +207,7 @@ void PatchLua(GamePatch g)
 ```
 
 The Lua source + Linux compile toolchain live in
-[`../tools/ds1_ai_mods/`](../tools/ds1_ai_mods/). See
+[`../tools-source/ds1_ai_mods/`](../tools-source/ds1_ai_mods/). See
 [lua-ai-scripts.md](lua-ai-scripts.md) for the full compile workflow.
 
 ---

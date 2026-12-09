@@ -86,8 +86,8 @@ See [`docs/mod-framework-architecture.md`](docs/mod-framework-architecture.md) f
 | **gamedata/DSR_Lua_Scripts_Folder/script/** | Extracted Lua AI bytecode (`.luabnd.dcx`) — one per map; source for custom AI mods |
 | **gamedata/decompiled_emevd/** | Human-readable decompilations of every EMEVD file; ground truth for event IDs and instruction args |
 | **gamedata/decompiled_lua/** | Decompiled Lua AI sources (via DSLuaDecompiler); basis for hand-written AI mods |
-| **tools/ds1_ai_mods/** | Hand-written AI scripts + fully Linux toolchain to compile and repack them |
-| **tools/event_tools/** | EMEVD decompiler (`emevd_decompile`) + DS1 EMEDF definition (`ds1emedf.json`) |
+| **tools-source/ds1_ai_mods/** | Hand-written AI scripts + fully Linux toolchain to compile and repack them |
+| **tools-source/event_tools/** | EMEVD decompiler (`emevd_decompile`) + DS1 EMEDF definition (`ds1emedf.json`) |
 | **tools/make_code_mod.py** | Scaffolds an empty code mod (see [docs/how-to-make-a-code-mod.md](docs/how-to-make-a-code-mod.md)) |
 | **tools/make_content_mod.py** | Scaffolds an empty content mod (see [docs/how-to-make-a-content-mod.md](docs/how-to-make-a-content-mod.md)) |
 | **examples/content-mod-example/** | Cyan Hollow: working content mod (folder + zip) |
@@ -331,7 +331,7 @@ Read **this section first**, then only the files listed for your task. Everythin
 | **Edit game data from a code mod** (params, events, text, AI) | `docs/writing-a-patcher-mod.md`, `docs/adding-items.md`, `docs/emevd-events.md`, `docs/lua-ai-scripts.md`, `skills/ds1mod-modding.SKILL.md` | build the mod, then test as above |
 | **ESD (dialog / bonfire / animation) edits** | "ESD Modding Patterns" in `CLAUDE.md`, `mod-framework/DS1Mod.Modding/ESD_GUIDE.md` | |
 | **Read game memory / hooks / ImGui overlays** | `skills/ds1mod-memory.SKILL.md`, `docs/imgui-overlay.md`, `mod-framework/DS1Mod.Core/GameHooks.cs` | |
-| **Look up an event, enemy or AI script** | `gamedata/decompiled_emevd/` (one `.evd.txt` per map), `gamedata/decompiled_lua/`, `tools/event_tools/ds1emedf.json` | `tools/event_tools/emevd_decompile` |
+| **Look up an event, enemy or AI script** | `gamedata/decompiled_emevd/` (one `.evd.txt` per map), `gamedata/decompiled_lua/`, `tools-source/event_tools/ds1emedf.json` | `tools-source/event_tools/emevd_decompile` |
 | **Change the randomizer** | the Project Map and Randomization Flow sections above; `randomizer/<Module>/` | `dotnet build DS1MegaRando.sln` |
 | **Understand the framework internals** | `docs/mod-framework-architecture.md`, `mod-framework/README.md` | |
 | **Find where a file moved** | `docs/MOVED.md` | |

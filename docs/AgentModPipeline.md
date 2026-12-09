@@ -85,3 +85,16 @@ DarkSoulsModLoader --headless --revert
 
 - AutoLoad uses hard-coded offsets for DSR 1.3.1. Other exe versions will not work.
 - If a run hangs on a dialog, check `mods/autoload.log` for the controller state it was stuck in.
+
+## Live C# REPL inside the game (DS1Mod.Eval)
+
+`bundled-mods/DS1Mod.Eval` listens on `127.0.0.1:47600`; it compiles C# with Roslyn inside the game process and returns the result. Use it to read/scan/write game memory without rebuilding or relaunching.
+
+```sh
+dotnet build bundled-mods/DS1Mod.Eval -c Release
+# load it with the game (or hot-copy DS1Mod.Eval.dll + Microsoft.CodeAnalysis*.dll + DS1Mod.Eval.deps.json into <game>/mods/ while --hot-reload is on)
+python tools/ds1eval.py -e 'Floats(PosData()+0x10, 3)'      # player x,y,z
+python tools/ds1eval.py -f scan.csx                          # run a script file
+```
+
+Helpers: `Print`, `Base`, `Read<T>/Write<T>`, `Bytes/Hex/Floats`, `Rel` (address -> `exe+0x...`), `PlayerChr`, `PosData()` (+0x04 angle, +0x10 xyz), `FindBytes`, `FindMatrices(pred)`, `ForEachMemory`, `Watch/Unwatch` (hits logged in `ds1mod.log`), `OnRender(() => ...)`. Variables persist between calls (`#reset` clears). It is a dev tool with no authentication: anything on localhost can run code in the game.

@@ -16,6 +16,7 @@ These docs are practical and grounded in things that actually shipped here (the
 | [lua-ai-scripts.md](lua-ai-scripts.md) | Enemy/boss **AI** — decompile, edit, **compile Lua 5.0 on Linux**, repack the `luabnd` |
 | [emevd-events.md](emevd-events.md) | **Event scripts** (EMEVD / "DarkScript") — decompile, edit, **add brand-new events**, on-screen text |
 | [adding-items.md](adding-items.md) | **New items** — params, item text, drops/awards (low-level SoulsFormats approach) |
+| [mod-toolkit.md](mod-toolkit.md) | Shared hook / byte-patch / tick / engine toolkit for in-process mods (Iced code, chainable hooks, game and render loops) |
 | [writing-a-patcher-mod.md](writing-a-patcher-mod.md) | Full `IGamePatcher` walkthrough using **DS1Mod.Modding** — from project setup to shipping a DLL |
 | [imgui-overlay.md](imgui-overlay.md) | **ImGui overlay mods** — `IGuiMod`, `DS1ImGui` wrapper, thread safety, stats panels |
 
@@ -78,9 +79,9 @@ edits the real game files in place at launch. The rules we follow:
 
 ## Where the worked examples live
 
-- `../tools/ds1_ai_mods/` — the goofy AI source + the Linux `luac` build scripts
+- `../tools-source/ds1_ai_mods/` — the goofy AI source + the Linux `luac` build scripts
 - `../gamedata/decompiled_lua/` — every AI script, decompiled
-- `../gamedata/decompiled_emevd/` + `../tools/event_tools/` — every event script, decompiled, + the decompiler
+- `../gamedata/decompiled_emevd/` + `../tools-source/event_tools/` — every event script, decompiled, + the decompiler
 - `../bundled-mods/DS1Mod.GoofyDemon/` — one mod that does AI + EMEVD + FMG + PARAM edits
 - `../bundled-mods/DS1Mod.ImGuiDemo/` — minimal ImGui overlay mod template
 

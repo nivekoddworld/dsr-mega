@@ -71,6 +71,7 @@ Entry point: `DS1MegaRando.UI` → `MegaRandomizer.cs` orchestrates everything.
 | `mod-framework/DS1Mod.Core/EventPump.cs` | 500 ms poll loop; fires `BossKilled`, `FogGateEntered`, `PlayerDied`, `PlayerLeveledUp` |
 | `mod-framework/DS1Mod.Core/IGuiMod.cs` | Interface for ImGui overlay mods — `OnGui()` called every frame on the render thread |
 | `mod-framework/DS1Mod.SDK/ModBase.cs` | Abstract base class for mods — implement `Name/Version/Author` and override hooks |
+| `mod-framework/DS1Mod.Core/Native/` + `TickDispatcher.cs`, `DS1Mod.SDK/Engine.cs`, `Mem.cs` | Shared toolkit: Iced hooks (`HookRegistry`), `BytePatches`, cave allocator, game/render ticks, verified engine offsets. See `docs/mod-toolkit.md` |
 | `mod-framework/DS1Mod.Rendering/ImGuiRenderer.cs` | Bridges C++ Present hook → managed `IGuiMod` mods |
 | `mod-framework/DS1Mod.Modding/GamePatch.cs` | DCX round-trip + backup wrapper for PARAM/FMG/EMEVD/Lua/ESD edits |
 | `mod-framework/DS1Mod.Modding/EsdEditor.cs` | Fluent editor for talk ESD (dialog/bonfire menus) with verified condition functions |
@@ -111,8 +112,8 @@ Entry point: `DS1MegaRando.UI` → `MegaRandomizer.cs` orchestrates everything.
   Every EntityID in BossIds.cs must match the `@ENTITYID` value here. Wrong EntityIDs = boss slot not randomized.
 - **EMEVD events**: `reference/Dark-Souls-Enemy-Randomizer-master/eventscripts/Remastered/`
 - **EMEVD instruction names → Bank/ID**: `reference/Dark-Souls-Enemy-Randomizer-master/method_names.py`
-- **EMEVD instruction definitions**: `tools/event_tools/ds1emedf.json` (DS1 EMEDF, used by the decompile tool and for cross-referencing Bank/ID pairs)
-- **Human-readable event scripts**: `gamedata/decompiled_emevd/` — one `.evd.txt` per map, produced by `tools/event_tools/emevd_decompile`
+- **EMEVD instruction definitions**: `tools-source/event_tools/ds1emedf.json` (DS1 EMEDF, used by the decompile tool and for cross-referencing Bank/ID pairs)
+- **Human-readable event scripts**: `gamedata/decompiled_emevd/` — one `.evd.txt` per map, produced by `tools-source/event_tools/emevd_decompile`
 - **Human-readable AI Lua**: `gamedata/decompiled_lua/` — decompiled via DSLuaDecompiler from `gamedata/DSR_Lua_Scripts_Folder/`
 
 ## ESD Modding Patterns
@@ -266,6 +267,17 @@ Launch logic lives in `mod-loader/src/Services/GameLaunchService.cs`; content mo
 
 ```sh
 DarkSoulsModLoader --headless --auto-load-character 2 --revert-on-game-close
+```
+
+### Hot reload (no relaunch)
+
+`--hot-reload` makes the in-game host watch `<game>/mods/*.dll`. Launch once with it, then iterate: rebuild the mod and copy the new DLL over the one in `<game>/mods/`. The host debounces, loads the new DLL from bytes (so the file is never locked), calls the old mod's `OnUnload`, unloads its context, then calls `OnLoad` on the new one and logs whether the old version was fully collected. A failed load keeps the old version. Mods must undo hooks/threads/timers/patches in `OnUnload`, or the old version leaks and may double-patch. Game *patchers* (`IGamePatcher`) are not re-applied on reload. Opt-in only (`mods/.hotreload`, removed on revert, or env `DS1MOD_HOTRELOAD=1`).
+
+```sh
+DarkSoulsModLoader --headless --hot-reload --auto-load-character 0 --code-mod ./bin/MyMod --revert-on-game-close
+# then, while the game runs:
+dotnet build -c Release; copy bin\Release
+et10.0-windows\MyMod.dll "<game>\mods\"
 ```
 
 ### Save-state CLI

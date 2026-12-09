@@ -11,7 +11,7 @@
 3. Created new **`DS1Mod.EnemyRandomizer` mod project** — self-contained `IGamePatcher` mod that randomizes enemies/bosses at game launch (not just from the UI)
 4. Gutted `HpLoggerMod` to an empty stub (superseded by the new project)
 5. Added `AGENTS.md` — developer-context guide
-6. Vendored dearxan source under `tools/arxan_patcher/`
+6. Vendored dearxan source under `vendor/dearxan/`
 7. Untracked and gitignored build artifacts (MSVC intermediates, daemon.pid, Claude state)
 
 **Key insight:** The DS1MegaRando has evolved from a pure randomizer into a **mod loader framework**. The UI needs to reflect this.
