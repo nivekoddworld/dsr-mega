@@ -6,7 +6,7 @@ using SixLabors.ImageSharp.Drawing.Processing;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
-var outputDir = "mod-loader/src/Assets/Textures";
+var outputDir = "loader/src/Assets/Textures"; // run from the dsr-mega root
 Directory.CreateDirectory(outputDir);
 
 // Create dark leather texture
