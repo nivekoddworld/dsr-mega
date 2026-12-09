@@ -31,15 +31,15 @@ How to build the injector, the mod framework, the mod manager/CLI and the AutoLo
    dotnet build DS1Dev.slnx -c Release
    ```
 
-3. Build the C++ injector (`dinput8.dll`). It is not part of `DS1Dev.slnx`:
+3. Build the C++ injector and stage `framework/publish/framework/` (the folder the loader deploys into the game). This also builds the AutoLoad and Eval mods; it needs MSVC and is not part of `DS1Dev.slnx`:
 
    ```powershell
-   MSBuild framework\DS1Mod.Injector\DS1Mod.Injector.vcxproj -p:Configuration=Release -p:Platform=x64
+   powershell -File framework\build.ps1
    ```
 
-   The loader deploys the framework from a staged `framework/` folder (next to its exe, or `publish/framework/` up the tree; see `FrameworkDeployService.FindFrameworkSource`). The old `scripts/build.bat` produced that folder and was removed with the randomizer, so staging it is currently a manual step.
+   The loader finds the staged folder by walking up from its exe (`framework/publish/framework` in dsr-mega, or a sibling `FirstFlame-Modding-Framework/publish/framework`), or from `DS1_FRAMEWORK_DIR`. See `FrameworkDeployService.FindFrameworkSource`.
 
-4. The loader finds the AutoLoad mod's output in `framework/mods/DS1Mod.AutoLoad/bin/Release/net10.0-windows` by walking up from its own exe.
+4. The loader finds the AutoLoad mod's output (`mods/DS1Mod.AutoLoad/bin/Release/net10.0-windows` inside the framework checkout) the same way. `build.ps1` builds it.
 
 ## Run
 
@@ -55,7 +55,7 @@ dotnet run --no-build --project loader -- --headless --auto-load-character 2 --r
 
 DSR is x64 and runs under emulation on ARM Windows, so everything that runs inside the game must be x64:
 
-- **Injector:** build for x64, and install the "MSVC x64/x86 build tools" component in the VS installer. Use the MSBuild command from step 3 above (it passes `-p:Platform=x64`).
+- **Injector:** build for x64, and install the "MSVC x64/x86 build tools" component in the VS installer. Use the `framework/build.ps1` from step 3 (it builds the injector with `/p:Platform=x64`).
 - **`dearxan.lib`:** the checked-in one is most likely x64. If you rebuild it:
 
   ```powershell
@@ -71,6 +71,5 @@ Untested on ARM. dearxan's DRM neutering, function hooks and memory scanning may
 
 ## Known gaps
 
-- Nothing stages `framework/` for the loader any more (the old `scripts/build.bat` did). It needs a build script in the framework repo.
 - The AutoLoad mod still has heavy diagnostic logging (`MonitorAfter()`), and the MenuProbe research mod is still in the example mods.
 - AutoLoad uses hard-coded DSR 1.3.1 offsets and will not work on other exe versions.
