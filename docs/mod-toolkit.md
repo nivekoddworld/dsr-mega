@@ -1,6 +1,6 @@
 # Mod toolkit: hooks, patches, ticks, engine access
 
-Shared code for mods that run inside the DSR process. Everything lives in `DS1Mod.Core` (`Native/`, `TickDispatcher.cs`) and `DS1Mod.SDK` (`ModBase`, `Mem`, `Engine`). The reference user is `bundled-mods/DS1Mod.FirstPerson`.
+Shared code for mods that run inside the DSR process. Everything lives in `DS1Mod.Core` (`Native/`, `TickDispatcher.cs`) and `DS1Mod.SDK` (`ModBase`, `Mem`, `Engine`). The reference user is `example-mods/DS1Mod.FirstPerson`.
 
 ## Layout
 
@@ -57,7 +57,7 @@ Do not keep a mod object in a static, in an async state machine, or in a long-li
 
 ## Engine
 
-`Engine.Rva` holds verified code and data RVAs, `Engine.Off` the structure offsets. Helpers: `PlayerChr`, `WorldChrMan`, `Characters()`, `ActiveEnemies()`, `Handle/Hp/MaxHp/Team/Position(chr)`, `ActionWord(i)` / `ActionPressed(id)` (device-agnostic action mask; action id = 32*word + bit, lock-on = 0x36), and `GaugeRecord(slot)` for the native enemy HP bars. Findings behind the numbers: `bundled-mods/DS1Mod.FirstPerson/docs/`.
+`Engine.Rva` holds verified code and data RVAs, `Engine.Off` the structure offsets. Helpers: `PlayerChr`, `WorldChrMan`, `Characters()`, `ActiveEnemies()`, `Handle/Hp/MaxHp/Team/Position(chr)`, `ActionWord(i)` / `ActionPressed(id)` (device-agnostic action mask; action id = 32*word + bit, lock-on = 0x36), and `GaugeRecord(slot)` for the native enemy HP bars. Findings behind the numbers: `example-mods/DS1Mod.FirstPerson/docs/`.
 
 ## Scratch testing
 

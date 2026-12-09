@@ -22,7 +22,7 @@ These docs are practical and grounded in things that actually shipped here (the
 
 ## The helper library
 
-[`DS1Mod.Modding`](../mod-framework/DS1Mod.Modding/) wraps all the patterns below (DCX round-trip, idempotent FMG/PARAM/EMEVD edits, the constructor and flag-section gotchas) into a small API, so a new data mod is ~50 lines. The guides here explain *what's going on underneath*; the library is the *how*.
+[`DS1Mod.Modding`](../framework/DS1Mod.Modding/) wraps all the patterns below (DCX round-trip, idempotent FMG/PARAM/EMEVD edits, the constructor and flag-section gotchas) into a small API, so a new data mod is ~50 lines. The guides here explain *what's going on underneath*; the library is the *how*.
 
 ## The three scripting systems (don't mix them up)
 
@@ -82,14 +82,14 @@ edits the real game files in place at launch. The rules we follow:
 - `../tools-source/ds1_ai_mods/` — the goofy AI source + the Linux `luac` build scripts
 - `../gamedata/decompiled_lua/` — every AI script, decompiled
 - `../gamedata/decompiled_emevd/` + `../tools-source/event_tools/` — every event script, decompiled, + the decompiler
-- `../bundled-mods/DS1Mod.GoofyDemon/` — one mod that does AI + EMEVD + FMG + PARAM edits
-- `../bundled-mods/DS1Mod.ImGuiDemo/` — minimal ImGui overlay mod template
+- `../example-mods/DS1Mod.GoofyDemon/` — one mod that does AI + EMEVD + FMG + PARAM edits
+- `../example-mods/DS1Mod.ImGuiDemo/` — minimal ImGui overlay mod template
 
 ## Other documentation folders
 
 - [`plans/`](plans/) — design plans and proposals
-- [`avalonia/`](avalonia/) — Avalonia animation notes for the mod-loader UI
-- [`../mod-loader/CLI.md`](../mod-loader/CLI.md) — mod loader CLI, launch rules and the save manager
+- [`avalonia/`](avalonia/) — Avalonia animation notes for the loader UI
+- [`../loader/CLI.md`](../loader/CLI.md) — mod loader CLI, launch rules and the save manager
 - [`research/`](research/) — reverse-engineering notes and ESD dumps
 - [`mod-framework-architecture.md`](mod-framework-architecture.md) — DS1Mod framework architecture
 - [`MOVED.md`](MOVED.md) — old path → new path after the repo reorganization

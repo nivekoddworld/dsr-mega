@@ -6,7 +6,7 @@ overlay directly into the game window — no separate process, no window, no
 external renderer.
 
 The reference implementation is `DS1Mod.ImGuiDemo` in
-`bundled-mods/DS1Mod.ImGuiDemo/`.
+`example-mods/DS1Mod.ImGuiDemo/`.
 
 ---
 
@@ -237,6 +237,6 @@ If the overlay never appears:
 
 ## 7. Full example
 
-See `bundled-mods/DS1Mod.ImGuiDemo/ImGuiDemoMod.cs` for a complete implementation
+See `example-mods/DS1Mod.ImGuiDemo/ImGuiDemoMod.cs` for a complete implementation
 with a stats panel (HP bar, soul level, position, map ID), a collapsible debug
 window, checkboxes to toggle each panel, and FPS display.

@@ -29,8 +29,8 @@ DarkSoulsRemastered.exe
 
 | Solution | Purpose |
 |---|---|
-| `DS1Mod.Framework.slnx` | Framework only — Core, SDK, Host, Modding, Rendering. Build this to compile the runtime you ship with the randomizer. |
-| `DS1Mod.Mods.slnx` | All bundled mods + their framework dependencies. Build this to develop or update a mod. |
+| `DS1Mod.Framework.slnx` | Framework only — Core, SDK, Host, Modding, Rendering. Build this to compile the runtime. It lives in the framework repo (`framework/`). |
+| `DS1Mod.Mods.slnx` | All example mods + their framework dependencies (in the example-mods repo). Build this to develop or update a mod. |
 
 ## Writing a Mod
 

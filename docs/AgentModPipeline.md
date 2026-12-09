@@ -1,8 +1,8 @@
 # Agent Mod Pipeline
 
-How an AI agent iterates on a DS1 mod quickly: restore a known save, launch the game with the mod under test, drop straight into a character with no menus, then revert everything. All of it goes through the `DarkSoulsModLoader` CLI. Full flag reference: `mod-loader/CLI.md` (or `--help`). Build prerequisites: `docs/build-setup.md`.
+How an AI agent iterates on a DS1 mod quickly: restore a known save, launch the game with the mod under test, drop straight into a character with no menus, then revert everything. All of it goes through the `DarkSoulsModLoader` CLI. Full flag reference: `loader/CLI.md` (or `--help`). Build prerequisites: `docs/build-setup.md`.
 
-In the examples, `DarkSoulsModLoader` stands for `dotnet run --no-build --project mod-loader --` from the repo root (or the built exe).
+In the examples, `DarkSoulsModLoader` stands for `dotnet run --no-build --project loader --` from the repo root (or the built exe).
 
 ## Rules for agents
 
@@ -88,10 +88,10 @@ DarkSoulsModLoader --headless --revert
 
 ## Live C# REPL inside the game (DS1Mod.Eval)
 
-`bundled-mods/DS1Mod.Eval` listens on `127.0.0.1:47600`; it compiles C# with Roslyn inside the game process and returns the result. Use it to read/scan/write game memory without rebuilding or relaunching.
+`framework/mods/DS1Mod.Eval` listens on `127.0.0.1:47600`; it compiles C# with Roslyn inside the game process and returns the result. Use it to read/scan/write game memory without rebuilding or relaunching.
 
 ```sh
-dotnet build bundled-mods/DS1Mod.Eval -c Release
+dotnet build framework/mods/DS1Mod.Eval -c Release
 # load it with the game (or hot-copy DS1Mod.Eval.dll + Microsoft.CodeAnalysis*.dll + DS1Mod.Eval.deps.json into <game>/mods/ while --hot-reload is on)
 python tools/ds1eval.py -e 'Floats(PosData()+0x10, 3)'      # player x,y,z
 python tools/ds1eval.py -f scan.csx                          # run a script file

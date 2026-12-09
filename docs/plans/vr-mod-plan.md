@@ -10,11 +10,11 @@ Each phase ends in something playable, and the later phases depend on the earlie
 - Read the Elden Ring "First Person Souls" source for its camera hooks and stereo-related ideas.
 - Read Zullie's DS3 Cheat Engine script (AimCam approach) and the DSR Nexus first-person mod page (mod 1110) for how it hides meshes and places the camera.
 - Check whether an existing generic VR injector already works with DSR. If it does, decide whether to build our own or integrate.
-- Output: `bundled-mods/DS1Mod.FirstPerson/docs/first-person-notes.md` with candidate hook points and what carries over to DSR.
+- Output: `example-mods/DS1Mod.FirstPerson/docs/first-person-notes.md` with candidate hook points and what carries over to DSR.
 
 ## Phase 1: Camera probe
 
-- Scaffold `bundled-mods/DS1Mod.CameraProbe` (modeled on MenuProbe, but small).
+- Scaffold `example-mods/DS1Mod.CameraProbe` (modeled on MenuProbe, but small).
 - Find in DSR 1.3.1: the camera object (position, orientation, FOV), the player's position and facing angle, and the AimCam / bow-camera state.
 - Method: dump candidate structures while moving the camera and player; use hardware write watchpoints (they worked here) to find the code that writes the camera; confirm by writing values and watching the result.
 - Output: a verified offset table in `docs/research/` and `GamePointers` additions (AOB-based, so the offsets survive rebuilds of the same exe).

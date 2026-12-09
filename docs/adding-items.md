@@ -7,7 +7,7 @@
 
 A new item spans three systems, all editable on Linux with SoulsFormats. The
 worked example is **"Demon's Dignity (lost)"** — a trinket the Asylum Demon drops
-when he dies (see `bundled-mods/DS1Mod.GoofyDemon`).
+when he dies (see `example-mods/DS1Mod.GoofyDemon`).
 
 | Step | File | Role |
 |---|---|---|

@@ -17,12 +17,17 @@ Options: `--gui` (adds `IGuiMod.OnGui()` for an ImGui overlay, targets `net10.0-
 `IGamePatcher.Patch()` and a reference to `DS1Mod.Modding` for editing game files), `--out <dir>` (create it
 elsewhere), `--json` (machine-readable output), `--force`.
 
-This creates `bundled-mods/DS1Mod.BigHeadMode/` with `DS1Mod.BigHeadMode.csproj`, `BigHeadModeMod.cs` and a
-README, and registers it in `bundled-mods/DS1Mod.Mods.slnx` and the root `DS1MegaRando.slnx`.
+With `--out` the mod can live in any folder, for example your own mods folder next to the framework checkout. The tool
+writes a `Directory.Build.props` there (if none exists above it) so the mod finds the framework through
+`DS1_FRAMEWORK_DIR`, or a sibling `FirstFlame-Modding-Framework` or `framework` folder. Mods outside `example-mods/`
+are not added to any solution; build them with `dotnet build <mod folder>`.
+
+This creates `example-mods/DS1Mod.BigHeadMode/` with `DS1Mod.BigHeadMode.csproj`, `BigHeadModeMod.cs` and a
+README, and registers it in `example-mods/DS1Mod.Mods.slnx` and `DS1Dev.slnx`.
 
 ## 2. Write the mod
 
-Edit `bundled-mods/DS1Mod.<Name>/<Name>Mod.cs`. The class extends `ModBase`:
+Edit `example-mods/DS1Mod.<Name>/<Name>Mod.cs`. The class extends `ModBase`:
 
 | Member | When it runs |
 |---|---|
@@ -35,18 +40,18 @@ Edit `bundled-mods/DS1Mod.<Name>/<Name>Mod.cs`. The class extends `ModBase`:
 | `OnUnload()` | when the mod is unloaded |
 
 Hooks: `BossKilled`, `FogGateEntered`, `PlayerDied`, `PlayerLeveledUp`, `ItemUsed`, `EnemyDamaged`
-(see `mod-framework/DS1Mod.Core/GameHooks.cs`). Memory access is `GameMemory.Read<T>` (direct pointers).
+(see `framework/DS1Mod.Core/GameHooks.cs`). Memory access is `GameMemory.Read<T>` (direct pointers).
 
-Copy patterns from working mods: `bundled-mods/DS1Mod.FogLogger` (hooks), `DS1Mod.HpLogger` (tick polling),
+Copy patterns from working mods: `example-mods/DS1Mod.FogLogger` (hooks), `DS1Mod.HpLogger` (tick polling),
 `DS1Mod.ImGuiDemo` (overlay), `DS1Mod.AsylumSlam` / `DS1Mod.GoofyDemon` (patchers).
 
 ## 3. Build
 
 ```sh
-dotnet build bundled-mods/DS1Mod.BigHeadMode -c Release
+dotnet build example-mods/DS1Mod.BigHeadMode -c Release
 ```
 
-Output: `bundled-mods/DS1Mod.BigHeadMode/bin/Release/net10.0*/DS1Mod.BigHeadMode.dll`.
+Output: `example-mods/DS1Mod.BigHeadMode/bin/Release/net10.0*/DS1Mod.BigHeadMode.dll`.
 
 ## 4. Test it in the game
 
@@ -54,11 +59,11 @@ Easiest (also what an agent should use): the mod loader CLI. It deploys the fram
 launches the game, and puts everything back when the game closes.
 
 ```sh
-dotnet run --project mod-loader -- --headless --code-mod bundled-mods/DS1Mod.BigHeadMode/bin/Release/net10.0 --revert-on-game-close --json
+dotnet run --project loader -- --headless --code-mod example-mods/DS1Mod.BigHeadMode/bin/Release/net10.0 --revert-on-game-close --json
 ```
 
 `--code-mod` takes a `.dll` or a folder. Add `--no-steam` to start the exe directly, `--content-mod <path>` to
-combine with a content mod. Full flag list: [`mod-loader/CLI.md`](../mod-loader/CLI.md).
+combine with a content mod. Full flag list: [`loader/CLI.md`](../loader/CLI.md).
 
 Manual alternative: copy the DLL into `<game>/mods/` and launch through DarkSoulsModLoader (GUI).
 

@@ -38,7 +38,7 @@ two content mods cannot own the same file. Format help: unpack/repack archives w
 ## 3. Validate (changes nothing)
 
 ```sh
-dotnet run --project mod-loader -- --headless --validate --content-mod examples/cyan-hollow --json
+dotnet run --project loader -- --headless --validate --content-mod examples/cyan-hollow --json
 ```
 
 It reports errors, files added vs overwritten, and conflicts.
@@ -46,13 +46,13 @@ It reports errors, files added vs overwritten, and conflicts.
 ## 4. Test in the game
 
 ```sh
-dotnet run --project mod-loader -- --headless --content-mod examples/cyan-hollow --revert-on-game-close --json
+dotnet run --project loader -- --headless --content-mod examples/cyan-hollow --revert-on-game-close --json
 ```
 
 This applies the files, launches the game (Steam copy via Steam, otherwise the exe; override with
 `--steam` / `--no-steam`), waits, then restores the vanilla files and exits. Without `--revert-on-game-close`
 changes stay until `--headless --revert`. Use `--no-launch` to only apply. Full flags:
-[`mod-loader/CLI.md`](../mod-loader/CLI.md).
+[`loader/CLI.md`](../loader/CLI.md).
 
 ## 5. Ship it
 

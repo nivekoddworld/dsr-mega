@@ -183,5 +183,5 @@ in-memory at load time.
 - [SoulsAI `goal_list.lua`](https://github.com/Grimrukh/SoulsAI/blob/master/ai_scripts/aiCommon_Funcs/goal_list.lua) — fixed goal ID constants
 - [DSEventScriptTools EstusQuest mod](https://github.com/HotPocketRemix/DSEventScriptTools/blob/master/Mods/EstusQuest/DCX%20Version/common.emevd.dcx) — real example of adding new events to common.emevd
 - [EMEVD — Souls Modding Wiki](http://soulsmodding.wikidot.com/format:emevd)
-- `mod-framework/DS1Mod.Injector/d3d_hook.cpp` — existing in-process hook as a template for Approach 4
-- `mod-framework/DS1Mod.Modding/` — the helper library that makes Approaches 1 and 2 easy
+- `framework/DS1Mod.Injector/d3d_hook.cpp` — existing in-process hook as a template for Approach 4
+- `framework/DS1Mod.Modding/` — the helper library that makes Approaches 1 and 2 easy
