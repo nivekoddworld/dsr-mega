@@ -43,3 +43,6 @@ dump/
 *.gpr
 *.rep/
 dsr_dump.lock*
+
+# Throw-away prototypes and test data
+scratch/
