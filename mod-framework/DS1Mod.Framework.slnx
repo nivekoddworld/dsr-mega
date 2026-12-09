@@ -1,7 +1,0 @@
-<Solution>
-  <Project Path="DS1Mod.Core/DS1Mod.Core.csproj" />
-  <Project Path="DS1Mod.SDK/DS1Mod.SDK.csproj" />
-  <Project Path="DS1Mod.Host/DS1Mod.Host.csproj" />
-  <Project Path="DS1Mod.Modding/DS1Mod.Modding.csproj" />
-  <Project Path="DS1Mod.Rendering/DS1Mod.Rendering.csproj" />
-</Solution>
