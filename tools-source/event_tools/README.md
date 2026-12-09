@@ -20,12 +20,12 @@ dotnet run --project tools-source/event_tools/emevd_decompile -- \
 
 This regenerates all `.evd.txt` files in `gamedata/decompiled_emevd/`. The output is
 read-only reference — edits to events go through SoulsFormats on the binary
-(see `DS1MegaRando.Enemies/BossEmevdPatcher.cs` and the mod patchers).
+(see the randomizer's `BossEmevdPatcher.cs` (now in the DS1-Mega-Randomizer repo) and the mod patchers).
 
 ## EMEDF quick reference
 
 The EMEDF is also the source of truth for instruction Bank/ID pairs used in
-`DS1MegaRando.Data/Enemies/BossIds.cs` (EMEVD patches) and the mod framework
+`BossIds.cs` in the DS1-Mega-Randomizer repo (EMEVD patches) and the mod framework
 patchers. Key entries for the randomizer:
 
 | Instruction | Bank | ID |
