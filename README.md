@@ -27,6 +27,11 @@ Needs the .NET 10 SDK, and MSVC for the C++ injector. The game must be a UXM-ext
 
 Edit inside a project folder, then commit and push from that folder. Each repo can also be built on its own from inside its folder.
 
+```powershell
+powershell -File scripts/pull-all.ps1      # update dsr-mega and all four repos (fast-forward only)
+powershell -File scripts/status-all.ps1    # branch, uncommitted and unpushed work per repo
+```
+
 SoulsFormats is found by walking up to `vendor/`, or from `DS1_VENDOR_DIR`. The framework is found from `DS1_FRAMEWORK_DIR` or a sibling `framework/` folder.
 
 ## More
